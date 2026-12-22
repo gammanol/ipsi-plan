@@ -88,6 +88,29 @@ a.btn{display:inline-block;text-decoration:none;padding:3px 10px;border-radius:8
 a.btn:hover{background:var(--accent-soft)}
 footer{padding:0 20px 24px;color:var(--sub);font-size:12px}
 
+/* 비교 표(변경점): 왼쪽 전년도(회색 글자), 오른쪽 올해. 빨강 = 늘어남·새로 생김, 파랑 = 줄어듦·없어짐(성적 분석 프로그램의 오름·내림 색), 노란 바탕 = 바뀐 곳 (선생님 2026-12-22) */
+.up{color:#dc2626}
+.dn{color:#2563eb}
+b.up,b.dn{font-weight:700}
+b.hl{font-weight:700;color:var(--ink);background:#fdf1df;border-radius:3px;padding:0 2px}
+table.cmp tbody{border-bottom:1px solid #d5dae3}
+table.cmp tbody td{border-bottom:1px dashed var(--line)}
+table.cmp tbody tr:last-child td{border-bottom:none}
+table.cmp td.a{color:var(--sub)}
+table.cmp td.d{text-align:center;vertical-align:middle}
+table.cmp td.k .s{display:block;font-weight:400;color:var(--sub);font-size:12.5px}
+table.cmp td.k.sub{padding-left:22px;font-weight:400;color:var(--sub)}
+table.cmp tr.gh td{background:#fafbfc}
+table.cmp tr.memo td{font-size:12px;color:var(--sub);padding:0 8px 7px 22px}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.tag.up{background:#fdecec}
+.tag.dn{background:#e8effd}
+.tag.ch{background:#fdf1df;color:#8a5a00}
+.tag.eq{background:var(--soft);color:var(--sub);font-weight:500}
+.legend{margin:8px 0 0;font-size:12px;color:var(--sub)}
+.legend b{margin-left:10px}
+.legend b:first-child{margin-left:0}
+
 /* 가로형(1200px 이상): 왼쪽 = 대학 고르기, 오른쪽 = 위쪽 탭 + 내용. 탭·머리줄은 내려도 위에 붙어 있음 */
 @media screen and (min-width:1200px){
   body{display:grid;grid-template-columns:232px minmax(0,1fr);align-items:start}
@@ -115,6 +138,21 @@ footer{padding:0 20px 24px;color:var(--sub);font-size:12px}
   .card{padding:12px}
   th,td{padding:6px 6px}
   footer{padding:0 12px 20px}
+  /* 휴대폰: 비교 표는 줄마다 [항목 · 변화] 아래에 [전년도 | 올해] 두 칸 */
+  table.cmp{table-layout:auto}
+  table.cmp colgroup,table.cmp thead{display:none}
+  table.cmp,table.cmp tbody{display:block;width:100%}
+  table.cmp tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px}
+  table.cmp tbody td{border:none;padding:2px 4px;overflow-wrap:anywhere}
+  table.cmp td.k{grid-column:1;grid-row:1;padding-top:8px}
+  table.cmp td.d{grid-column:2;grid-row:1;text-align:right;padding-top:8px}
+  table.cmp td.a{grid-column:1;grid-row:2}
+  table.cmp td.b{grid-column:2;grid-row:2}
+  table.cmp td.a::before,table.cmp td.b::before{content:attr(data-y);display:block;font-size:11px;font-weight:500;color:var(--sub)}
+  table.cmp td.k.sub{padding-left:12px}
+  table.cmp tr.gh td,table.cmp tr.memo td,table.cmp td.none{grid-column:1/-1}
+  table.cmp tr.memo td{padding:2px 4px 4px 12px}
+  table.cmp tbody{padding-bottom:6px}
 }
 </style>
 <script>
@@ -268,14 +306,60 @@ footer{padding:0 20px 24px;color:var(--sub);font-size:12px}
   }
   const 수 = v => 빈(v) || Number(v) === 0 ? '<span class="none">-</span>' : esc(Number(v).toLocaleString('ko-KR'));
   const 비율 = (a, b) => (a + b) ? `${Math.round(a / (a + b) * 100)}%` : '-';
+
+  // ---------- 비교 표(전년도 | 올해 | 변화) ----------
+  // 줄 = { 항목, 세부, 이전, 이후, 단위, 덧: [이전 덧글, 이후 덧글], 변화, 메모, 쪽 }
+  //  · 항목 없이 세부만 있는 줄은 바로 위 항목에 딸린 줄(들여 씀). 이전·이후가 둘 다 없으면 묶음 제목 줄. 메모는 묶음 맨 끝에 ※로
+  //  · 이전·이후가 둘 다 숫자면 변화 칸을 스스로 셈(늘면 빨강 ▲, 줄면 파랑 ▼, 같으면 회색). 단위 기본 '명', '%'의 차이는 '%p'
+  //  · 글 안 표시: **바뀐 곳**(노란 바탕 굵게), {+늘거나 새로 생긴 것+}(빨강 굵게), {-줄거나 없어진 것-}(파랑 굵게)
+  //  · 변화 낱말: 늘어남·새로 생김·더해짐·높아짐(빨강), 줄어듦·없어짐·좁아짐(파랑), 바뀜(노랑), 같음·문구 정리(회색). 다른 낱말(이름 바뀜, 옮김 등)은 노랑
+  const 변화모양 = { 늘어남: ['up', '▲ 늘어남'], 줄어듦: ['dn', '▼ 줄어듦'], '새로 생김': ['up', '새로 생김'], 더해짐: ['up', '더해짐'], 높아짐: ['up', '▲ 높아짐'], 없어짐: ['dn', '없어짐'], 좁아짐: ['dn', '좁아짐'], 바뀜: ['ch', '바뀜'], 같음: ['eq', '같음'], '문구 정리': ['eq', '문구 정리'] };
+  const 꾸민글 = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>').replace(/\{\+(.+?)\+\}/g, '<b class="up">$1</b>').replace(/\{-(.+?)-\}/g, '<b class="dn">$1</b>');
+  const 수글 = (v, 단) => Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + 단;
+  function 비교칸(z) {
+    const 단 = z.단위 == null ? '명' : z.단위, 덧 = z.덧 || [];
+    const 붙 = t => t ? ` <span class="muted">${꾸민글(t)}</span>` : '';
+    const 칸 = v => 빈(v) ? '<span class="none">-</span>' : typeof v === 'number' ? 수글(v, 단) : 꾸민글(v);
+    let a = 칸(z.이전) + 붙(덧[0]), b = 칸(z.이후) + 붙(덧[1]), d = '';
+    if (typeof z.이전 === 'number' && typeof z.이후 === 'number') {
+      const 차 = Math.round((z.이후 - z.이전) * 10) / 10, k = 차 > 0 ? 'up' : 차 < 0 ? 'dn' : 'eq';
+      if (k !== 'eq') b = `<b class="${k}">${수글(z.이후, 단)}</b>` + 붙(덧[1]);
+      d = k === 'eq' ? '<span class="tag eq">같음</span>' : `<span class="tag ${k}">${차 > 0 ? '▲' : '▼'} ${수글(Math.abs(차), 단 === '%' ? '%p' : 단)}</span>`;
+    }
+    if (z.변화) { const m = 변화모양[z.변화] || ['ch', z.변화]; d = `<span class="tag ${m[0]}">${esc(m[1])}</span>`; }
+    return [a, b, d];
+  }
+  const 범례 = '<p class="legend"><b class="up">빨강 ▲</b> 늘어남·새로 생김 <b class="dn">파랑 ▼</b> 줄어듦·없어짐 <b class="hl">노란 바탕</b> 바뀐 곳</p>';
+  function 비교표(줄들, 앞, 뒤, 빈문구) {
+    const 묶 = [];
+    (줄들 || []).forEach(z => { if (!빈(z.항목) || !묶.length) 묶.push([z]); else 묶[묶.length - 1].push(z); });
+    let h = '<div class="tw"><table class="cmp"><colgroup><col style="width:17%"><col style="width:35%"><col style="width:35%"><col style="width:13%"></colgroup>' +
+      `<thead><tr><th>항목</th><th>${esc(앞)}</th><th>${esc(뒤)}</th><th>변화</th></tr></thead>`;
+    if (!묶.length) return h + `<tbody><tr><td colspan="4" class="none">${esc(빈문구)}</td></tr></tbody></table></div>`;
+    묶.forEach(g => {
+      h += '<tbody>';
+      g.forEach(z => {
+        const 이름 = 빈(z.항목) ? `<td class="k sub">${esc(z.세부)}</td>` : `<td class="k">${esc(z.항목)}${빈(z.세부) ? '' : `<span class="s">${esc(z.세부)}</span>`}</td>`;
+        if (z.이전 === undefined && z.이후 === undefined) h += `<tr class="gh">${이름.replace('<td', '<td colspan="4"')}</tr>`;
+        else {
+          const [a, b, d] = 비교칸(z);
+          h += `<tr>${이름}<td class="a" data-y="${esc(앞)}">${a}</td><td class="b" data-y="${esc(뒤)}">${b}</td><td class="d">${d}</td></tr>`;
+        }
+      });
+      // 메모는 묶음 맨 끝에 모아 적는다
+      g.filter(z => z.메모).forEach(z => { h += `<tr class="memo"><td colspan="4">※ ${꾸민글(z.메모)}</td></tr>`; });
+      h += '</tbody>';
+    });
+    return h + '</table></div>' + 범례;
+  }
+
   function 변경점대문(y) {
     const d = (DB.대문.변경점 || {})[y] || {};
     const 머 = 머리(`변경점 – ${첫화면}`, `${y}학년도 · ${학년이름(y)} · 대학 ${DB.목록.length}곳`);
     let b = 알림(d.알림);
-    const 항목표 = blk => 표([{ t: '항목', w: '22%', a: 'k' }, { t: '내용' }],
-      (blk.줄 || []).map(z => [esc(z.항목), esc(z.내용)]), '대교협 자료 넣기 전');
-    if (d.전국) b += 카드(`${y} 대입 한눈에`, 항목표(d.전국), d.전국.출처);
-    if (d.제도변화) b += 카드(`${y} 공통 제도 변화`, 항목표(d.제도변화), d.제도변화.출처);
+    const 앞 = `${+y - 1}학년도`, 뒤 = `${y}학년도`;
+    if (d.한눈에) b += 카드(`${y} 대입 한눈에`, 비교표(d.한눈에.줄, 앞, 뒤, '대교협 자료 넣기 전'), d.한눈에.출처);
+    if (d.제도변화) b += 카드(`${y} 공통 제도 변화`, 비교표(d.제도변화.줄, 앞, 뒤, '대교협 자료 넣기 전'), d.제도변화.출처);
 
     const 공개전 = yd => !yd || (yd.알림 && 빈(yd.중점 && yd.중점.내용) && 빈(yd.모집인원 && yd.모집인원.줄));
     const 이름칸 = u => `<button class="link" data-id="${u.id}">${esc(u.이름)}</button>`;
@@ -326,8 +410,7 @@ footer{padding:0 20px 24px;color:var(--sub);font-size:12px}
       모집줄, '대교협 자료 넣기 전') + (인.비고 ? `<p class="cap">${esc(인.비고)}</p>` : ''), 인.출처);
 
     const 달 = yd.달라진점 || {};
-    b += 카드(`${+y - 1} 대비 달라진 점`, 표([{ t: '항목', w: '14%', a: 'k' }, { t: String(+y - 1) }, { t: String(y) }],
-      (달.줄 || []).map(z => [esc(z.항목), 값(z.이전, '원문 읽기 전'), 값(z.이후, '원문 읽기 전')]), '원문 읽기 전'), 달.출처);
+    b += 카드(`${+y - 1} 대비 달라진 점`, 비교표(달.줄, `${+y - 1}학년도`, `${y}학년도`, '원문 읽기 전'), 달.출처);
 
     const 원 = yd.원문 || {};
     b += 카드('원문', 표([{ t: '문서' }, { t: '받은 날', w: '18%', a: 'c' }, { t: '주소', w: '18%', a: 'c' }],
