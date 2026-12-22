@@ -197,7 +197,7 @@ table.cmp tr.memo td{font-size:12px;color:var(--sub);padding:0 8px 7px 22px}
   const 첫화면 = '대입 기본 정보'; // 파트마다 대학을 고르기 전 첫 화면 이름(2026-12-22 '전국'에서 바꿈)
   const 연도들 = ['2028', '2029'];
   const 지역순 = ['서울', '경기', '인천', '강원', '충북', '충남', '대전', '세종', '광주', '전남', '전북', '대구', '경북', '부산', '울산', '경남', '제주'];
-  const 묶음들 = ['메디컬', '최상위', '서울 주요', '지역거점', '교대'];
+  const 묶음들 = ['메디컬', '최상위', '서울 주요', '지역거점'];
   const 상태 = { 파트: '변경점', 연도: '2028', 대학: null };
   const $ = s => document.querySelector(s);
 
@@ -454,7 +454,7 @@ table.cmp tr.memo td{font-size:12px;color:var(--sub);padding:0 8px 7px 22px}
 
   // 머리줄 옆 작은 설명에 들어가는 대학 정보(지역 · 묶음 · 입학처)
   function 대학정보(u) {
-    const 묶 = (u.묶음 || []).length ? `묶음 ${esc(u.묶음.join(', '))}` : '묶음 정하기 전';
+    const 묶 = (u.묶음 || []).length ? `묶음 ${esc(u.묶음.join(', '))}` : '묶음 밖';
     const 입 = u.입학처 ? `<a href="${esc(u.입학처)}" target="_blank" rel="noopener">입학처</a>` : '입학처 주소 확인 전';
     return `${esc(u.지역)}${u.캠퍼스 ? ` (${esc(u.캠퍼스)})` : ''} · ${묶} · ${입}`;
   }
