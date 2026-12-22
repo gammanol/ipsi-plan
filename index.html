@@ -45,15 +45,12 @@ a{color:var(--accent)}
 #list .star.fav{color:#f59e0b}
 .count{margin:6px 0 0;font-size:11.5px;color:var(--sub)}
 
-/* 위쪽 탭: 파트마다 색 묶음(성적 분석 프로그램의 탭 묶음과 같은 색) + 오른쪽 학년도 */
+/* 위쪽 탭 + 오른쪽 학년도. 탭은 흰 바탕에 색 없이(선생님 2026-12-22 "탭 색이 너무 화려해"), 고른 탭만 남색 글자 + 아래 3px 남색 줄 */
 nav{display:flex;flex-wrap:wrap;gap:8px;padding:8px 20px 0;background:var(--panel);border-bottom:1px solid var(--line);align-items:flex-end}
-nav .tg{display:flex;gap:2px;flex-shrink:0;padding:0 4px;border-radius:10px 10px 0 0;background:var(--tg-bg)}
-nav .tg button{background:none;border:none;border-bottom:3px solid transparent;color:var(--tg-ink);border-radius:0;padding:10px 13px;white-space:nowrap}
-nav .tg button:hover{background:rgba(255,255,255,.55)}
-nav .tg button.on{color:var(--tg-c);border-bottom-color:var(--tg-c);font-weight:700;background:rgba(255,255,255,.7)}
-nav .g-chg{--tg-c:#c2410c;--tg-ink:#9a3412;--tg-bg:#fdeee3}
-nav .g-susi{--tg-c:#0f766e;--tg-ink:#115e59;--tg-bg:#e3f3ef}
-nav .g-jeong{--tg-c:#2563eb;--tg-ink:#1d4ed8;--tg-bg:#e6eefc}
+nav .tg{display:flex;gap:2px;flex-shrink:0}
+nav .tg button{background:none;border:none;border-bottom:3px solid transparent;color:var(--sub);border-radius:0;padding:10px 14px;white-space:nowrap}
+nav .tg button:hover{color:var(--ink);background:var(--soft)}
+nav .tg button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700;background:none}
 .seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .seg .sl{font-size:12px;font-weight:700;color:var(--sub)}
 .seg button{background:#fff;color:var(--accent);border:1px solid var(--line);padding:5px 12px;border-radius:999px;font-size:13px}
@@ -142,7 +139,7 @@ footer{padding:0 20px 24px;color:var(--sub);font-size:12px}
     <select id="group" aria-label="대학 묶음"></select>
     <label class="fav"><input type="checkbox" id="favOnly"> 관심 대학만 보기</label>
   </div>
-  <button class="homebtn" id="home">전국 첫 화면</button>
+  <button class="homebtn" id="home">대입 기본 정보</button>
   <ul id="list"></ul>
   <p class="count" id="count"></p>
 </div>
@@ -152,14 +149,14 @@ footer{padding:0 20px 24px;color:var(--sub);font-size:12px}
     <div id="phead"></div>
     <div id="main"><p class="none">자료를 불러오는 중…</p></div>
   </main>
-  <footer>근거: 한국대학교육협의회(어디가 대입정보자료실) 공식 자료와 각 대학 원문(시행계획·모집요강). 표의 쪽수로 원문을 꼭 확인하세요.</footer>
+  <footer>근거: 한국대학교육협의회(어디가 대입정보자료실) 공식 자료와 각 대학 원문(시행계획·모집요강). 자세한 내용은 대학 화면의 [원문 열기]로 원문을 꼭 확인하세요.</footer>
 </div>
 
 <script>
 (function () {
   const 파트들 = ['변경점', '수시', '정시'];
-  const 파트이름 = { 변경점: '변경점', 수시: '수시 전형', 정시: '정시 전형' };
-  const 파트색 = { 변경점: 'g-chg', 수시: 'g-susi', 정시: 'g-jeong' };
+  const 파트이름 = { 변경점: '변경점', 수시: '수시 모집요강', 정시: '정시 모집요강' };
+  const 첫화면 = '대입 기본 정보'; // 파트마다 대학을 고르기 전 첫 화면 이름(2026-12-22 '전국'에서 바꿈)
   const 연도들 = ['2028', '2029'];
   const 지역순 = ['서울', '경기', '인천', '강원', '충북', '충남', '대전', '세종', '광주', '전남', '전북', '대구', '경북', '부산', '울산', '경남', '제주'];
   const 묶음들 = ['메디컬', '최상위', '서울 주요', '지역거점', '교대'];
@@ -201,10 +198,10 @@ footer{padding:0 20px 24px;color:var(--sub);font-size:12px}
     return `현 고${g}`;
   }
 
-  // 위쪽 머리줄(제목 – 대상, 옆에 작은 설명, 대학 화면이면 오른쪽에 전국 첫 화면 단추)
+  // 위쪽 머리줄(제목 – 대상, 옆에 작은 설명, 대학 화면이면 오른쪽에 대입 기본 정보로 돌아가는 단추)
   function 머리(제목, 설명, 뒤로) {
     return `<div class="hhead"><h2>${제목}</h2><span class="muted">${설명}</span>` +
-      (뒤로 ? '<button class="hback" data-home="1">← 전국 첫 화면</button>' : '') + '</div>';
+      (뒤로 ? `<button class="hback" data-home="1">← ${첫화면}</button>` : '') + '</div>';
   }
 
   // ---------- 자료 불러오기 ----------
@@ -236,7 +233,7 @@ footer{padding:0 20px 24px;color:var(--sub);font-size:12px}
 
   // ---------- 위쪽 탭 ----------
   function 탭그리기() {
-    $('#nav').innerHTML = 파트들.map(p => `<div class="tg ${파트색[p]}"><button data-part="${p}" class="${p === 상태.파트 ? 'on' : ''}">${파트이름[p]}</button></div>`).join('') +
+    $('#nav').innerHTML = '<div class="tg">' + 파트들.map(p => `<button data-part="${p}" class="${p === 상태.파트 ? 'on' : ''}">${파트이름[p]}</button>`).join('') + '</div>' +
       '<div class="seg yrs"><span class="sl">학년도</span>' +
       연도들.map(y => `<button data-year="${y}" class="${y === 상태.연도 ? 'on' : ''}">${y}<small>${학년이름(y)}</small></button>`).join('') + '</div>';
     탭높이();
@@ -273,11 +270,11 @@ footer{padding:0 20px 24px;color:var(--sub);font-size:12px}
   const 비율 = (a, b) => (a + b) ? `${Math.round(a / (a + b) * 100)}%` : '-';
   function 변경점대문(y) {
     const d = (DB.대문.변경점 || {})[y] || {};
-    const 머 = 머리('변경점 – 전국', `${y}학년도 · ${학년이름(y)} · 대학 ${DB.목록.length}곳`);
+    const 머 = 머리(`변경점 – ${첫화면}`, `${y}학년도 · ${학년이름(y)} · 대학 ${DB.목록.length}곳`);
     let b = 알림(d.알림);
-    const 항목표 = blk => 표([{ t: '항목', w: '20%', a: 'k' }, { t: '내용' }, { t: '쪽·표', w: '17%', a: 'c' }],
-      (blk.줄 || []).map(z => [esc(z.항목), esc(z.내용), 값(z.쪽, '-')]), '대교협 자료 넣기 전');
-    if (d.전국) b += 카드('전국 한눈에', 항목표(d.전국), d.전국.출처);
+    const 항목표 = blk => 표([{ t: '항목', w: '22%', a: 'k' }, { t: '내용' }],
+      (blk.줄 || []).map(z => [esc(z.항목), esc(z.내용)]), '대교협 자료 넣기 전');
+    if (d.전국) b += 카드(`${y} 대입 한눈에`, 항목표(d.전국), d.전국.출처);
     if (d.제도변화) b += 카드(`${y} 공통 제도 변화`, 항목표(d.제도변화), d.제도변화.출처);
 
     const 공개전 = yd => !yd || (yd.알림 && 빈(yd.중점 && yd.중점.내용) && 빈(yd.모집인원 && yd.모집인원.줄));
@@ -290,7 +287,7 @@ footer{padding:0 20px 24px;color:var(--sub);font-size:12px}
         DB.목록.map((u, i) => ({ id: u.id, c: [이름칸(u), esc(u.지역), `<span class="none">${esc(해들[i] ? '대학별 시행계획 공개 예정(2027년 4월 말)' : '자료 파일 없음')}</span>`] })), '대학 없음');
     } else {
       const 없음 = '<span class="none">-</span>';
-      한눈 = `<p class="src">수시·정시 인원은 정원내 기준(전형기간 자율 제외). 출처: 대교협 「2028학년도 대학입학전형시행계획 주요사항 자료집」 [4-1]. 자료집에 0명으로 적힌 정시 전형은 수시에서 채우지 못한 인원을 넘겨 뽑으므로(자료집 일러두기), 지역 대학의 정시 인원은 실제보다 작게 보입니다.</p>` +
+      한눈 = `<p class="src">수시·정시 인원은 정원내 기준(전형기간 자율 제외). 출처: 대교협 「2028학년도 대학입학전형시행계획 주요사항 자료집」. 자료집에 0명으로 적힌 정시 전형은 수시에서 채우지 못한 인원을 넘겨 뽑으므로(자료집 일러두기), 지역 대학의 정시 인원은 실제보다 작게 보입니다.</p>` +
         표([{ t: '대학', w: '14%' }, { t: '지역', w: '9%', a: 'c' }, { t: '수시', w: '12%', a: 'c' }, { t: '정시', w: '12%', a: 'c' }, { t: '수시 비율', w: '11%', a: 'c' }, { t: '한 줄 중점' }],
           DB.목록.map((u, i) => {
             const yd = 해들[i];
@@ -314,23 +311,23 @@ footer{padding:0 20px 24px;color:var(--sub);font-size:12px}
     if (아직) return [머, b + `<section class="card"><p class="none">시행계획이 나오면 ${+y - 1}학년도와 같은 양식(한 줄 중점, 모집인원, 달라진 점, 원문)으로 채웁니다.</p></section>`];
 
     const 중 = yd.중점 || {};
-    b += 카드('한 줄 중점', `<p>${값(중.내용, '원문 읽기 전')}${중.쪽 ? ` <span class="muted">(원문 ${esc(중.쪽)}쪽)</span>` : ''}</p>`);
+    b += 카드('한 줄 중점', `<p>${값(중.내용, '원문 읽기 전')}</p>`);
 
     const 인 = yd.모집인원 || {};
     const 인줄 = 인.줄 || [];
     const 내 = 인줄.filter(z => z.정원 !== '정원외'), 외 = 인줄.filter(z => z.정원 === '정원외');
-    const 모집줄 = 내.map(z => [esc(z.전형유형), 수(z.수시), 수(z.정시), 값(z.쪽, '-')]);
+    const 모집줄 = 내.map(z => [esc(z.전형유형), 수(z.수시), 수(z.정시)]);
     if (내.length) {
       const a = 인원합(yd, '수시'), bb = 인원합(yd, '정시');
-      모집줄.push({ cls: 'tot', c: [`정원내 합계 <span class="muted">(수시 ${esc(비율(a, bb))})</span>`, 수(a), 수(bb), ''] });
+      모집줄.push({ cls: 'tot', c: [`정원내 합계 <span class="muted">(수시 ${esc(비율(a, bb))})</span>`, 수(a), 수(bb)] });
     }
-    외.forEach(z => 모집줄.push([esc(z.전형유형), 수(z.수시), 수(z.정시), 값(z.쪽, '-')]));
-    b += 카드('모집인원', 표([{ t: '전형 유형' }, { t: '수시', w: '15%', a: 'c' }, { t: '정시', w: '15%', a: 'c' }, { t: '자료집 쪽', w: '15%', a: 'c' }],
+    외.forEach(z => 모집줄.push([esc(z.전형유형), 수(z.수시), 수(z.정시)]));
+    b += 카드('모집인원', 표([{ t: '전형 유형' }, { t: '수시', w: '15%', a: 'c' }, { t: '정시', w: '15%', a: 'c' }],
       모집줄, '대교협 자료 넣기 전') + (인.비고 ? `<p class="cap">${esc(인.비고)}</p>` : ''), 인.출처);
 
     const 달 = yd.달라진점 || {};
-    b += 카드(`${+y - 1} 대비 달라진 점`, 표([{ t: '항목', w: '16%', a: 'k' }, { t: String(+y - 1) }, { t: String(y) }, { t: '원문 쪽', w: '13%', a: 'c' }],
-      (달.줄 || []).map(z => [esc(z.항목), 값(z.이전, '원문 읽기 전'), 값(z.이후, '원문 읽기 전'), 값(z.쪽, '-')]), '원문 읽기 전'), 달.출처);
+    b += 카드(`${+y - 1} 대비 달라진 점`, 표([{ t: '항목', w: '14%', a: 'k' }, { t: String(+y - 1) }, { t: String(y) }],
+      (달.줄 || []).map(z => [esc(z.항목), 값(z.이전, '원문 읽기 전'), 값(z.이후, '원문 읽기 전')]), '원문 읽기 전'), 달.출처);
 
     const 원 = yd.원문 || {};
     b += 카드('원문', 표([{ t: '문서' }, { t: '받은 날', w: '18%', a: 'c' }, { t: '주소', w: '18%', a: 'c' }],
@@ -343,7 +340,7 @@ footer{padding:0 20px 24px;color:var(--sub);font-size:12px}
   const 줄키 = { 수시: '전형', 정시: '모집군' };
   function 전형대문(p, y) {
     const d = DB.대문[p] || {};
-    const 머 = 머리(`${파트이름[p]} – 전국`, `${y}학년도 · ${학년이름(y)} · 대학 ${DB.목록.length}곳`);
+    const 머 = 머리(`${파트이름[p]} – ${첫화면}`, `${y}학년도 · ${학년이름(y)} · 대학 ${DB.목록.length}곳`);
     const 채운곳 = DB.목록.filter(u => ((((DB.파트[p] || {})[u.id] || {})[y] || {})[줄키[p]] || []).length).length;
     let b = !채운곳 ? 알림(d.알림) : '';
     b += 카드('들어갈 내용', 표([{ t: '항목', w: '26%', a: 'k' }, { t: '설명' }], (d.들어갈내용 || []).map(r => r.map(esc)), '-'));
