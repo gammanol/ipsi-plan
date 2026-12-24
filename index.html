@@ -29,12 +29,8 @@ a{color:var(--accent)}
 .ttl p{margin:2px 0 0;font-size:12px;color:var(--sub)}
 .pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
 .pick input[type=search]{flex:1 1 200px;min-width:0}
-.fav{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--sub);cursor:pointer;white-space:nowrap}
-.fav input{accent-color:var(--accent);margin:0}
-.sbtns{display:flex;gap:6px;margin-top:10px}
-.homebtn{flex:1;border:1px solid var(--line);border-radius:8px;background:#f1f5f9;color:var(--ink);font-weight:600;padding:6px 12px;text-align:left}
+.homebtn{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#f1f5f9;color:var(--ink);font-weight:600;padding:6px 12px;text-align:left}
 .homebtn:hover{background:#e8edf3}
-.homebtn.on{background:var(--accent-soft);border-color:#bcd0ea;color:var(--accent)}
 #list{list-style:none;margin:8px 0 0;padding:4px;border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 4px;max-height:260px;overflow-y:auto}
 #list li{display:flex;align-items:center;border-radius:4px}
 #list li:hover{background:var(--soft)}
@@ -45,8 +41,6 @@ a{color:var(--accent)}
 #list li.rh small{font-weight:400;margin-left:4px}
 #list li.rh:hover{background:#fff}
 #open{display:none}
-#list .star{border:none;background:none;color:#c3c9d4;font-size:15px;line-height:1;padding:3px 6px}
-#list .star.fav{color:#f59e0b}
 .count{margin:6px 0 0;font-size:11.5px;color:var(--sub)}
 
 /* 위쪽 탭 + 오른쪽 학년도. 탭은 흰 바탕에 색 없이(선생님 2026-12-22 "탭 색이 너무 화려해"), 고른 탭만 남색 글자 + 아래 3px 남색 줄 */
@@ -70,6 +64,8 @@ main{padding:16px 20px 40px}
 .hhead .muted{font-size:12.5px}
 .hback{margin-left:auto;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:8px;padding:6px 14px;font-weight:600;align-self:center}
 .hback:hover{background:var(--accent-soft)}
+.hhead select{margin-left:auto;align-self:center;padding:6px 10px;border-color:var(--accent);color:var(--accent);font-weight:600}
+.hhead select+.hback{margin-left:0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
 .card h3{font-size:15px;margin:0 0 8px}
 .card p{margin:0}
@@ -107,7 +103,6 @@ table.cmp td.k.sub{padding-left:22px;font-weight:400;color:var(--sub)}
 table.cmp tr.gh td{background:#fafbfc}
 table.cmp tr.hm td{border-bottom:none;padding-bottom:3px}
 table.cmp tr.memo td{font-size:12px;color:var(--sub);padding:0 8px 7px 22px}
-.only{margin:10px 0}
 .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
 .tag.up{background:#fdecec}
 .tag.dn{background:#e8effd}
@@ -125,7 +120,6 @@ table.cmp tr.memo td{font-size:12px;color:var(--sub);padding:0 8px 7px 22px}
 .key b.t{font-weight:700;color:var(--accent)}
 .ks>span{margin-right:12px}
 .ks b{font-weight:700;color:var(--ink)}
-.more{margin:10px 0 0}
 
 /* 막대 그림: 모집인원 비중(남색 한 가지), 정시 인원 변화(0을 가운데 두고 빨강 = 늘어남, 파랑 = 줄어듦) */
 .hb{display:flex;align-items:center;gap:6px;min-height:20px}
@@ -141,33 +135,20 @@ table.cmp tr.memo td{font-size:12px;color:var(--sub);padding:0 8px 7px 22px}
 .dvb .br.up{background:#dc2626;border-radius:0 4px 4px 0}
 .dvb .br.dn{background:#2563eb;border-radius:4px 0 0 4px}
 .dvb .lb{position:absolute;top:4px;font-size:12px;color:var(--ink);white-space:nowrap;padding:0 5px}
-.dvm{padding:6px 2px;font-size:12px;color:var(--sub);border-bottom:1px solid var(--line)}
 
-/* 비교 보기: 조건으로 찾기 */
+/* 지역 단추와 비교할 대학 고르기 */
 .modes{margin-top:8px}
-.conds{display:grid;gap:8px;margin-top:12px}
-.seg.soft button.on{background:var(--accent-soft);color:var(--accent);border-color:#bcd0ea;font-weight:700}
-.conds .g{display:grid;grid-template-columns:66px minmax(0,1fr);align-items:start}
-.conds .g>.sl{padding-top:6px}
-.seg button:disabled{color:#a9b0bd;cursor:default}
-.put{border:1px solid var(--line);background:#fff;color:var(--accent);border-radius:8px;padding:2px 10px;font-size:12px;white-space:nowrap}
-.put:hover{background:var(--accent-soft)}
-.put.on{background:var(--accent-soft);border-color:#bcd0ea;font-weight:700}
-.put:disabled{color:#a9b0bd;background:#fff;cursor:default}
-.hhead .put{align-self:center;padding:6px 12px;font-size:13px}
-.explain{margin:0 0 10px;padding:0;list-style:none;font-size:12.5px;color:var(--sub)}
-.explain b{color:var(--ink)}
-table.cmp tr.uh td{background:var(--soft);padding:7px 8px}
-table.cmp tr.uh .put{float:right}
-
-/* 비교 보기: 나란히 보기(주제 = 줄, 대학 = 칸) */
-.uch{display:inline-flex;align-items:center;gap:4px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 6px 4px 12px;font-weight:700;font-size:13px}
-.uch button{border:none;background:none;color:var(--accent);padding:0 6px;font-size:15px;line-height:1}
-table.nr{min-width:calc(76px + var(--n) * 180px)}
+/* 비교 표의 칸 너비 */
+.c1{width:17%}.c2{width:35%}.c4{width:13%}
+/* 두 해가 같은 점 */
+table.same td.k{width:26%}
+table.same td.k .s,table.same span.s{display:block;font-weight:400;color:var(--sub);font-size:12.5px}
+table.same td.k.sub{padding-left:22px;font-weight:400;color:var(--sub)}
+/* 두 대학 비교(주제 = 줄, 대학 = 칸). 내려도 대학 이름이 보이게 */
+.c0{width:92px}
+table.nr th{position:sticky;top:0;z-index:3}
 table.nr th,table.nr td{border-right:1px solid var(--line)}
 table.nr th:last-child,table.nr td:last-child{border-right:none}
-table.nr th .muted{display:block;font-weight:400}
-table.nr th .pn{display:none}
 table.nr tbody tr{border-bottom:1px solid #d5dae3}
 table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:12.5px}
 .ln{padding:4px 0;border-bottom:1px dashed var(--line);break-inside:avoid}
@@ -178,7 +159,6 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
 .ln.l .a,.ln.l .b{display:block}
 .ln .ar{color:var(--sub)}
 .ln .tag{font-size:11.5px;padding:0 7px}
-.ruler{position:absolute;left:-9999px;top:0;width:281mm;visibility:hidden}
 
 /* 가로형(1200px 이상): 왼쪽 = 대학 고르기, 오른쪽 = 위쪽 탭 + 내용. 탭·머리줄은 내려도 위에 붙어 있음 */
 @media screen and (min-width:1200px){
@@ -187,7 +167,6 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   .ttl{margin:12px 0 0}
   .pick{flex-direction:column;align-items:stretch}
   .pick input[type=search],.pick select{width:100%;flex:none}
-  .fav{margin:2px 0 0}
   #list{display:block;max-height:none;overflow:visible}
   #list .uni{padding:4px 6px}
   .col{min-width:0}
@@ -197,25 +176,17 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   footer{padding:0 24px 24px}
 }
 @media (max-width:1199px){
-  /* 좁은 화면에서 비교 보기일 때는 대학 목록을 접어 결과가 가까이 오게 한다(검색·지역·묶음은 그대로) */
-  body.cmpon #list,body.cmpon .count{display:none}
   /* 고르기 칸과 목록은 접어 두고 [대학 고르기] 단추만 둔다. 첫 화면에서 내용이 바로 보이게 */
-  body:not(.cmpon) #open{display:block}
+  #open{display:block}
   body.unfold .pick,body.unfold #list,body.unfold .count{display:none}
 }
-@media screen and (min-width:1360px){
-  /* 나란히 보기: 내려도 대학 이름이 보이게 */
-  main .tw.nrw{overflow:visible}
-  main table.nr th{position:sticky;top:var(--headh,110px);z-index:3}
-}
+@media screen and (min-width:1200px){ table.nr th{top:var(--headh,110px)} }
 @media print{
   body{background:#fff}
-  .side,nav,footer,.hback,.modes,.put,.only,.noprint{display:none!important}
+  .side,nav,footer,.hback,.modes{display:none!important}
   main{padding:0}
   .card{border:none;border-radius:0;padding:0;margin:0 0 10px}
   .tw{overflow:visible}
-  table.nr th .link{display:none}
-  table.nr th .pn{display:block;font-weight:700;color:var(--accent)}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media (max-width:640px){
@@ -225,33 +196,45 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   nav .yrs{margin-left:0;padding:2px 0 8px}
   main{padding:12px 12px 32px}
   .hhead h2{font-size:19px}
-  .hback{margin-left:0}
+  .hback,.hhead select{margin-left:0}
   .card{padding:12px}
   th,td{padding:6px 6px}
   footer{padding:0 12px 20px}
-  /* 휴대폰: 비교 표는 줄마다 [항목 · 변화] 아래에 [전년도 | 올해] 두 칸 */
-  table.cmp{table-layout:auto}
-  table.cmp colgroup,table.cmp thead{display:none}
-  table.cmp,table.cmp tbody{display:block;width:100%}
-  table.cmp tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px}
-  table.cmp tbody td{border:none;padding:2px 4px;overflow-wrap:anywhere}
-  table.cmp td.k{grid-column:1;grid-row:1;padding-top:8px}
-  table.cmp td.d{grid-column:2;grid-row:1;text-align:right;padding-top:8px}
-  table.cmp td.a{grid-column:1;grid-row:2}
-  table.cmp td.b{grid-column:2;grid-row:2}
-  table.cmp td.a::before,table.cmp td.b::before{content:attr(data-y);display:block;font-size:11px;font-weight:500;color:var(--sub)}
-  table.cmp td.k.sub{padding-left:12px}
-  table.cmp tr.gh td,table.cmp tr.memo td,table.cmp td.none{grid-column:1/-1}
-  table.cmp tr.memo td{padding:2px 4px 4px 12px}
-  table.cmp tbody{padding-bottom:6px}
-  .conds .g{grid-template-columns:1fr;gap:3px}
-  /* 휴대폰: 나란히 보기는 주제마다 대학을 위아래로(main 안에서만 — 종이 크기를 재는 .ruler 는 그대로) */
-  main table.nr{min-width:0}
-  main table.nr colgroup,main table.nr thead{display:none}
-  main table.nr,main table.nr tbody,main table.nr tr,main table.nr td{display:block;width:100%}
-  main table.nr td{border:none;padding:6px 4px}
-  main table.nr td.k{padding:6px 8px;border-radius:6px;font-size:13px;color:var(--ink);margin-top:8px}
-  main table.nr td[data-t]::before{content:attr(data-t);display:block;color:var(--accent);font-weight:700}
+  /* 휴대폰: 숫자만 있는 표는 네 칸 그대로, 나머지 비교 표는 줄마다 [항목 · 변화] 아래에 [전년도 | 올해] 두 칸 */
+  table.cmp:not(.num){table-layout:auto}
+  table.cmp:not(.num) colgroup,table.cmp:not(.num) thead{display:none}
+  table.cmp:not(.num),table.cmp:not(.num) tbody{display:block;width:100%}
+  table.cmp:not(.num) tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px}
+  table.cmp:not(.num) tbody td{border:none;padding:2px 4px;overflow-wrap:anywhere}
+  table.cmp:not(.num) td.k{grid-column:1;grid-row:1;padding-top:8px}
+  table.cmp:not(.num) td.d{grid-column:2;grid-row:1;text-align:right;padding-top:8px}
+  table.cmp:not(.num) td.a{grid-column:1;grid-row:2}
+  table.cmp:not(.num) td.b{grid-column:2;grid-row:2}
+  table.cmp:not(.num) td.a::before,table.cmp:not(.num) td.b::before{content:attr(data-y);display:block;font-size:11px;font-weight:500;color:var(--sub)}
+  table.cmp:not(.num) td.k.sub{padding-left:12px}
+  table.cmp:not(.num) tr.gh td,table.cmp:not(.num) tr.memo td,table.cmp:not(.num) td.none{grid-column:1/-1}
+  table.cmp:not(.num) tr.memo td{padding:2px 4px 4px 12px}
+  table.cmp:not(.num) tbody{padding-bottom:6px}
+  table.cmp:not(.num) tr.n1{grid-template-columns:minmax(0,1fr) auto auto 82px;align-items:center;column-gap:5px}
+  table.cmp:not(.num) tr.n1 td{grid-row:1;padding-top:5px;padding-bottom:5px}
+  table.cmp:not(.num) tr.n1 td.k{grid-column:1}
+  table.cmp:not(.num) tr.n1 td.a{grid-column:2;padding-right:0}
+  table.cmp:not(.num) tr.n1 td.b{grid-column:3;padding-left:0}
+  table.cmp:not(.num) tr.n1 td.d{grid-column:4}
+  table.cmp:not(.num) tr.n1 td.a::before{content:none}
+  table.cmp:not(.num) tr.n1 td.b::before{content:'→ ';display:inline;font-size:inherit}
+  .num .c1{width:31%}.num .c2{width:24%}.num .c4{width:21%}
+  table.num td{font-size:12.5px;padding:6px 4px}
+  table.num td .muted{display:block;font-size:11px}
+  table.num .tag{font-size:11.5px;padding:1px 6px}
+  /* 휴대폰: 두 대학 비교는 주제를 한 줄로 올리고 그 아래 두 대학을 좌우로 */
+  table.nr,table.nr tbody{display:block}
+  table.nr colgroup,table.nr th:first-child{display:none}
+  table.nr thead{display:block;position:sticky;top:0;z-index:3}
+  table.nr tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  table.nr td{border-bottom:none;font-size:12.5px;padding:6px 5px;overflow-wrap:anywhere}
+  table.nr td.k{grid-column:1/-1;border-right:none;padding:5px 8px}
+  table.same td.k{width:36%}
   .key li{grid-template-columns:1fr;gap:0}
   .hb i{width:calc((100% - 44px) * var(--w))}
   .dvr{grid-template-columns:74px minmax(0,1fr) 84px;gap:4px}
@@ -289,13 +272,8 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     <h1>대학별 대입 정리</h1>
     <p>2028·2029학년도 · 대교협 공식 자료와 대학 원문 기준 · 상담용</p>
   </div>
-  <div class="pick">
-    <input type="search" id="q" placeholder="대학 이름 검색" aria-label="대학 이름 검색">
-    <select id="region" aria-label="지역"></select>
-    <select id="group" aria-label="대학 묶음"></select>
-    <label class="fav"><input type="checkbox" id="favOnly"> 관심 대학만 보기</label>
-  </div>
-  <div class="sbtns"><button class="homebtn" id="open" data-open="1">대학 고르기</button><button class="homebtn" id="compare" data-mode="찾기">비교 보기</button></div>
+  <button class="homebtn" id="open" data-open="1">대학 고르기</button>
+  <div class="pick"><input type="search" id="q" placeholder="대학 이름 검색" aria-label="대학 이름 검색"></div>
   <ul id="list"></ul>
   <p class="count" id="count"></p>
 </div>
@@ -320,20 +298,14 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   const 지역순 = ['광주', '전남', '전북', '서울', '경기', '인천', '강원', '충북', '충남', '대전', '세종', '대구', '경북', '부산', '울산', '경남', '제주'];
   DB.목록.sort((a, b) => 지역순.indexOf(a.지역) - 지역순.indexOf(b.지역) || a.이름.localeCompare(b.이름, 'ko'));
   // 지역별 대학 탭의 지역 단추(대학 표와 정시 인원 그림이 함께 쓴다). 고른 지역은 그 기기에 남는다
-  const 지역묶음 = [['광주·전남·전북', ['광주', '전남', '전북']], ['서울', ['서울']], ['경기·인천', ['경기', '인천']], ['강원·충청·대전·세종', ['강원', '충북', '충남', '대전', '세종']], ['대구·경북', ['대구', '경북']], ['부산·울산·경남', ['부산', '울산', '경남']], ['제주', ['제주']], ['모두', 지역순]];
-  const 묶음들 = ['메디컬', '최상위', '서울 주요', '지역거점'];
-  const 최대 = 5; // 나란히 보기에 담는 대학 수
-  // 비교 = null | '찾기' | '나란히', 조건 = 고른 조건 id들, 담은 = 나란히 볼 대학 id들, 돌아갈 = 비교 보기나 지역별 표에서 대학 화면으로 갔을 때 돌아올 자리
-  const 상태 = { 파트: '변경점', 연도: '2028', 대학: null, 달라진것만: false, 비교: null, 조건: [], 담은: [], 주제끔: new Set(), 나란히모두: false, 돌아갈: null, 지역: '광주·전남·전북', 목록폄: false, 펼침: {} };
+  const 지역묶음 = [['광주·전남·전북', ['광주', '전남', '전북']], ['서울', ['서울']], ['경기·인천', ['경기', '인천']], ['강원·충청·대전·세종', ['강원', '충북', '충남', '대전', '세종']], ['대구·경북', ['대구', '경북']], ['부산·울산·경남·제주', ['부산', '울산', '경남', '제주']]];
+  // 정보를 읽는 페이지라 누를 것을 되도록 두지 않는다(선생님 2026-12-24 "조작할게 최소화"). 누르는 것은 탭, 학년도, 지역, 대학, 비교할 대학뿐이다
+  // 상대 = 대학 화면에서 고른 비교할 대학(두 대학 비교), 돌아갈 = 지역별 표에서 대학 화면으로 갔을 때 보던 높이
+  const 상태 = { 파트: '변경점', 연도: '2028', 대학: null, 상대: null, 돌아갈: null, 지역: 지역묶음[0][0], 목록폄: false };
   const $ = s => document.querySelector(s);
 
-  let 관심 = new Set();
-  try { 관심 = new Set(JSON.parse(localStorage.getItem('daeip-fav') || '[]')); } catch (e) {}
-  try { 상태.달라진것만 = localStorage.getItem('daeip-only') === '1'; } catch (e) {}
   try { const r = JSON.parse(localStorage.getItem('daeip-region')); if (지역묶음.some(g => g[0] === r)) 상태.지역 = r; } catch (e) {}
   const 저장 = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  try { 상태.담은 = JSON.parse(localStorage.getItem('daeip-compare') || '[]'); 상태.주제끔 = new Set(JSON.parse(localStorage.getItem('daeip-topics') || '[]')); } catch (e) {}
-  function 관심저장() { try { localStorage.setItem('daeip-fav', JSON.stringify([...관심])); } catch (e) {} }
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const 빈 = v => v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length);
@@ -366,10 +338,10 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     return `현 고${g}`;
   }
 
-  // 위쪽 머리줄(제목 – 대상, 옆에 작은 설명, 대학 화면이면 오른쪽에 첫 화면으로 돌아가는 단추)
-  function 머리(제목, 설명, 뒤로) {
-    return `<div class="hhead"><h2>${제목}</h2><span class="muted">${설명}</span>` +
-      (뒤로 ? (상태.돌아갈 ? `<button class="hback" data-back="1">← ${상태.돌아갈.모드 ? '비교 보기' : 파트이름.지역별}</button>` : `<button class="hback" data-home="1">← ${상태.파트 === '지역별' ? 파트이름.지역별 : '첫 화면'}</button>`) : '') + '</div>';
+  // 위쪽 머리줄(제목 – 대상, 옆에 작은 설명, 대학 화면이면 오른쪽에 돌아가는 단추)
+  function 머리(제목, 설명, 뒤로, 고르개) {
+    const 단추 = 상태.상대 ? `<button class="hback" data-id="${상태.대학}">← ${esc(대학(상태.대학).이름)}</button>` : `<button class="hback" data-home="1">← ${상태.파트 === '지역별' ? 파트이름.지역별 : '첫 화면'}</button>`;
+    return `<div class="hhead"><h2>${제목}</h2><span class="muted">${설명}</span>${고르개 || ''}${뒤로 ? 단추 : ''}</div>`;
   }
 
   // ---------- 자료 불러오기 ----------
@@ -387,23 +359,18 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   }
   const 모두받기 = (p, ids) => Promise.all(ids.map(id => 받기(p, id)));
 
-  // ---------- 주소(#파트/학년도, #지역별/학년도/대학, #지역별/학년도/비교/찾기/조건,조건, #지역별/학년도/비교/나란히/대학,대학) ----------
+  // ---------- 주소(#파트/학년도, #지역별/학년도/대학, #지역별/학년도/대학/비교할 대학) ----------
   function 주소읽기() {
-    const [p, y, id, 모드, 값들] = decodeURIComponent(location.hash.slice(1)).split('/');
+    let [p, y, id, 상대, 값들] = decodeURIComponent(location.hash.slice(1)).split('/');
+    if (id === '비교') [id, 상대] = (상대 === '나란히' && 값들 || '').split(','); // 예전 비교 보기 주소는 앞의 두 대학만, 조건 찾기 주소는 지역별 화면으로
     if (파트들.includes(p)) 상태.파트 = p;
     if (연도들.includes(y)) 상태.연도 = y;
     상태.대학 = 대학(id) ? id : null;
-    상태.비교 = 자료칸(상태.파트) === '변경점' && id === '비교' ? (모드 === '나란히' ? 모드 : '찾기') : null;
-    if (상태.파트 === '변경점' && (상태.대학 || 상태.비교)) 상태.파트 = '지역별'; // 예전 주소(#변경점/2028/jnu)도 열린다
+    if (상태.파트 === '변경점' && id !== undefined) 상태.파트 = '지역별'; // 예전 주소(#변경점/2028/jnu)도 열린다
+    상태.상대 = 상태.파트 === '지역별' && 상태.대학 && 대학(상대) && 상대 !== id ? 상대 : null;
     상태.돌아갈 = null; 상태.목록폄 = false;
-    if (상태.비교 === '찾기') 상태.조건 = (값들 || '').split(',').filter(조건);
-    if (상태.비교 === '나란히' && 값들) 상태.담은 = 값들.split(',');
-    상태.담은 = [...new Set(상태.담은)].filter(대학).slice(0, 최대);
   }
-  function 주소글() {
-    const 값 = 상태.비교 === '찾기' ? 상태.조건 : 상태.담은;
-    return `#${상태.파트}/${상태.연도}` + (상태.비교 ? `/비교/${상태.비교}` + (값.length ? '/' + 값.join(',') : '') : 상태.대학 ? `/${상태.대학}` : '');
-  }
+  const 주소글 = () => `#${상태.파트}/${상태.연도}` + (상태.대학 ? `/${상태.대학}` : '') + (상태.상대 ? `/${상태.상대}` : '');
   function 주소쓰기() {
     const h = 주소글();
     if (decodeURIComponent(location.hash) === h) return;
@@ -424,28 +391,12 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   }
 
   // ---------- 왼쪽 대학 목록 ----------
-  function 고르기칸채우기() {
-    const 지역 = [...new Set(DB.목록.map(u => u.지역))].sort((a, b) => 지역순.indexOf(a) - 지역순.indexOf(b));
-    $('#region').innerHTML = '<option value="">지역 전체</option>' + 지역.map(r => `<option>${esc(r)}</option>`).join('');
-    $('#group').innerHTML = '<option value="">묶음 전체</option>' + 묶음들.map(g => `<option>${esc(g)}</option>`).join('');
-  }
-  function 거른대학() {
-    const q = $('#q').value.trim(), r = $('#region').value, g = $('#group').value, f = $('#favOnly').checked;
-    return DB.목록.filter(u =>
-      (!q || (u.이름 + u.정식이름).includes(q)) && (!r || u.지역 === r) &&
-      (!g || (u.묶음 || []).includes(g)) && (!f || 관심.has(u.id)));
-  }
   function 목록그리기() {
-    const g = $('#group').value, 보일 = 거른대학();
+    const q = $('#q').value.trim(), 보일 = DB.목록.filter(u => !q || (u.이름 + u.정식이름).includes(q));
     const 제목 = (u, i) => i && 보일[i - 1].지역 === u.지역 ? '' : `<li class="rh">${esc(u.지역)}<small>${보일.filter(v => v.지역 === u.지역).length}</small></li>`;
-    $('#list').innerHTML = 보일.map((u, i) => 제목(u, i) + `<li class="${u.id === 상태.대학 ? 'on' : ''}">` +
-      `<button class="uni" data-id="${u.id}">${esc(u.이름)}</button>` +
-      `<button class="star${관심.has(u.id) ? ' fav' : ''}" data-fav="${u.id}" aria-label="${esc(u.이름)} 관심 대학 ${관심.has(u.id) ? '빼기' : '넣기'}">${관심.has(u.id) ? '★' : '☆'}</button></li>`).join('');
+    $('#list').innerHTML = 보일.map((u, i) => 제목(u, i) + `<li class="${u.id === 상태.대학 ? 'on' : ''}"><button class="uni" data-id="${u.id}">${esc(u.이름)}</button></li>`).join('');
     $('#count').textContent = 보일.length === DB.목록.length ? `대학 ${DB.목록.length}곳` : `${DB.목록.length}곳 가운데 ${보일.length}곳`;
-    if (g && !DB.목록.some(u => (u.묶음 || []).length)) $('#count').textContent += ' · 묶음은 아직 정하기 전입니다';
-    $('#compare').classList.toggle('on', !!상태.비교);
-    document.body.classList.toggle('cmpon', !!상태.비교);
-    document.body.classList.toggle('unfold', !상태.비교 && !상태.목록폄);
+    document.body.classList.toggle('unfold', !상태.목록폄);
     $('#open').textContent = 상태.목록폄 ? '대학 목록 접기' : 상태.대학 ? '다른 대학 고르기' : '대학 고르기';
   }
 
@@ -482,7 +433,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     return [a, b, d];
   }
   const 범례 = '<p class="legend"><b class="up">빨강 ▲</b> 늘어남·새로 생김 <b class="dn">파랑 ▼</b> 줄어듦·없어짐 <b class="hl">노란 바탕</b> 바뀐 곳</p>';
-  // '달라진 것만 보기'에서 접을 줄: 변화가 같음·문구 정리이고, 바뀐 곳 표시나 덧글 차이가 없는 줄(인원은 같아도 안쪽 구성이 바뀐 줄, 메모에 달라진 내용이 적힌 줄은 접지 않는다)
+  // 대학 화면에서 '달라진 점'이 아니라 '같은 점'에 넣을 줄: 변화가 같음·문구 정리이고, 바뀐 곳 표시나 덧글 차이가 없는 줄(인원은 같아도 안쪽 구성이 바뀐 줄, 메모에 달라진 내용이 적힌 줄은 달라진 점에 둔다)
   const 표시있음 = s => /\*\*|\{\+|\{-/.test(String(s == null ? '' : s));
   const 메모에변화 = t => /→|줄어듦|늘어남|새로 생김|2028은 |2029는 /.test(t || '');
   function 같은줄(z) {
@@ -492,32 +443,36 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     return 같 && !메모에변화(z.메모) && !표시있음(z.이후) && !표시있음(덧[1]) && (덧[0] || '') === (덧[1] || '');
   }
   const 제목줄 = z => z.이전 === undefined && z.이후 === undefined;
-  const 표머리 = (앞, 뒤) => '<div class="tw"><table class="cmp"><colgroup><col style="width:17%"><col style="width:35%"><col style="width:35%"><col style="width:13%"></colgroup>' +
+  const 표머리 = (앞, 뒤, 꼴) => `<div class="tw"><table class="cmp${꼴 ? ' ' + 꼴 : ''}"><colgroup><col class="c1"><col class="c2"><col class="c2"><col class="c4"></colgroup>` +
     `<thead><tr><th>항목</th><th>${esc(앞)}</th><th>${esc(뒤)}</th><th>변화</th></tr></thead>`;
-  // 비교 줄 하나. 항 = 항목 이름(비면 세부만 들여 쓴다)
-  function 비교줄(z, 항, 앞, 뒤) {
-    const 이름 = 빈(항) ? `<td class="k sub">${esc(z.세부)}</td>` : `<td class="k">${esc(항)}${빈(z.세부) ? '' : `<span class="s">${esc(z.세부)}</span>`}</td>`;
+  const 항목칸 = z => 빈(z.항목) ? `<td class="k sub">${esc(z.세부)}</td>` : `<td class="k">${esc(z.항목)}${빈(z.세부) ? '' : `<span class="s">${esc(z.세부)}</span>`}</td>`;
+  // 비교 줄 하나. 항목이 비면 세부만 들여 쓴다
+  function 비교줄(z, 앞, 뒤) {
+    const 이름 = 항목칸(z);
     const 메 = z.메모 ? `<tr class="memo"><td colspan="4">※ ${꾸민글(z.메모)}</td></tr>` : '';
     if (제목줄(z)) return `<tr class="gh">${이름.replace('<td', '<td colspan="4"')}</tr>` + 메;
     const [a, b, d] = 비교칸(z);
-    return `<tr${z.메모 ? ' class="hm"' : ''}>${이름}<td class="a" data-y="${esc(앞)}">${a}</td><td class="b" data-y="${esc(뒤)}">${b}</td><td class="d">${d}</td></tr>` + 메;
+    const 한줄 = typeof z.이전 === 'number' && typeof z.이후 === 'number' && 빈(z.덧); // 숫자만 있는 줄은 휴대폰에서 한 줄로
+    return `<tr class="${z.메모 ? 'hm' : ''}${한줄 ? ' n1' : ''}">${이름}<td class="a" data-y="${esc(앞)}">${a}</td><td class="b" data-y="${esc(뒤)}">${b}</td><td class="d">${d}</td></tr>` + 메;
   }
-  function 비교표(줄들, 앞, 뒤, 빈문구, 달라진것만) {
+  // 꼴 'num' = 숫자만 있는 표(휴대폰에서도 네 칸 그대로)
+  function 비교표(줄들, 앞, 뒤, 꼴) {
     const 묶 = [];
     (줄들 || []).forEach(z => { if (!빈(z.항목) || !묶.length) 묶.push([z]); else 묶[묶.length - 1].push(z); });
-    let h = 표머리(앞, 뒤);
-    if (!묶.length) return h + `<tbody><tr><td colspan="4" class="none">${esc(빈문구)}</td></tr></tbody></table></div>`;
-    const 접은항목 = [];
-    묶.forEach(g => {
-      const 보일 = 달라진것만 ? g.filter(z => !같은줄(z)) : g;
-      if (보일.every(제목줄) && 달라진것만) { 접은항목.push(g[0].항목); return; }
-      h += '<tbody>';
-      // 항목 이름이 붙은 첫 줄이 접히면 다음 줄이 이름을 이어받는다
-      보일.forEach((z, i) => { h += 비교줄(z, i === 0 && 빈(z.항목) ? g[0].항목 : z.항목, 앞, 뒤); });
-      h += '</tbody>';
-    });
-    return h + '</table></div>' + (접은항목.length ? `<p class="cap">${esc(앞)}와 같아서 접은 항목: ${esc(접은항목.join(' · '))}</p>` : '') + 범례;
+    return 표머리(앞, 뒤, 꼴) + 묶.map(g => '<tbody>' + g.map(z => 비교줄(z, 앞, 뒤)).join('') + '</tbody>').join('') + '</table></div>';
   }
+  // 세부만 있는 줄에 위 항목 이름을 채워 넣은 목록. 항목차례는 그 반대(앞줄과 같은 항목 이름은 비워 세부만 들여 쓴다)
+  function 이어(줄들) { let 항 = ''; return (줄들 || []).map(z => { 항 = z.항목 || 항; return Object.assign({}, z, { 항목: 항 }); }); }
+  const 항목차례 = 줄들 => 줄들.map((z, i) => i && 줄들[i - 1].항목 === z.항목 ? Object.assign({}, z, { 항목: '' }) : z);
+  // 두 해가 같은 줄을 한 칸으로: 글이 조금 다르면 올해 글 아래에 전년도 글을 작게 붙인다
+  function 같은글(z, 앞) {
+    if (typeof z.이전 === 'number') return 비교칸(z)[1];
+    const a = String(z.이전 == null ? '' : z.이전), b = String(z.이후 == null ? '' : z.이후);
+    if (b === '' || b === '같음' || b === '그대로' || b === a) return 꾸민글(a);
+    if (/^같음/.test(b)) return `${꾸민글(a)} <span class="muted">${꾸민글(b.replace(/^같음\s*[.—]?\s*/, ''))}</span>`;
+    return `${꾸민글(b)}<span class="muted s">${esc(앞)}: ${꾸민글(a)}</span>`;
+  }
+  const 같은표 = (줄들, 앞) => '<table class="same"><tbody>' + 항목차례(줄들).map(z => `<tr>${항목칸(z)}<td>${같은글(z, 앞)}${z.메모 ? `<span class="muted s">※ ${꾸민글(z.메모)}</span>` : ''}</td></tr>`).join('') + '</tbody></table>';
 
   // ---------- 핵심 변화(중점.핵심 = [[주제, 바뀐 내용], …]) ----------
   const 핵심들 = yd => (yd && yd.중점 && yd.중점.핵심) || [];
@@ -530,7 +485,6 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
 
   const 지역대학 = () => { const g = 지역묶음.find(g => g[0] === 상태.지역); return DB.목록.filter(u => g[1].includes(u.지역)); };
   const 지역단추 = () => `<div class="seg modes"><span class="sl">지역</span>${지역묶음.map(([n, r]) => `<button data-area="${esc(n)}" class="${n === 상태.지역 ? 'on' : ''}">${esc(n)}<small>${DB.목록.filter(u => r.includes(u.지역)).length}</small></button>`).join('')}</div>`;
-  const 펼침단추 = (k, 폄글, 접글) => `<div class="seg more"><button data-more="${k}">${상태.펼침[k] ? 접글 : 폄글}</button></div>`;
 
   // 정시 모집 인원 변화: 대학 원문의 모집 인원 줄에서 두 해를 가져와 늘고 준 만큼을 막대로 견준다
   function 정시인원(id) {
@@ -542,32 +496,37 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   function 정시그림(us) {
     const 모 = us.map(u => ({ u, v: 정시인원(u.id) })), 있 = 모.filter(x => x.v).map(x => ({ u: x.u, a: x.v[0], b: x.v[1], 차: x.v[1] - x.v[0] })).sort((p, q) => q.차 - p.차);
     if (!있.length) return '<p class="none">원문 읽기 전</p>';
-    const 긴 = 있.length > 30, 볼 = 긴 && !상태.펼침.정시 ? 있.slice(0, 10).concat(null, 있.slice(-10)) : 있;
     const 늘 = Math.max(0, ...있.map(x => x.차)), 줄 = Math.max(0, ...있.map(x => -x.차)), 폭 = 늘 + 줄 || 1, 영 = 줄 / 폭 * 100, 글 = n => n.toLocaleString('ko-KR');
     const 덧 = Object.entries((DB.비교.정시덧 || {})[상태.연도] || {}).filter(([id]) => us.some(u => u.id === id)).map(t => t[1]);
-    return '<div class="dv">' + 볼.map(x => {
-      if (!x) return `<div class="dvm">가운데 ${있.length - 20}곳은 접었습니다</div>`;
+    return '<div class="dv">' + 있.map(x => {
       const w = Math.abs(x.차) / 폭 * 100, 늚 = x.차 > 0;
       const 막 = !x.차 ? '' : `<i class="br ${늚 ? 'up' : 'dn'}" style="${늚 ? 'left' : 'right'}:${늚 ? 영 : 100 - 영}%;width:${w}%"></i>`;
       const 표 = !x.차 ? `<span class="lb" style="left:${영}%">같음</span>` : `<span class="lb" style="${늚 ? `left:${영 + w}%` : `right:${100 - 영 + w}%`}">${늚 ? '▲' : '▼'} ${글(Math.abs(x.차))}</span>`;
       return `<div class="dvr" title="${esc(x.u.이름)} 정시 ${글(x.a)}명 → ${글(x.b)}명">${이름칸(x.u)}<div class="dvb"><i class="ax" style="left:${영}%"></i>${막}${표}</div><span class="vv">${글(x.a)} → <b>${글(x.b)}</b></span></div>`;
-    }).join('') + '</div>' + (긴 ? 펼침단추('정시', `${있.length}곳 모두 보기`, '많이 바뀐 20곳만 보기') : '') +
+    }).join('') + '</div>' +
       `<p class="cap">대학 원문에 적힌 정시 인원(대부분 정원 내)입니다. 수시에서 채우지 못해 정시로 넘어오는 인원은 들어 있지 않습니다.${덧.length ? ` ${esc(덧.join(', '))}입니다.` : ''}${모.length > 있.length ? ` 뺀 곳: ${esc(모.filter(x => !x.v).map(x => x.u.이름).join(' · '))}` : ''}</p>`;
   }
 
-  // 기본 정보 탭: 대입 전체 인원(큰 줄만, 펼치기) → 공통 제도 변화. 대학별 내용은 넣지 않는다(선생님 2026-12-24)
+  // 기본 정보 탭: 대입 전체 인원 → 공통 제도 변화 → 전형 일정. 대학별 내용은 넣지 않는다(선생님 2026-12-24)
   function 변경점대문(y) {
     const d = (DB.대문.변경점 || {})[y] || {}, 앞 = `${+y - 1}학년도`, 뒤 = `${y}학년도`;
     let b = 알림(d.알림);
-    if (d.한눈에) b += 카드(`${y} 대입 전체 인원`, 비교표(상태.펼침.전체 ? d.한눈에.줄 : d.한눈에.줄.filter(z => !빈(z.항목) && 빈(z.세부)), 앞, 뒤, '대교협 자료 넣기 전') + 펼침단추('전체', '전형 유형별 인원까지 펼치기', '큰 줄만 보기'), d.한눈에.출처);
-    if (d.제도변화) b += 카드(`${y} 공통 제도 변화`, 비교표(d.제도변화.줄, 앞, 뒤, '대교협 자료 넣기 전'), d.제도변화.출처);
+    if (d.한눈에) {
+      const 모 = 이어(d.한눈에.줄), 찾 = k => 모.find(z => `${z.항목}|${z.세부 || ''}` === k);
+      b += 카드(`${y} 대입 전체 인원`, 비교표(d.한눈에.보이기.flatMap(([제목, 키들]) => [{ 항목: 제목 }].concat(키들.map(k => Object.assign({}, 찾(k), { 항목: k.replace('|', ' ').trim(), 세부: '', 메모: '' })))), 앞, 뒤, 'num'), d.한눈에.출처);
+    }
+    if (d.제도변화) {
+      const 모 = 이어(d.제도변화.줄), 일정 = 모.filter(z => z.항목 === '전형 일정').map(z => Object.assign({}, z, { 항목: z.세부, 세부: '' }));
+      b += 카드(`${y} 공통 제도 변화`, 비교표(항목차례(모.filter(z => z.항목 !== '전형 일정')), 앞, 뒤) + 범례, d.제도변화.출처);
+      if (일정.length) b += 카드(`${y} 전형 일정`, 비교표(일정, 앞, 뒤));
+    }
     return [머리(첫화면, `${뒤} · ${학년이름(y)}`), b];
   }
   // 지역별 대학 탭: 지역 단추 → 대학 표(핵심 변화) → 정시 모집 인원 변화
   function 지역대문(y, 준비) {
     const us = 지역대학(), 해들 = us.map(u => (DB.파트.변경점[u.id] || {})[y]), 기다림 = '<p class="none">대학별 자료를 불러오는 중…</p>';
     const 머 = 머리(파트이름.지역별, `${y}학년도 · ${학년이름(y)} · 대학 ${DB.목록.length}곳`) + 지역단추();
-    const 곳 = 상태.지역 === '모두' ? `대학 ${us.length}곳` : `${상태.지역} 대학 ${us.length}곳`;
+    const 곳 = `${상태.지역} 대학 ${us.length}곳`;
     let 한눈;
     if (!준비) 한눈 = 기다림;
     else if (해들.every(공개전)) {
@@ -587,12 +546,12 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
         '<p class="cap">줄을 누르면 그 대학 화면으로 갑니다. 수시·정시 인원은 정원내 기준(전형기간 자율 제외)이고 출처는 대교협 「2028학년도 대학입학전형시행계획 주요사항 자료집」입니다. 자료집에 0명으로 적힌 정시 전형은 수시에서 채우지 못한 인원을 넘겨 뽑으므로, 지역 대학의 정시 인원은 실제보다 작게 보입니다.</p>';
     }
     let b = 카드(`${곳} 핵심 변화`, 한눈);
-    if (조건들().length) b += 카드(`정시 모집 인원 변화 – ${곳}`, `<p class="src">${+y - 1}학년도 → ${y}학년도, 많이 늘어난 대학부터</p>` + (준비 ? 정시그림(us) : 기다림));
+    if (준비 && !해들.every(공개전)) b += 카드(`정시 모집 인원 변화 – ${곳}`, `<p class="src">${+y - 1}학년도 → ${y}학년도, 많이 늘어난 대학부터</p>` + 정시그림(us));
     return [머, b];
   }
   function 변경점대학(u, y) {
     const yd = (DB.파트.변경점[u.id] || {})[y];
-    const 머 = 머리(`${파트이름.지역별} – ${esc(u.정식이름)}`, `${y}학년도 · ${학년이름(y)} · ${대학정보(u)}`, true).replace('<button class="hback"', 담기(u) + '<button class="hback"');
+    const 머 = 머리(`${파트이름.지역별} – ${esc(u.정식이름)}`, `${y}학년도 · ${학년이름(y)} · ${대학정보(u)}`, true, 공개전(yd) ? '' : 대학고르개('cmpNew', null, u.id));
     if (!yd) return [머, `<p class="note">자료 파일이 없습니다(자료/변경점/${esc(u.id)}.js).</p>`];
     let b = 알림(yd.알림);
     if (공개전(yd)) return [머, b + `<section class="card"><p class="none">시행계획이 나오면 ${+y - 1}학년도와 같은 양식(핵심 변화, 모집인원, 달라진 점, 원문)으로 채웁니다.</p></section>`];
@@ -611,12 +570,11 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     b += 카드('모집인원', 표([{ t: '전형 유형', w: '30%' }, { t: '정원내 비중' }, { t: '수시', w: '14%', a: 'c' }, { t: '정시', w: '14%', a: 'c' }],
       모집줄, '대교협 자료 넣기 전') + (인.비고 ? `<p class="cap">${esc(인.비고)}</p>` : ''), 인.출처);
 
-    const 달 = yd.달라진점 || {}, 볼줄 = (달.줄 || []).filter(z => !안내없음(z)), 권장없음 = 볼줄.length < (달.줄 || []).length;
-    const 같은수 = 볼줄.filter(같은줄).length;
-    const 고르개 = !같은수 ? '' : `<div class="seg only"><button data-only="0" class="${상태.달라진것만 ? '' : 'on'}">모두 보기</button><button data-only="1" class="${상태.달라진것만 ? 'on' : ''}">달라진 것만 보기</button>` +
-      `<span class="muted">${상태.달라진것만 ? `같은 줄 ${같은수}개를 접었습니다` : `같은 줄 ${같은수}개 포함`}</span></div>`;
-    b += 카드(`${+y - 1} 대비 달라진 점`, 고르개 + 비교표(볼줄, `${+y - 1}학년도`, `${y}학년도`, '원문 읽기 전', 상태.달라진것만) +
-      (권장없음 ? '<p class="cap">권장 과목은 두 해 모두 시행계획에 안내가 없습니다.</p>' : ''), 달.출처);
+    const 달 = yd.달라진점 || {}, 앞 = `${+y - 1}학년도`, 온줄 = 이어(달.줄), 볼줄 = 온줄.filter(z => !안내없음(z)), 같 = 볼줄.filter(z => !제목줄(z) && 같은줄(z));
+    // 딸린 줄이 모두 '같은 점'으로 간 묶음 제목은 뺀다
+    const 다름 = 볼줄.filter(z => 제목줄(z) ? 볼줄.some(v => v.항목 === z.항목 && !제목줄(v) && !같은줄(v)) : !같은줄(z));
+    b += 카드(`${+y - 1} 대비 달라진 점`, 다름.length ? 비교표(항목차례(다름), 앞, `${y}학년도`) + 범례 : `<p class="none">${온줄.length ? '달라진 점 없음' : '원문 읽기 전'}</p>`, 달.출처);
+    if (같.length) b += 카드(`${앞}와 같은 점`, 같은표(같, 앞) + (볼줄.length < 온줄.length ? '<p class="cap">권장 과목은 두 해 모두 시행계획에 안내가 없습니다.</p>' : ''));
 
     const 원 = yd.원문 || {};
     b += 카드('원문', 표([{ t: '문서' }, { t: '받은 날', w: '18%', a: 'c' }, { t: '주소', w: '18%', a: 'c' }],
@@ -625,65 +583,15 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     return [머, b];
   }
 
-  // ---------- 비교 보기 ----------
-  // 공통 분류표(자료/비교.js)는 '어느 대학의 어느 줄'인지만 가리키고, 내용은 늘 자료/변경점/<대학>.js 에서 가져온다.
-  function 조건들() { return (DB.비교 || {})[상태.연도] || []; }
-  function 조건(id) { return 조건들().find(c => c.id === id); }
-  const 비교준비글 = () => `대학별 ${상태.연도} 시행계획이 나오면 조건으로 찾기와 나란히 보기를 채웁니다.`;
-  // 비교 줄마다 항목 이름을 채워 넣은 목록(세부만 있는 줄은 위 항목을 이어받음)
-  function 편줄(id) {
-    let 항 = '';
-    return ((((DB.파트.변경점[id] || {})[상태.연도] || {}).달라진점 || {}).줄 || []).map(z => { 항 = z.항목 || 항; return Object.assign({}, z, { 항목: 항 }); });
-  }
-  // 학교폭력은 대학 화면에서만 보여 준다(선생님 2026-12-24 "비교 보기에서는 필요 없을거 같아"). 주제 목록에 없어 나란히 보기에 나오지 않는다
+  // ---------- 두 대학 비교 ----------
+  // 대학 화면에서 비교할 대학을 하나 고르면, 달라진 것만 주제별로 좌우에 놓는다. 고르는 것은 두 대학뿐이다(선생님 2026-12-24)
+  const 편줄 = id => 이어((((DB.파트.변경점[id] || {})[상태.연도] || {}).달라진점 || {}).줄);
+  // 학교폭력은 대학 화면에서만 보여 준다(선생님 2026-12-24 "비교 보기에서는 필요 없을거 같아"). 주제 목록에 없어 비교에 나오지 않는다
   const 줄주제 = z => /학교폭력/.test(z.세부 || '') ? '학교폭력' : (((DB.비교.주제 || []).find(t => t[1].includes(z.항목))) || ['그 밖에'])[0];
-  const 맞는대학 = (us, ids) => us.filter(u => ids.every(i => 조건(i).줄[u.id]));
-  function 담기(u) {
-    const 있 = 상태.담은.includes(u.id), 꽉 = !있 && 상태.담은.length >= 최대;
-    return `<button class="put${있 ? ' on' : ''}" data-put="${u.id}"${꽉 ? ` disabled title="나란히 보기는 ${최대}곳까지 담습니다"` : ''}>${있 ? '나란히 보기에서 빼기' : 꽉 ? `${최대}곳을 다 담음` : '나란히 보기에 담기'}</button>`;
-  }
-  // 조건 단추(묶음마다 한 줄). 숫자 = 이미 고른 조건에 이것까지 더했을 때 남는 대학 수
-  function 조건단추(us, 고른) {
-    const 묶 = [...new Set(조건들().map(c => c.묶음))];
-    return '<div class="conds">' + 묶.map(g => `<div class="g"><span class="sl muted">${esc(g)}</span><div class="seg">` + 조건들().filter(c => c.묶음 === g).map(c => {
-      const 켬 = 고른.includes(c.id), n = 맞는대학(us, 켬 ? 고른 : 고른.concat(c.id)).length;
-      return `<button data-cond="${c.id}" class="${켬 ? 'on' : ''}"${n || 켬 ? '' : ' disabled'}>${esc(c.짧은이름)}<small>${n}</small></button>`;
-    }).join('') + '</div></div>').join('') + '</div>';
-  }
-  const 모드단추 = () => `<div class="seg modes"><button data-mode="찾기" class="${상태.비교 === '찾기' ? 'on' : ''}">조건으로 찾기</button><button data-mode="나란히" class="${상태.비교 === '나란히' ? 'on' : ''}">나란히 보기<small>${상태.담은.length}곳</small></button></div>`;
-
-  function 찾기화면(준비) {
-    const y = 상태.연도, 앞 = `${+y - 1}학년도`, 뒤 = `${y}학년도`;
-    const 머 = 머리('비교 보기 – 조건으로 찾기', `${y}학년도 · ${학년이름(y)}`) + 모드단추();
-    if (!조건들().length) return [머, `<section class="card"><p class="none">${esc(비교준비글())}</p></section>`];
-    const us = 거른대학(), 고른 = 상태.조건, 찾은 = 고른.length ? 맞는대학(us, 고른) : [];
-    const 좁힘 = us.length < DB.목록.length ? `지금은 지역·묶음·관심 대학 등으로 고른 ${us.length}곳에서만 찾습니다.` : '지역·묶음·관심 대학을 고르면 그 안에서만 찾습니다.';
-    let b = 카드('조건 고르기', `<p class="src">여러 개를 누르면 모두 해당하는 대학만 남습니다. ${좁힘}</p>` + 조건단추(us, 고른) +
-      (고른.length ? '<div class="seg only"><button data-clear="1">고른 조건 지우기</button></div>' : ''));
-    if (!고른.length) return [머, b + '<section class="card"><p class="none">위에서 조건을 누르면 해당하는 대학과 바뀐 내용이 여기에 나옵니다.</p></section>'];
-    const cs = 고른.map(조건);
-    let 안 = '<ul class="explain">' + cs.map(c => `<li><b>${esc(c.이름)}</b> – ${esc(c.설명)}</li>`).join('') + '</ul>';
-    if (!찾은.length) 안 += '<p class="none">모두 해당하는 대학이 없습니다.</p>';
-    else if (!준비) 안 += '<p class="none">대학별 자료를 불러오는 중…</p>';
-    else {
-      안 += 표머리(앞, 뒤) + 찾은.map(u => {
-        const 키 = new Set(cs.flatMap(c => c.줄[u.id]));
-        const 인원 = cs.map(c => {
-          if (c.인원) return `${c.짧은이름} ${c.인원[u.id].map(n => n.toLocaleString('ko-KR')).join(' → ')}명`;
-          if (!c.자료집인원) return '';
-          const 줄 = ((((DB.파트.변경점[u.id] || {})[y] || {}).모집인원 || {}).줄 || []).filter(z => z.정원 !== '정원외' && z.전형유형 === c.자료집인원);
-          return `${c.짧은이름} ${줄.reduce((s, z) => s + (Number(z.수시) || 0) + (Number(z.정시) || 0), 0).toLocaleString('ko-KR')}명`;
-        }).filter(Boolean);
-        return `<tbody><tr class="gh uh"><td colspan="4">${담기(u)}<button class="link" data-id="${u.id}">${esc(u.이름)}</button> <span class="muted">${[esc(u.지역)].concat(인원).join(' · ')}</span></td></tr>` +
-          편줄(u.id).filter(z => 키.has(`${z.항목}|${z.세부 || ''}`)).map(z => 비교줄(z, z.항목, 앞, 뒤)).join('') + '</tbody>';
-      }).join('') + '</table></div>' + 범례;
-    }
-    안 += '<p class="cap">이 페이지의 비교 표에 적은 줄에서 찾은 결과입니다. 대학 이름을 누르면 그 대학의 나머지 내용과 원문을 볼 수 있습니다.</p>';
-    b += 카드(`${cs.map(c => `${c.묶음} ${c.짧은이름}`).join(' + ')} – ${us.length}곳 가운데 ${찾은.length}곳`, 안);
-    return [머, b];
-  }
-
-  // 나란히 보기의 한 줄: 세부 이름 [변화] 전년도(회색) → 올해. 긴 글은 전년도와 올해를 위아래로
+  // 고른 = 지금 고른 대학(없으면 첫 줄에 '다른 대학과 비교'), 뺄 = 목록에서 뺄 대학
+  const 대학고르개 = (id, 고른, 뺄) => `<select id="${id}" aria-label="비교할 대학">${고른 ? '' : '<option value="">다른 대학과 비교</option>'}` +
+    지역순.filter(r => DB.목록.some(u => u.지역 === r)).map(r => `<optgroup label="${r}">${DB.목록.filter(u => u.지역 === r && u.id !== 뺄).map(u => `<option value="${u.id}"${u.id === 고른 ? ' selected' : ''}>${esc(u.이름)}</option>`).join('')}</optgroup>`).join('') + '</select>';
+  // 비교의 한 줄: 세부 이름 [변화] 전년도(회색) → 올해. 긴 글은 전년도와 올해를 위아래로
   function 나란줄(z, 주제) {
     if (제목줄(z)) return '';
     const [a, b, d] = 비교칸(z), 앞없음 = 빈(z.이전) || z.이전 === '-', 그대로 = z.이후 === '같음' || 빈(z.이후);
@@ -693,69 +601,20 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     const 글 = (앞없음 ? '' : `<span class="a">${a}</span>`) + (그대로 ? '' : (앞없음 ? '' : 긴 ? ' ' : ' <span class="ar">→</span> ') + `<span class="b">${!앞없음 && 긴 ? '<span class="ar">→</span> ' : ''}${b}</span>`);
     return `<div class="ln${긴 ? ' l' : ''}"><span class="s">${esc(이름)}</span> ${긴 ? d + ' ' + 글 : 글 + ' ' + d}${메 ? `<span class="muted"> ※ ${꾸민글(z.메모)}</span>` : ''}</div>`;
   }
-  function 나란히화면(준비) {
-    const y = 상태.연도, us = 상태.담은.map(대학), 담긴관심 = [...관심].filter(대학);
-    const 머 = 머리('비교 보기 – 나란히 보기', `${y}학년도 · ${학년이름(y)}`) + 모드단추();
-    if (!조건들().length) return [머, `<section class="card"><p class="none">${esc(비교준비글())}</p></section>`];
-    const 남은 = DB.목록.filter(u => !상태.담은.includes(u.id));
-    let b = `<section class="card noprint"><h3>대학 고르기</h3><div class="seg">` + us.map(u => `<span class="uch">${esc(u.이름)}<button data-put="${u.id}" aria-label="${esc(u.이름)} 빼기">×</button></span>`).join('') +
-      (us.length < 최대 ? '<select id="addU" aria-label="대학 더하기"><option value="">+ 대학 더하기</option>' + 지역순.filter(r => 남은.some(u => u.지역 === r)).map(r => `<optgroup label="${r}">${남은.filter(u => u.지역 === r).map(u => `<option value="${u.id}">${esc(u.이름)}</option>`).join('')}</optgroup>`).join('') + '</select>' : '') +
-      (담긴관심.length && 담긴관심.slice(0, 최대).join() !== 상태.담은.join() ? `<button data-fill="1">관심 대학 담기<small>${Math.min(담긴관심.length, 최대)}곳</small></button>` : '') +
-      (us.length ? '<button data-empty="1">모두 비우기</button>' : '') + `</div><p class="cap">${최대}곳까지 담습니다. 대학 화면이나 조건으로 찾기 결과에서도 담을 수 있습니다.</p>`;
-    if (!us.length) return [머, b + '</section>'];
-    const 주제들 = (DB.비교.주제 || []).map(t => t[0]);
-    b += `<h3 style="margin-top:14px">볼 주제</h3><div class="seg soft">` + 주제들.map(t => `<button data-topic="${esc(t)}" class="${상태.주제끔.has(t) ? '' : 'on'}">${esc(t)}</button>`).join('') + '</div>' +
-      `<div class="seg only"><button data-nr="0" class="${상태.나란히모두 ? '' : 'on'}">달라진 것만 보기</button><button data-nr="1" class="${상태.나란히모두 ? 'on' : ''}">모두 보기</button></div>` +
-      '<div class="seg"><button data-print="1">인쇄하기</button><button data-fit="1" id="fit" hidden>한 장에 맞추기</button><span class="muted" id="paper"></span></div></section>';
-    if (!준비) return [머, b + '<section class="card"><p class="none">대학별 자료를 불러오는 중…</p></section>'];
-    const 온줄 = us.map(u => 편줄(u.id)), 줄들 = 온줄.map(zs => zs.filter(z => !안내없음(z)));
-    const 칸줄 = (이름, 칸들) => `<tr data-tp="${esc(이름)}"><td class="k">${esc(이름)}</td>${칸들.map((c, i) => `<td data-t="${esc(us[i].이름)}">${c}</td>`).join('')}</tr>`;
-    const 해 = us.map(u => (DB.파트.변경점[u.id] || {})[y] || {});
-    const 표안 = 칸줄('정원내 인원', 해.map(yd => { const a = 인원합(yd, '수시'), c = 인원합(yd, '정시'); return a == null ? '<span class="none">자료 넣기 전</span>' : `수시 ${수(a)} · 정시 ${수(c)} <span class="muted">(수시 ${esc(비율(a, c))})</span>`; })) +
-      칸줄('핵심 변화', 해.map(yd => 핵심들(yd).filter(([k]) => k !== '학교폭력').map(([k, g]) => `<div class="ln"><span class="s">${esc(k)}</span> ${꾸민글(g)}</div>`).join('') || '<span class="none">원문 읽기 전</span>')) +
-      주제들.filter(t => !상태.주제끔.has(t)).map(t => {
-        const 칸들 = 줄들.map((zs, i) => {
-          const 모 = zs.filter(z => 줄주제(z) === t), 볼 = 상태.나란히모두 ? 모 : 모.filter(z => !같은줄(z));
-          return 볼.map(z => 나란줄(z, t)).join('') || `<span class="none">${모.length ? '달라진 것 없음' : 온줄[i].some(z => z.항목 === t && 안내없음(z)) ? '두 해 모두 안내 없음' : '적은 내용 없음'}</span>`;
-        });
-        return 줄들.some(zs => zs.some(z => 줄주제(z) === t)) ? 칸줄(t, 칸들) : '';
+  function 두대학화면(us, 준비) {
+    const y = 상태.연도, [가, 나] = us, 해 = us.map(u => (DB.파트.변경점[u.id] || {})[y]);
+    const 머 = 머리('두 대학 비교', `${y}학년도 · ${학년이름(y)}`, true) + `<div class="seg modes">${대학고르개('cmpA', 가.id, 나.id)}${대학고르개('cmpB', 나.id, 가.id)}</div>`;
+    if (!준비) return [머, '<p class="none">자료를 불러오는 중…</p>'];
+    if (해.some(공개전)) return [머, `<p class="note">대학별 ${y}학년도 시행계획이 나오면 채웁니다.</p>`];
+    const 줄 = (이름, 칸들) => `<tr><td class="k">${esc(이름)}</td>${칸들.map(c => `<td>${c}</td>`).join('')}</tr>`;
+    const 바뀐 = us.map(u => 편줄(u.id).filter(z => !제목줄(z) && !같은줄(z) && !안내없음(z)));
+    const 몸 = 줄('정원내 인원', 해.map(yd => { const a = 인원합(yd, '수시'), c = 인원합(yd, '정시'); return a == null ? '<span class="none">자료 넣기 전</span>' : `수시 ${수(a)} · 정시 ${수(c)}`; })) +
+      (DB.비교.주제 || []).map(([t]) => {
+        const 칸들 = 바뀐.map(zs => zs.filter(z => 줄주제(z) === t).map(z => 나란줄(z, t)).join(''));
+        return 칸들.some(Boolean) ? 줄(t, 칸들.map(c => c || '<span class="none">달라진 것 없음</span>')) : '';
       }).join('');
-    b += `<section class="card sheet"><div class="tw nrw"><table class="nr" style="--n:${us.length}"><colgroup><col style="width:76px">${us.map(() => '<col>').join('')}</colgroup><thead><tr><th>주제</th>` +
-      us.map(u => `<th><button class="link" data-id="${u.id}">${esc(u.이름)}</button><span class="pn">${esc(u.이름)}</span><span class="muted">${esc([u.지역].concat(u.묶음 || []).join(' · '))}</span></th>`).join('') + `</tr></thead><tbody>${표안}</tbody></table></div>` +
-      `<p class="cap">회색 글자는 ${+y - 1}학년도, 화살표(→) 뒤는 ${y}학년도입니다. 정원내 인원은 대교협 자료집 기준이라 수시에서 채우지 못해 정시로 넘기는 인원은 빠져 있고, 나머지는 대학 원문(시행계획) 기준입니다. '적은 내용 없음'은 이 페이지에 그 주제의 줄이 없다는 뜻입니다.</p></section>` +
-      `<style>@page{size:A4 landscape;margin:8mm}@media print{${종이꼴('.sheet')}}${종이꼴('.ruler .sheet')}</style>`;
-    return [머, b];
-  }
-  // 나란히 보기의 종이 모양. 인쇄할 때와 크기를 잴 때(.ruler) 똑같이 쓴다
-  const 종이꼴 = s => `${s}{font-size:var(--pf,8pt);line-height:1.35;padding:0;margin:0;border:none}${s} table.nr{font-size:inherit;min-width:0}${s} table.nr th,${s} table.nr td{padding:.3em .5em;font-size:inherit}${s} table.nr th .link,${s} table.nr th .pn{font-size:1.15em}` +
-    `${s} table.nr th .muted,${s} .ln .muted,${s} td .muted,${s} .cap{font-size:.9em}${s} .ln{padding:.12em 0}${s} .ln.l .a,${s} .ln.l .b{display:inline}${s} .ln .tag{font-size:.88em;padding:0 .5em}${s} .cap{margin:.4em 0 0}`;
-  // A4 가로 한 장에 들어가는 가장 큰 글자(9~6.5pt)를 찾는다. 안 들어가면 몇 장인지와, 어느 주제를 빼면 한 장이 되는지 알려 준다
-  const 빼는차례 = ['권장 과목', '그 밖에', '모집 인원', '의약학 계열', '면접·서류', '전형 신설·폐지'];
-  let 뺄주제 = [];
-  function 종이재기() {
-    const 원 = $('#main .sheet'), 알 = $('#paper'), 맞 = $('#fit');
-    if (!원 || !알) return;
-    const 자 = document.createElement('div');
-    자.className = 'ruler';
-    자.appendChild(원.cloneNode(true));
-    document.body.appendChild(자);
-    const 판 = 자.firstChild, 장 = 자.offsetWidth / 281 * 194 - 44;
-    const 높이 = pt => { 판.style.setProperty('--pf', pt + 'pt'); return 판.offsetHeight; };
-    const 작은 = 6.5, 한장 = 높이(작은) <= 장;
-    let pt = 7.5, n = 1;
-    if (한장) { let a = 작은, b = 9.25; while (b - a > 0.25) { const c = Math.round((a + b) * 2) / 4; if (높이(c) <= 장) a = c; else b = c; } pt = a; }
-    else n = Math.max(2, Math.ceil(높이(pt) / 장));
-    뺄주제 = [];
-    if (!한장) {
-      const 줄 = k => 판.querySelector(`tr[data-tp="${k}"]`);
-      for (const k of 빼는차례) { if (!줄(k)) continue; 줄(k).style.display = 'none'; 뺄주제.push(k); if (높이(작은) <= 장) break; }
-      if (높이(작은) <= 장) 뺄주제.slice(0, -1).reverse().forEach(k => { 줄(k).style.display = ''; if (높이(작은) <= 장) 뺄주제 = 뺄주제.filter(x => x !== k); else 줄(k).style.display = 'none'; });
-      else 뺄주제 = [];
-    }
-    자.remove();
-    원.style.setProperty('--pf', pt + 'pt');
-    맞.hidden = !뺄주제.length;
-    알.textContent = 한장 ? 'A4 가로 한 장에 들어갑니다' : `A4 가로 ${n}장쯤 됩니다. ` + (뺄주제.length ? `한 장에 맞추면 ${뺄주제.join(' · ')} 주제를 뺍니다` : '대학 수를 줄이면 한 장에 들어갑니다');
+    return [머, `<section class="card"><table class="nr"><colgroup><col class="c0"><col><col></colgroup><thead><tr><th>달라진 점</th>${us.map(u => `<th>${이름칸(u)}</th>`).join('')}</tr></thead><tbody>${몸}</tbody></table>` +
+      `<p class="cap">${+y - 1}학년도보다 달라진 것만 모았습니다. 회색 글자가 ${+y - 1}학년도, 화살표(→) 뒤가 ${y}학년도입니다.</p></section>`];
   }
 
   // ---------- 수시·정시 ----------
@@ -763,15 +622,10 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   function 전형대문(p, y, 준비) {
     const d = DB.대문[p] || {};
     const 머 = 머리(파트이름[p], `${y}학년도 · ${학년이름(y)} · 대학 ${DB.목록.length}곳`);
-    const 채운곳 = DB.목록.filter(u => ((((DB.파트[p] || {})[u.id] || {})[y] || {})[줄키[p]] || []).length).length;
-    let b = 준비 && !채운곳 ? 알림(d.알림) : '';
-    b += 카드('들어갈 내용', 표([{ t: '항목', w: '26%', a: 'k' }, { t: '설명' }], (d.들어갈내용 || []).map(r => r.map(esc)), '-'));
-    b += 카드('출발 자료', 표([{ t: '자료', w: '50%' }, { t: '쓰는 곳' }], (d.출발자료 || []).map(r => r.map(esc)), '-'));
-    b += 카드(`${DB.목록.length}개 대학 한눈 표`, !준비 ? '<p class="none">대학별 자료를 불러오는 중…</p>' : 표([{ t: '대학', w: '22%' }, { t: '지역', w: '14%', a: 'c' }, { t: p === '수시' ? '전형 수' : '모집군 수' }],
-      DB.목록.map(u => {
-        const 줄 = ((((DB.파트[p] || {})[u.id] || {})[y] || {})[줄키[p]]) || [];
-        return { id: u.id, c: [`<button class="link" data-id="${u.id}">${esc(u.이름)}</button>`, esc(u.지역), 줄.length ? esc(줄.length) : '<span class="none">추가 예정</span>'] };
-      }), '대학 없음'));
+    const 수 = u => ((((DB.파트[p] || {})[u.id] || {})[y] || {})[줄키[p]] || []).length, 채운 = DB.목록.filter(수);
+    if (!준비) return [머, '<p class="none">대학별 자료를 불러오는 중…</p>'];
+    const b = 채운.length ? 카드(`대학 ${채운.length}곳`, 표([{ t: '대학', w: '22%' }, { t: '지역', w: '14%', a: 'c' }, { t: p === '수시' ? '전형 수' : '모집군 수' }], 채운.map(u => ({ id: u.id, c: [이름칸(u), esc(u.지역), esc(수(u))] })), '대학 없음'))
+      : 알림(d.알림) + 카드('들어갈 내용', 표([{ t: '항목', w: '26%', a: 'k' }, { t: '설명' }], (d.들어갈내용 || []).map(r => r.map(esc)), '-'));
     return [머, b];
   }
   function 전형대학(p, u, y) {
@@ -791,91 +645,64 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     return [머, b];
   }
 
-  // 머리줄 옆 작은 설명에 들어가는 대학 정보(지역 · 묶음 · 입학처)
-  function 대학정보(u) {
-    const 묶 = (u.묶음 || []).length ? `묶음 ${esc(u.묶음.join(', '))}` : '묶음 밖';
-    const 입 = u.입학처 ? ` · <a href="${esc(u.입학처)}" target="_blank" rel="noopener">입학처</a>` : '';
-    return `${esc(u.지역)}${u.캠퍼스 ? ` (${esc(u.캠퍼스)})` : ''} · ${묶}${입}`;
-  }
+  // 머리줄 옆 작은 설명에 들어가는 대학 정보(지역 · 입학처)
+  const 대학정보 = u => `${esc(u.지역)}${u.캠퍼스 ? ` (${esc(u.캠퍼스)})` : ''}${u.입학처 ? ` · <a href="${esc(u.입학처)}" target="_blank" rel="noopener">입학처</a>` : ''}`;
 
   // ---------- 그리기 ----------
   const 좁은화면 = () => window.matchMedia('(max-width: 1199px)').matches;
   function 그리기(올리기) {
     탭그리기();
     목록그리기();
-    const u = 상태.대학 ? 대학(상태.대학) : null;
-    const p = 상태.파트, y = 상태.연도, 비 = 상태.비교, 지금 = 주소글();
-    const 필요 = 비 === '나란히' ? 상태.담은 : 비 ? (상태.조건.length ? 맞는대학(거른대학(), 상태.조건).map(v => v.id) : [])
-      : u ? [u.id] : p === '변경점' ? [] : (p === '지역별' ? 지역대학() : DB.목록).map(v => v.id), 준비 = 필요.every(id => 받음.has(`${자료칸(p)}/${id}`));
+    const u = 상태.대학 ? 대학(상태.대학) : null, 상대 = 상태.상대 ? 대학(상태.상대) : null;
+    const p = 상태.파트, y = 상태.연도, 지금 = 주소글();
+    const 필요 = u ? [u.id].concat(상대 ? 상대.id : []) : p === '변경점' ? [] : (p === '지역별' ? 지역대학() : DB.목록).map(v => v.id), 준비 = 필요.every(id => 받음.has(`${자료칸(p)}/${id}`));
     if (!준비) 모두받기(자료칸(p), 필요).then(() => { if (주소글() === 지금) 그리기(); });
-    const [머, b] = 비 ? (비 === '나란히' ? 나란히화면(준비) : 찾기화면(준비))
+    const [머, b] = 상대 ? 두대학화면([u, 상대], 준비)
       : u && !준비 ? [머리(`${파트이름[p]} – ${esc(u.정식이름)}`, `${y}학년도 · ${학년이름(y)} · ${대학정보(u)}`, true), '<p class="none">자료를 불러오는 중…</p>']
       : p === '변경점' ? 변경점대문(y) : p === '지역별' ? (u ? 변경점대학(u, y) : 지역대문(y, 준비)) : (u ? 전형대학(p, u, y) : 전형대문(p, y, 준비));
     $('#phead').innerHTML = 머;
     $('#main').innerHTML = b;
-    document.title = 비 ? `${y} ${비 === '나란히' ? '나란히 보기' + (상태.담은.length ? ' · ' + 상태.담은.map(i => 대학(i).이름).join(' · ') : '') : '조건으로 찾기'} — 대학별 대입 정리` : `${u ? u.이름 + ' · ' : ''}${y} ${파트이름[p]} — 대학별 대입 정리`;
+    document.title = `${u ? u.이름 + (상대 ? '·' + 상대.이름 + ' 비교' : '') + ' · ' : ''}${y} ${파트이름[p]} — 대학별 대입 정리`;
     탭높이();
-    if (비 === '나란히') 종이재기();
     주소쓰기();
     if (올리기) window.scrollTo({ top: 좁은화면() ? $('#nav').offsetTop : 0 });
-  }
-
-  // 표 길이가 바뀌어도 누른 단추가 화면의 같은 자리에 있게 한다
-  function 자리지킴(t, 할일) {
-    const 찾 = t && (t.dataset.area ? `[data-area="${t.dataset.area}"]` : `[data-more="${t.dataset.more}"]`), 전 = t && t.getBoundingClientRect().top;
-    할일();
-    const 새 = 찾 && $(찾); if (새) window.scrollBy(0, 새.getBoundingClientRect().top - 전);
   }
 
   document.addEventListener('click', e => {
     if (e.target.closest('a')) return;
     const t = e.target.closest('button') || e.target.closest('tbody tr[data-id]');
     if (!t) return;
-    const 담은저장 = () => { 저장('daeip-compare', 상태.담은); 그리기(); };
     if (t.dataset.part) { // 다른 탭이면 고른 대학 그대로. 기본 정보 탭과, 이미 보고 있는 탭을 다시 누를 때는 그 탭의 첫 화면으로
-      const 같은탭 = t.dataset.part === 상태.파트 || t.dataset.part === '변경점';
-      상태.파트 = t.dataset.part; 상태.비교 = 상태.돌아갈 = null; if (같은탭) 상태.대학 = null;
-      그리기(같은탭);
+      const 처음 = t.dataset.part === 상태.파트 || t.dataset.part === '변경점';
+      상태.파트 = t.dataset.part; 상태.상대 = 상태.돌아갈 = null; if (처음) 상태.대학 = null;
+      그리기(처음);
     }
-    else if (t.dataset.year) { 상태.연도 = t.dataset.year; 상태.조건 = 상태.조건.filter(조건); 그리기(); }
-    else if (t.dataset.mode) { 상태.파트 = '지역별'; 상태.비교 = t.dataset.mode; 상태.대학 = 상태.돌아갈 = null; 그리기(true); }
-    else if (t.dataset.cond) {
-      const c = t.dataset.cond;
-      상태.조건 = 상태.조건.includes(c) ? 상태.조건.filter(x => x !== c) : 상태.조건.concat(c);
-      그리기();
-    }
-    else if (t.dataset.area) { 상태.지역 = t.dataset.area; 저장('daeip-region', 상태.지역); 자리지킴(t, () => 그리기()); }
-    else if (t.dataset.more) { const k = t.dataset.more; 상태.펼침[k] = !상태.펼침[k]; 자리지킴(상태.펼침[k] ? null : t, () => 그리기()); }
+    else if (t.dataset.year) { 상태.연도 = t.dataset.year; 그리기(); }
+    else if (t.dataset.area) { 상태.지역 = t.dataset.area; 저장('daeip-region', 상태.지역); 그리기(); }
     else if (t.dataset.open) { 상태.목록폄 = !상태.목록폄; 목록그리기(); if (상태.목록폄) window.scrollTo({ top: 0 }); }
-    else if (t.dataset.clear) { 상태.조건 = []; 그리기(); }
-    else if (t.dataset.put) { const id = t.dataset.put; if (상태.담은.includes(id)) 상태.담은 = 상태.담은.filter(x => x !== id); else if (상태.담은.length < 최대) 상태.담은 = 상태.담은.concat(id); 담은저장(); }
-    else if (t.dataset.fill) { 상태.담은 = [...관심].filter(대학).slice(0, 최대); 담은저장(); }
-    else if (t.dataset.empty) { 상태.담은 = []; 담은저장(); }
-    else if (t.dataset.topic) { const k = t.dataset.topic; 상태.주제끔.has(k) ? 상태.주제끔.delete(k) : 상태.주제끔.add(k); 저장('daeip-topics', [...상태.주제끔]); 그리기(); }
-    else if (t.dataset.nr) { 상태.나란히모두 = t.dataset.nr === '1'; 그리기(); }
-    else if (t.dataset.fit) { 뺄주제.forEach(k => 상태.주제끔.add(k)); 저장('daeip-topics', [...상태.주제끔]); 그리기(); }
-    else if (t.dataset.print) window.print();
-    else if (t.dataset.back) { const r = 상태.돌아갈; 상태.비교 = r.모드; 상태.대학 = 상태.돌아갈 = null; 그리기(); window.scrollTo({ top: r.높이 }); }
-    else if (t.dataset.only) { 상태.달라진것만 = t.dataset.only === '1'; try { localStorage.setItem('daeip-only', t.dataset.only); } catch (e) {} 그리기(); }
-    else if (t.dataset.fav) { const id = t.dataset.fav; 관심.has(id) ? 관심.delete(id) : 관심.add(id); 관심저장(); 목록그리기(); }
     else if (t.dataset.id) {
-      const 표에서 = 상태.파트 === '지역별' && !상태.대학 && t.closest('#main'); // 비교 보기나 지역별 표에서 들어가면 보던 자리로 돌아온다
-      if (상태.비교 || 표에서) 상태.돌아갈 = { 모드: 상태.비교, 높이: window.scrollY }; else 상태.돌아갈 = null;
+      if (!상태.대학 && 상태.파트 === '지역별' && t.closest('#main')) 상태.돌아갈 = window.scrollY; // 지역별 표에서 들어가면 보던 자리로 돌아온다
+      else if (!상태.상대) 상태.돌아갈 = null;
       if (상태.파트 === '변경점') 상태.파트 = '지역별';
-      상태.비교 = null; 상태.대학 = t.dataset.id; 상태.목록폄 = false; 그리기(true); }
-    else if (t.dataset.home) { 상태.대학 = 상태.비교 = 상태.돌아갈 = null; 그리기(true); }
+      상태.대학 = t.dataset.id; 상태.상대 = null; 상태.목록폄 = false; 그리기(true);
+    }
+    else if (t.dataset.home) { const 높이 = 상태.돌아갈; 상태.대학 = 상태.상대 = 상태.돌아갈 = null; 그리기(높이 == null); if (높이 != null) window.scrollTo({ top: 높이 }); }
   });
-  document.addEventListener('change', e => { if (e.target.id === 'addU' && e.target.value) { 상태.담은 = 상태.담은.concat(e.target.value); 저장('daeip-compare', 상태.담은); 그리기(); } });
-  ['#q', '#region', '#group', '#favOnly'].forEach(s => $(s).addEventListener('input', () => 상태.비교 === '찾기' ? 그리기() : 목록그리기()));
+  document.addEventListener('change', e => {
+    const k = e.target.id, v = e.target.value;
+    if (!v || !/^cmp/.test(k)) return;
+    if (k === 'cmpA') 상태.대학 = v; else 상태.상대 = v;
+    그리기(k === 'cmpNew');
+  });
+  $('#q').addEventListener('input', 목록그리기);
   window.addEventListener('hashchange', () => { 주소읽기(); 그리기(); });
   window.addEventListener('resize', 탭높이);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { 탭높이(); 종이재기(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(탭높이);
 
-  고르기칸채우기();
   주소읽기();
   그리기();
   // 보고 있는 화면을 다 받은 뒤, 나머지 대학의 변경점을 뒤에서 받아 둔다(대학을 바꿔 누를 때 바로 뜨게)
-  모두받기(자료칸(상태.파트), 상태.대학 ? [상태.대학] : []).then(() => 모두받기('변경점', DB.목록.map(u => u.id)));
+  모두받기(자료칸(상태.파트), [상태.대학, 상태.상대].filter(Boolean)).then(() => 모두받기('변경점', DB.목록.map(u => u.id)));
 })();
 </script>
 </body>
