@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>대학별 대입 변경점 · 수시 · 정시</title>
+<title>대학별 대입 기본 정보 · 수시 · 정시</title>
 <!-- 글꼴·색·표 양식은 성적 분석 프로그램(지윤의 작업)과 같게(선생님 2026-12-22). 글꼴은 화면 그리기를 막지 않게 뒤에서 받는다 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,8 +34,6 @@ a{color:var(--accent)}
 .homebtn{display:block;width:100%;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#f1f5f9;color:var(--ink);font-weight:600;padding:6px 12px;text-align:left}
 .homebtn:hover{background:#e8edf3}
 .homebtn.on{background:var(--accent-soft);border-color:#bcd0ea;color:var(--accent)}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
-.btns .homebtn{margin-top:0}
 #list{list-style:none;margin:8px 0 0;padding:4px;border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 4px;max-height:260px;overflow-y:auto}
 #list li{display:flex;align-items:center;border-radius:4px}
 #list li:hover{background:var(--soft)}
@@ -160,7 +158,6 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   .pick{flex-direction:column;align-items:stretch}
   .pick input[type=search],.pick select{width:100%;flex:none}
   .fav{margin:2px 0 0}
-  .btns{grid-template-columns:1fr}
   #list{display:block;max-height:none;overflow:visible}
   #list .uni{padding:4px 6px}
   .col{min-width:0}
@@ -257,10 +254,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     <select id="group" aria-label="대학 묶음"></select>
     <label class="fav"><input type="checkbox" id="favOnly"> 관심 대학만 보기</label>
   </div>
-  <div class="btns">
-    <button class="homebtn" id="home">대입 기본 정보</button>
-    <button class="homebtn" id="compare" data-mode="찾기">비교 보기</button>
-  </div>
+  <button class="homebtn" id="compare" data-mode="찾기">비교 보기</button>
   <ul id="list"></ul>
   <p class="count" id="count"></p>
 </div>
@@ -276,8 +270,9 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
 <script>
 (function () {
   const 파트들 = ['변경점', '수시', '정시'];
-  const 파트이름 = { 변경점: '변경점', 수시: '수시 모집요강', 정시: '정시 모집요강' };
-  const 첫화면 = '대입 기본 정보'; // 파트마다 대학을 고르기 전 첫 화면 이름(2026-12-22 '전국'에서 바꿈)
+  // 첫 탭은 화면에 '기본 정보'로 보인다(2026-12-24 선생님). 안쪽 이름·주소·폴더는 '변경점' 그대로 두어 예전 주소도 열린다
+  const 파트이름 = { 변경점: '기본 정보', 수시: '수시 모집요강', 정시: '정시 모집요강' };
+  const 첫화면 = '대입 기본 정보'; // 기본 정보 탭에서 대학을 고르기 전 첫 화면 이름(2026-12-22 '전국'에서 바꿈)
   const 연도들 = ['2028', '2029'];
   const 지역순 = ['서울', '경기', '인천', '강원', '충북', '충남', '대전', '세종', '광주', '전남', '전북', '대구', '경북', '부산', '울산', '경남', '제주'];
   const 묶음들 = ['메디컬', '최상위', '서울 주요', '지역거점'];
@@ -324,10 +319,10 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     return `현 고${g}`;
   }
 
-  // 위쪽 머리줄(제목 – 대상, 옆에 작은 설명, 대학 화면이면 오른쪽에 대입 기본 정보로 돌아가는 단추)
+  // 위쪽 머리줄(제목 – 대상, 옆에 작은 설명, 대학 화면이면 오른쪽에 첫 화면으로 돌아가는 단추)
   function 머리(제목, 설명, 뒤로) {
     return `<div class="hhead"><h2>${제목}</h2><span class="muted">${설명}</span>` +
-      (뒤로 ? (상태.돌아갈 ? '<button class="hback" data-back="1">← 비교 보기</button>' : `<button class="hback" data-home="1">← ${첫화면}</button>`) : '') + '</div>';
+      (뒤로 ? (상태.돌아갈 ? '<button class="hback" data-back="1">← 비교 보기</button>' : `<button class="hback" data-home="1">← ${상태.파트 === '변경점' ? 첫화면 : '첫 화면'}</button>`) : '') + '</div>';
   }
 
   // ---------- 자료 불러오기 ----------
@@ -397,7 +392,6 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
       `<button class="star${관심.has(u.id) ? ' fav' : ''}" data-fav="${u.id}" aria-label="${esc(u.이름)} 관심 대학 ${관심.has(u.id) ? '빼기' : '넣기'}">${관심.has(u.id) ? '★' : '☆'}</button></li>`).join('');
     $('#count').textContent = 보일.length === DB.목록.length ? `대학 ${DB.목록.length}곳` : `${DB.목록.length}곳 가운데 ${보일.length}곳`;
     if (g && !DB.목록.some(u => (u.묶음 || []).length)) $('#count').textContent += ' · 묶음은 아직 정하기 전입니다';
-    $('#home').classList.toggle('on', !상태.대학 && !상태.비교);
     $('#compare').classList.toggle('on', !!상태.비교);
     document.body.classList.toggle('cmpon', !!상태.비교);
   }
@@ -474,7 +468,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
 
   function 변경점대문(y, 준비) {
     const d = (DB.대문.변경점 || {})[y] || {};
-    const 머 = 머리(`변경점 – ${첫화면}`, `${y}학년도 · ${학년이름(y)} · 대학 ${DB.목록.length}곳`);
+    const 머 = 머리(첫화면, `${y}학년도 · ${학년이름(y)} · 대학 ${DB.목록.length}곳`);
     let b = 알림(d.알림);
     const 앞 = `${+y - 1}학년도`, 뒤 = `${y}학년도`;
     if (d.한눈에) b += 카드(`${y} 대입 한눈에`, 비교표(d.한눈에.줄, 앞, 뒤, '대교협 자료 넣기 전'), d.한눈에.출처);
@@ -510,7 +504,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   }
   function 변경점대학(u, y) {
     const yd = (DB.파트.변경점[u.id] || {})[y];
-    const 머 = 머리(`변경점 – ${esc(u.정식이름)}`, `${y}학년도 · ${학년이름(y)} · ${대학정보(u)}`, true).replace('<button class="hback"', 담기(u) + '<button class="hback"');
+    const 머 = 머리(`${파트이름.변경점} – ${esc(u.정식이름)}`, `${y}학년도 · ${학년이름(y)} · ${대학정보(u)}`, true).replace('<button class="hback"', 담기(u) + '<button class="hback"');
     if (!yd) return [머, `<p class="note">자료 파일이 없습니다(자료/변경점/${esc(u.id)}.js).</p>`];
     const 아직 = yd.알림 && 빈(yd.중점 && yd.중점.내용) && 빈(yd.모집인원 && yd.모집인원.줄);
     let b = 알림(yd.알림);
@@ -685,7 +679,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   const 줄키 = { 수시: '전형', 정시: '모집군' };
   function 전형대문(p, y, 준비) {
     const d = DB.대문[p] || {};
-    const 머 = 머리(`${파트이름[p]} – ${첫화면}`, `${y}학년도 · ${학년이름(y)} · 대학 ${DB.목록.length}곳`);
+    const 머 = 머리(파트이름[p], `${y}학년도 · ${학년이름(y)} · 대학 ${DB.목록.length}곳`);
     const 채운곳 = DB.목록.filter(u => ((((DB.파트[p] || {})[u.id] || {})[y] || {})[줄키[p]] || []).length).length;
     let b = 준비 && !채운곳 ? 알림(d.알림) : '';
     b += 카드('들어갈 내용', 표([{ t: '항목', w: '26%', a: 'k' }, { t: '설명' }], (d.들어갈내용 || []).map(r => r.map(esc)), '-'));
@@ -748,7 +742,11 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     const t = e.target.closest('button') || e.target.closest('tbody tr[data-id]');
     if (!t) return;
     const 담은저장 = () => { 저장('daeip-compare', 상태.담은); 그리기(); };
-    if (t.dataset.part) { 상태.파트 = t.dataset.part; 상태.비교 = 상태.돌아갈 = null; 그리기(); }
+    if (t.dataset.part) { // 다른 탭이면 고른 대학 그대로, 이미 보고 있는 탭을 다시 누르면 그 탭의 첫 화면으로
+      const 같은탭 = t.dataset.part === 상태.파트;
+      상태.파트 = t.dataset.part; 상태.비교 = 상태.돌아갈 = null; if (같은탭) 상태.대학 = null;
+      그리기(같은탭);
+    }
     else if (t.dataset.year) { 상태.연도 = t.dataset.year; 상태.조건 = 상태.조건.filter(조건); 그리기(); }
     else if (t.dataset.mode) { 상태.파트 = '변경점'; 상태.비교 = t.dataset.mode; 상태.대학 = 상태.돌아갈 = null; 그리기(true); }
     else if (t.dataset.cond) {
@@ -768,7 +766,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     else if (t.dataset.only) { 상태.달라진것만 = t.dataset.only === '1'; try { localStorage.setItem('daeip-only', t.dataset.only); } catch (e) {} 그리기(); }
     else if (t.dataset.fav) { const id = t.dataset.fav; 관심.has(id) ? 관심.delete(id) : 관심.add(id); 관심저장(); 목록그리기(); }
     else if (t.dataset.id) { if (상태.비교) 상태.돌아갈 = { 모드: 상태.비교, 높이: window.scrollY }; 상태.비교 = null; 상태.대학 = t.dataset.id; 그리기(true); }
-    else if (t.id === 'home' || t.dataset.home) { 상태.대학 = 상태.비교 = 상태.돌아갈 = null; 그리기(true); }
+    else if (t.dataset.home) { 상태.대학 = 상태.비교 = 상태.돌아갈 = null; 그리기(true); }
   });
   document.addEventListener('change', e => { if (e.target.id === 'addU' && e.target.value) { 상태.담은 = 상태.담은.concat(e.target.value); 저장('daeip-compare', 상태.담은); 그리기(); } });
   ['#q', '#region', '#group', '#favOnly'].forEach(s => $(s).addEventListener('input', () => 상태.비교 === '찾기' ? 그리기() : 목록그리기()));
