@@ -423,7 +423,8 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     const 단 = z.단위 == null ? '명' : z.단위, 덧 = z.덧 || [];
     const 붙 = t => t ? ` <span class="muted">${꾸민글(t)}</span>` : '';
     const 칸 = v => 빈(v) ? '<span class="none">-</span>' : typeof v === 'number' ? 수글(v, 단) : 꾸민글(v);
-    let a = 칸(z.이전) + 붙(덧[0]), b = 칸(z.이후) + 붙(덧[1]), d = '';
+    const 후 = /^(같음|그대로)$/.test(z.이후) && !빈(z.이전) ? 민글(z.이전) : z.이후; // 올해 칸은 그 칸만 읽어도 되게: '같음'이라고만 적힌 줄은 전년도 글을 그대로 보여 준다
+    let a = 칸(z.이전) + 붙(덧[0]), b = 칸(후) + 붙(덧[1]), d = '';
     if (typeof z.이전 === 'number' && typeof z.이후 === 'number') {
       const 차 = Math.round((z.이후 - z.이전) * 10) / 10, k = 차 > 0 ? 'up' : 차 < 0 ? 'dn' : 'eq';
       if (k !== 'eq') b = `<b class="${k}">${수글(z.이후, 단)}</b>` + 붙(덧[1]);
