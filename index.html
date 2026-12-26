@@ -136,6 +136,15 @@ table.cmp tr.memo td{font-size:12px;color:var(--sub);padding:0 8px 7px 22px}
 .dvb .br.dn{background:#2563eb;border-radius:4px 0 0 4px}
 .dvb .lb{position:absolute;top:4px;font-size:12px;color:var(--ink);white-space:nowrap;padding:0 5px}
 
+/* 지역의사선발전형·전공자율선택제 카드 */
+.gl{display:block}
+.gl+.gl{margin-top:4px}
+td .nm{display:block;color:var(--sub);font-size:12.5px}
+table.gw .c1{width:34%}table.gw .c2{width:26%}table.gw .c4{width:14%}
+tr.sec td{background:#fafbfc;font-weight:700}
+tr.sec td .muted{font-weight:400;font-size:12.5px}
+.card table+.key,.tw+.key{margin-top:10px}
+
 /* 지역 단추와 비교할 대학 고르기 */
 .modes{margin-top:8px}
 /* 비교 표의 칸 너비 */
@@ -250,21 +259,39 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   table.uni td.c{text-align:left;font-size:12px;color:var(--sub)}
   table.uni td.n::before{content:attr(data-t) " ";font-size:11px}
   table.uni td.n{color:var(--ink)}
+  /* 휴대폰: 지역의사·전공자율 표도 대학마다 이름 아래로 내용을 내려 쓴다 */
+  table.top colgroup,table.top thead{display:none}
+  table.top,table.top tbody{display:block;width:100%}
+  table.top tr{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:7px 0}
+  table.top td{border:none;padding:0 2px}
+  table.top td.c{text-align:left}
+  table.top td.wide,table.top td.ty{grid-column:1/-1;margin-top:3px;font-size:12.5px}
+  table.top td.ty::before{content:attr(data-t);font-weight:700;margin-right:6px}
+  table.top td.ty:empty{display:none}
+  table.top td .nm{font-size:12px}
+  table.gw .c1{width:39%}table.gw .c2{width:20%}table.gw .c4{width:21%}
+  table.gw th{padding:6px 1px;font-size:12px}
+  table.gw td.k.sub{padding-left:12px;font-size:12px}
+  table.unit th,table.unit td{padding:6px 3px;font-size:12.5px}
+  table.unit col:first-child{width:40%!important}
   table.uni td.wide{grid-column:1/-1;white-space:normal;margin-top:2px;font-size:12.5px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
 @media (max-width:380px){ nav .tg button{padding:9px 6px;font-size:13px} }
 </style>
 <script>
   // 자료 파일이 부르는 함수. 자료/*.js 는 이 함수만 부른다.
-  window.DB = { 목록: [], 대문: {}, 비교: {}, 파트: { 변경점: {}, 수시: {}, 정시: {} } };
+  window.DB = { 목록: [], 대문: {}, 비교: {}, 주제칸: {}, 파트: { 변경점: {}, 수시: {}, 정시: {} } };
   function 등록목록(a) { DB.목록 = a || []; }
   function 등록대문(o) { DB.대문 = o || {}; }
   function 등록비교(o) { DB.비교 = o || {}; }
+  function 등록주제(이름, y, o) { (DB.주제칸[이름] = DB.주제칸[이름] || {})[y] = o; }
   function 등록(파트, id, o) { (DB.파트[파트] = DB.파트[파트] || {})[id] = o; }
 </script>
 <script src="자료/대학목록.js"></script>
 <script src="자료/대문.js"></script>
 <script src="자료/비교.js"></script>
+<script src="자료/지역의사.js"></script>
+<script src="자료/전공자율.js"></script>
 </head>
 <body>
 <div class="side">
@@ -508,6 +535,57 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
       `<p class="cap">대학 원문에 적힌 정시 인원(대부분 정원 내)입니다. 수시에서 채우지 못해 정시로 넘어오는 인원은 들어 있지 않습니다.${덧.length ? ` ${esc(덧.join(', '))}입니다.` : ''}${모.length > 있.length ? ` 뺀 곳: ${esc(모.filter(x => !x.v).map(x => x.u.이름).join(' · '))}` : ''}</p>`;
   }
 
+  // ---------- 주제 카드: 지역의사선발전형(자료/지역의사.js), 전공자율선택제(자료/전공자율.js) ----------
+  // 지역별 대학 탭과 대학 화면에만 나온다. 그 학년도 자료가 없거나 해당 대학이 없으면 카드를 만들지 않는다. 단추·탭은 늘리지 않는다
+  const 주제값 = (이름, y, id) => (((DB.주제칸[이름] || {})[y] || {}).대학 || {})[id];
+  const 줄합 = (줄, i) => 줄.reduce((s, r) => s + r[i], 0);
+  function 지역의사지역(us, y) {
+    const 모 = us.map(u => [u, 주제값('지역의사', y, u.id)]).filter(t => t[1]);
+    if (!모.length) return '';
+    const 합 = [1, 2].map(i => 모.reduce((s, [, v]) => s + v.묶음.reduce((t, g) => t + 줄합(g.줄, i), 0), 0));
+    const 줄들 = 모.map(([u, v]) => {
+      const a = v.묶음.reduce((t, g) => t + 줄합(g.줄, 1), 0), b = v.묶음.reduce((t, g) => t + 줄합(g.줄, 2), 0);
+      const 권 = v.묶음.map(g => `<span class="gl">${esc(g.전형)}${v.묶음.length > 1 ? ` <b>${줄합(g.줄, 2)}명</b>` : ''}<span class="nm">${g.줄.filter(r => r[2]).map(([n, p, q]) => `${esc(n)} ${q > p ? `<b class="up">${q}</b>` : q < p ? `<b class="dn">${q}</b>` : q}`).join(' · ')}</span></span>`).join('');
+      return { id: u.id, c: [이름칸(u), `${a} → <b${b > a ? ' class="up"' : b < a ? ' class="dn"' : ''}>${b}명</b>`, 권, `${esc(v.중복.글)}<span class="nm">${esc(v.중복.근거)}${/」$|계획$/.test(v.중복.근거) ? '' : ' 기준'}</span>`] };
+    });
+    return 카드(`지역의사선발전형 – ${상태.지역}`, `<p class="src">${모.length}곳 합계 ${+y - 1}학년도 ${합[0]}명 → ${y}학년도 ${합[1]}명. 권역 옆 숫자는 ${y}학년도 인원이고, 빨강은 ${+y - 1}학년도보다 늘어난 곳</p>` +
+      표([{ t: '대학', w: '12%' }, { t: '모집인원', w: '12%', a: 'c' }, { t: '전형과 권역별 인원', w: '38%', a: 'wide' }, { t: '다른 전형과 함께 지원', a: 'wide' }], 줄들, '', 'top') +
+      `<p class="cap">학생은 졸업한 고등학교가 있는 권역으로 지원합니다. 권역에 들어가는 시·군은 대학 화면에 있습니다. 함께 지원할 수 있는 전형은 ${y}학년도 모집요강이 나오면 다시 확인해야 합니다.</p>`);
+  }
+  function 지역의사대학(u, y) {
+    const v = 주제값('지역의사', y, u.id);
+    if (!v) return '';
+    const 온 = DB.주제칸.지역의사[y], 곳 = v.광역 || Object.keys(온.광역).find(k => 온.광역[k].includes(u.지역)), 이름 = n => `${n}${n === '광역권' ? (곳 ? `(${곳})` : '') : 온.시군[n] ? `(${온.시군[n]})` : ''}`;
+    const 줄 = v.묶음.flatMap(g => [{ 항목: g.전형, 이전: 줄합(g.줄, 1), 이후: 줄합(g.줄, 2) }].concat(g.줄.map(([n, a, b]) => ({ 세부: 이름(n), 이전: a, 이후: b }))));
+    if (v.묶음.length > 1) 줄.unshift({ 항목: '합계', 이전: v.묶음.reduce((t, g) => t + 줄합(g.줄, 1), 0), 이후: v.묶음.reduce((t, g) => t + 줄합(g.줄, 2), 0) });
+    const 글 = [['함께 지원', `${esc(v.중복.글)} <span class="muted">${esc(v.중복.근거)}</span>`]].concat(v.비고 ? [['참고', esc(v.비고)]] : [], [['지원 자격', esc(온.자격[곳 ? '광역' : '진료'])]]);
+    return 카드('지역의사선발전형', 비교표(줄, `${+y - 1}학년도`, `${y}학년도`, 'num gw') + '<ul class="key">' + 글.map(([k, t]) => `<li><b class="t">${k}</b><span>${t}</span></li>`).join('') + '</ul>');
+  }
+  const 유형글 = { 1: ['유형 1', '대학 안의 모든 전공에서 선택(보건의료·사범 등은 제외)'], 2: ['유형 2', '뽑힌 계열·단과대학·학부 안에서 선택'] };
+  const 전공안내 = '전공을 정하지 않고 입학한 뒤 고르는 모집단위입니다. 일반·추천·지역 전형의 인원이고 기회균형·농어촌·실기 전형 등은 넣지 않았습니다. 수시에서 채우지 못해 정시로 넘어오는 인원도 들어 있지 않습니다.';
+  function 전공자율지역(us, y) {
+    const 모 = us.map(u => [u, 주제값('전공자율', y, u.id)]).filter(t => t[1]);
+    if (!모.length) return '';
+    const 칸 = (v, k) => {
+      const 줄 = v.줄.filter(r => r[0] === k);
+      if (!줄.length) return '';
+      const 수시 = 줄합(줄, 3) + 줄합(줄, 4) + 줄합(줄, 5), 정시 = 줄합(줄, 6), 글 = n => n.toLocaleString('ko-KR');
+      return `${수시 ? `수시 <b>${글(수시)}</b>` : ''}${수시 && 정시 ? ' · ' : ''}${정시 ? `정시 <b>${글(정시)}</b>` : ''}<span class="nm">${줄.slice(0, 4).map(r => esc(r[2] + (줄.some(q => q !== r && q[2] === r[2]) ? ` ${r[1]}` : ''))).join(', ')}${줄.length > 4 ? ` 외 ${줄.length - 4}개` : ''}</span>`;
+    };
+    return 카드(`전공자율선택제 모집인원 – ${상태.지역}`, `<p class="src">${y}학년도 인원(명). ${[1, 2].map(k => `<b>${유형글[k][0]}</b> ${유형글[k][1]}`).join(' / ')}</p>` +
+      표([{ t: '대학', w: '12%' }, { t: '유형 1', w: '38%', a: 'ty' }, { t: '유형 2', a: 'ty' }], 모.map(([u, v]) => ({ id: u.id, c: [이름칸(u), 칸(v, 1), 칸(v, 2)] })), '', 'top') +
+      `<p class="cap">${전공안내} 유형은 대학 원문과 대교협 자료를 따랐습니다.</p>`);
+  }
+  function 전공자율대학(u, y) {
+    const v = 주제값('전공자율', y, u.id);
+    if (!v) return '';
+    const 칸들 = [[3, '교과'], [4, '종합'], [5, '논술'], [6, '정시']].filter(([i]) => 줄합(v.줄, i)), 줄 = (이름, 묶, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td class="k">${이름}</td>${칸들.map(([i]) => `<td class="c">${수(줄합(묶, i))}</td>`).join('')}<td class="c">${수([3, 4, 5, 6].reduce((s, i) => s + 줄합(묶, i), 0))}</td></tr>`;
+    const 몸 = [1, 2].map(k => [k, v.줄.filter(r => r[0] === k)]).filter(t => t[1].length).map(([k, 묶]) => `<tr class="sec"><td colspan="${칸들.length + 2}">${유형글[k][0]} <span class="muted">${유형글[k][1]}</span></td></tr>` +
+      묶.map(r => 줄(esc(r[2]) + (r[1] ? ` <span class="muted">${esc(r[1])}</span>` : ''), [r])).join('')).join('');
+    return 카드('전공자율선택제 모집인원', `<div class="tw"><table class="unit"><colgroup><col>${칸들.map(() => '<col style="width:13%">').join('')}<col style="width:13%"></colgroup><thead><tr><th>모집단위</th>${칸들.map(t => `<th>${t[1]}</th>`).join('')}<th>합계</th></tr></thead><tbody>${몸}${v.줄.length > 1 ? 줄('합계', v.줄, 'tot') : ''}</tbody></table></div>` +
+      `<p class="cap">${v.비고 ? esc(v.비고) + ' ' : ''}${전공안내}</p>`);
+  }
+
   // 기본 정보 탭: 대입 전체 인원 → 공통 제도 변화 → 전년도와 같은 공통 제도 → 전형 일정. 대학별 내용은 넣지 않는다(선생님 2026-12-24)
   function 변경점대문(y) {
     const d = (DB.대문.변경점 || {})[y] || {}, 앞 = `${+y - 1}학년도`, 뒤 = `${y}학년도`;
@@ -524,7 +602,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     if (d.일정) b += 카드(`${y} 전형 일정`, 비교표(d.일정.줄, 앞, 뒤), d.일정.출처);
     return [머리(첫화면, `${뒤} · ${학년이름(y)}`), b];
   }
-  // 지역별 대학 탭: 지역 단추 → 대학 표(핵심 변화) → 정시 모집 인원 변화
+  // 지역별 대학 탭: 지역 단추 → 대학 표(핵심 변화) → 정시 모집 인원 변화 → 지역의사선발전형 → 전공자율선택제
   function 지역대문(y, 준비) {
     const us = 지역대학(), 해들 = us.map(u => (DB.파트.변경점[u.id] || {})[y]), 기다림 = '<p class="none">대학별 자료를 불러오는 중…</p>';
     const 머 = 머리(파트이름.지역별, `${y}학년도 · ${학년이름(y)} · 대학 ${DB.목록.length}곳`) + 지역단추();
@@ -548,7 +626,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
         '<p class="cap">줄을 누르면 그 대학 화면으로 갑니다. 수시·정시 인원은 정원내 기준(전형기간 자율 제외)이고 출처는 대교협 「2028학년도 대학입학전형시행계획 주요사항 자료집」입니다. 자료집에 0명으로 적힌 정시 전형은 수시에서 채우지 못한 인원을 넘겨 뽑으므로, 지역 대학의 정시 인원은 실제보다 작게 보입니다.</p>';
     }
     let b = 카드(`${곳} 핵심 변화`, 한눈);
-    if (준비 && !해들.every(공개전)) b += 카드(`정시 모집 인원 변화 – ${곳}`, `<p class="src">${+y - 1}학년도 → ${y}학년도, 많이 늘어난 대학부터</p>` + 정시그림(us));
+    if (준비 && !해들.every(공개전)) b += 카드(`정시 모집 인원 변화 – ${곳}`, `<p class="src">${+y - 1}학년도 → ${y}학년도, 많이 늘어난 대학부터</p>` + 정시그림(us)) + 지역의사지역(us, y) + 전공자율지역(us, y);
     return [머, b];
   }
   function 변경점대학(u, y) {
@@ -572,11 +650,13 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     b += 카드('모집인원', 표([{ t: '전형 유형', w: '30%' }, { t: '정원내 비중' }, { t: '수시', w: '14%', a: 'c' }, { t: '정시', w: '14%', a: 'c' }],
       모집줄, '대교협 자료 넣기 전') + (인.비고 ? `<p class="cap">${esc(인.비고)}</p>` : ''), 인.출처);
 
-    const 달 = yd.달라진점 || {}, 앞 = `${+y - 1}학년도`, 온줄 = 이어(달.줄), 볼줄 = 온줄.filter(z => !안내없음(z)), 같 = 볼줄.filter(z => !제목줄(z) && 같은줄(z));
+    const 겹 = (주제값('지역의사', y, u.id) || {}).겹침 || []; // 지역의사선발전형 카드에 옮겨 적은 줄은 여기서 뺀다(두 대학 비교에는 그대로)
+    const 달 = yd.달라진점 || {}, 앞 = `${+y - 1}학년도`, 온줄 = 이어(달.줄), 볼줄 = 온줄.filter(z => !안내없음(z) && !겹.includes(`${z.항목}|${z.세부 || ''}`)), 같 = 볼줄.filter(z => !제목줄(z) && 같은줄(z));
     // 딸린 줄이 모두 '같은 점'으로 간 묶음 제목은 뺀다
     const 다름 = 볼줄.filter(z => 제목줄(z) ? 볼줄.some(v => v.항목 === z.항목 && !제목줄(v) && !같은줄(v)) : !같은줄(z));
     b += 카드(`${+y - 1} 대비 달라진 점`, 다름.length ? 비교표(항목차례(다름), 앞, `${y}학년도`) + 범례 : `<p class="none">${온줄.length ? '달라진 점 없음' : '원문 읽기 전'}</p>`, 달.출처);
-    if (같.length) b += 카드(`${앞}와 같은 점`, 같은표(같, 앞) + (볼줄.length < 온줄.length ? '<p class="cap">권장 과목은 두 해 모두 시행계획에 안내가 없습니다.</p>' : ''));
+    b += 지역의사대학(u, y) + 전공자율대학(u, y);
+    if (같.length) b += 카드(`${앞}와 같은 점`, 같은표(같, 앞) + (온줄.some(안내없음) ? '<p class="cap">권장 과목은 두 해 모두 시행계획에 안내가 없습니다.</p>' : ''));
 
     const 원 = yd.원문 || {};
     b += 카드('원문', 표([{ t: '문서' }, { t: '받은 날', w: '18%', a: 'c' }, { t: '주소', w: '18%', a: 'c' }],
