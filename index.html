@@ -84,8 +84,6 @@ tbody tr[data-id]{cursor:pointer}
 tbody tr[data-id]:hover td{background:var(--soft)}
 .link{border:none;background:none;padding:0;color:var(--accent);font-weight:700;text-align:left}
 .link:hover{text-decoration:underline}
-a.btn{display:inline-block;text-decoration:none;padding:3px 10px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);background:#fff;font-size:12.5px}
-a.btn:hover{background:var(--accent-soft)}
 footer{padding:0 20px 24px;color:var(--sub);font-size:12px}
 
 /* 비교 표(변경점): 왼쪽 전년도(회색 글자), 오른쪽 올해. 빨강 = 늘어남·새로 생김, 파랑 = 줄어듦·없어짐(성적 분석 프로그램의 오름·내림 색), 노란 바탕 = 바뀐 곳 (선생님 2026-12-22) */
@@ -310,7 +308,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     <div id="phead"></div>
     <div id="main"><p class="none">자료를 불러오는 중…</p></div>
   </main>
-  <footer>근거: 한국대학교육협의회(어디가 대입정보자료실) 공식 자료와 각 대학 원문(시행계획·모집요강). 자세한 내용은 대학 화면의 [원문 열기]로 원문을 꼭 확인하세요.</footer>
+  <footer>근거: 한국대학교육협의회(어디가 대입정보자료실) 공식 자료와 각 대학 원문(시행계획·모집요강). 지원하기 전에 대학 입학처의 원문을 꼭 확인하세요.</footer>
 </div>
 
 <script>
@@ -634,7 +632,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     const 머 = 머리(`${파트이름.지역별} – ${esc(u.정식이름)}`, `${y}학년도 · ${학년이름(y)} · ${대학정보(u)}`, true, 공개전(yd) ? '' : 대학고르개('cmpNew', null, u.id));
     if (!yd) return [머, `<p class="note">자료 파일이 없습니다(자료/변경점/${esc(u.id)}.js).</p>`];
     let b = 알림(yd.알림);
-    if (공개전(yd)) return [머, b + `<section class="card"><p class="none">시행계획이 나오면 ${+y - 1}학년도와 같은 양식(핵심 변화, 모집인원, 달라진 점, 원문)으로 채웁니다.</p></section>`];
+    if (공개전(yd)) return [머, b + `<section class="card"><p class="none">시행계획이 나오면 ${+y - 1}학년도와 같은 양식(핵심 변화, 모집인원, 달라진 점)으로 채웁니다.</p></section>`];
 
     b += 카드('핵심 변화', !핵심들(yd).length ? '<p class="none">원문 읽기 전</p>' : '<ul class="key">' + 핵심들(yd).map(([k, g]) => `<li><b class="t">${esc(k)}</b><span>${꾸민글(g)}</span></li>`).join('') + '</ul>');
 
@@ -657,11 +655,6 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     b += 카드(`${+y - 1} 대비 달라진 점`, 다름.length ? 비교표(항목차례(다름), 앞, `${y}학년도`) + 범례 : `<p class="none">${온줄.length ? '달라진 점 없음' : '원문 읽기 전'}</p>`, 달.출처);
     b += 지역의사대학(u, y) + 전공자율대학(u, y);
     if (같.length) b += 카드(`${앞}와 같은 점`, 같은표(같, 앞) + (온줄.some(안내없음) ? '<p class="cap">권장 과목은 두 해 모두 시행계획에 안내가 없습니다.</p>' : ''));
-
-    const 원 = yd.원문 || {};
-    b += 카드('원문', 표([{ t: '문서' }, { t: '받은 날', w: '18%', a: 'c' }, { t: '주소', w: '18%', a: 'c' }],
-      빈(원.이름) ? [] : [[esc(원.이름), 값(원.받은날, '-'), 원.주소 ? `<a class="btn" href="${esc(원.주소)}" target="_blank" rel="noopener">원문 열기</a>` : '<span class="none">-</span>']], '원문 받기 전') +
-      `<p class="cap">확인일: ${값(yd.확인일, '확인 전')}</p>`);
     return [머, b];
   }
 
