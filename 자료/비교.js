@@ -14,6 +14,23 @@
     ['권장 과목', ['권장 과목']],
     ['그 밖에', ['그 밖에']],
   ],
+  // 지역별 대학·주요 대학 탭에서 대학이 나오는 차례(선생님 2026-12-29 "흔히 아는 대학 인지도 순"). 공식 순위가 아니라 입시 글의 흔한 줄 세우기(서연고 서성한 …)와 정시 합격선 순서를 참고한 것.
+  // 대학을 더하면 여기에도 id를 넣는다(없으면 그 지역 맨 뒤). 지역 묶음 차례는 index.html 의 지역묶음과 같게
+  대학순서: [
+    // 서울
+    'snu', 'yonsei', 'korea', 'sogang', 'skku', 'hanyang', 'cau', 'khu', 'hufs', 'uos', 'konkuk', 'dongguk', 'hongik', 'kookmin', 'ssu', 'sejong', 'seoultech', 'kw', 'mju', 'smu', 'hansung', 'skuniv', 'syu', 'knsu', 'skhu', 'kangseo', 'chugye',
+    // 경기·인천
+    'ajou', 'inha', 'hanyang-erica', 'kau', 'dankook', 'gachon', 'catholic', 'inu', 'kyonggi', 'tukorea', 'cha', 'hknu', 'suwon', 'kangnam', 'yongin', 'daejin', 'hanshin', 'shinhan', 'sungkyul', 'anyang', 'hansei', 'ptu', 'uhs', 'hsmu',
+    // 광주·전남·전북
+    'gist', 'kentech', 'jnu', 'jbnu', 'chosun', 'wonkwang', 'scnu', 'mokpo', 'woosuk', 'dsu', 'honam', 'gwangju', 'nambu', 'songwon',
+    // 부산·울산·경남·제주
+    'unist', 'pnu', 'donga', 'gnu', 'inje', 'ulsan', 'jejunu', 'deu', 'ks', 'kosin',
+    // 대구·경북
+    'postech', 'dgist', 'knu', 'yu', 'kmu', 'dcu', 'dongguk-wise', 'dhu',
+    // 충청·대전·세종·강원
+    'kaist', 'cnu', 'korea-sejong', 'yonsei-mirae', 'cbnu', 'kangwon', 'hallym', 'sch', 'kku', 'konyang', 'dju', 'eulji', 'sangji', 'cku', 'semyung',
+  ],
+  묶음순서: { '이공계 특성화': ['kaist', 'postech', 'unist', 'gist', 'dgist', 'kentech'] },
   // 지역별 대학 탭의 '정시 모집 인원 변화' 그림이 더하는 줄(모집 인원 항목의 세부 이름). 적지 않은 대학은 '정시' 줄을 쓴다.
   // '가군 206 · 나군 47'처럼 글로 적힌 줄은 화면이 군별 수를 더한다. 정시덧 = 그림 아래에 붙이는 설명.
   정시줄: {
