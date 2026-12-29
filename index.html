@@ -72,6 +72,7 @@ main{padding:16px 20px 40px}
 .note{background:var(--warn-soft);color:#6b4100;border-radius:8px;padding:8px 12px;font-size:12.5px;margin:0 0 14px}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}
+@media screen and (min-width:641px) and (max-width:1000px){ table.uni col:first-child,table.top col:first-child{width:104px!important} } /* 태블릿: 일곱 글자 대학 이름(가톨릭꽃동네대 등)이 한 줄에 들어가는 너비 */
 th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
 /* 정렬: 제목 칸은 그 아래 내용과 같은 쪽. 글 = 왼쪽, 숫자 = 오른쪽(.r), 지역·변화 표시처럼 짧은 낱말 = 가운데(.c) (선생님 2026-12-28 "정렬도 뭔가 통일성이 없어") */
 th{background:var(--soft);font-weight:500;color:var(--sub);text-align:left;vertical-align:middle}
@@ -694,13 +695,13 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   }
   const 최저글 = (a, b) => a == null || a === b || a === '없음' || b === '없음' ? esc(b) : `<b class="${a === '미적용' ? 'up' : b === '미적용' ? 'dn' : 'hl'}">${esc(b)}</b>`;
   const 유형이름 = { 교과: '학생부교과', 종합: '학생부종합', 논술: '논술', 실기: '실기/실적' };
-  const 인원글 = ([a, b]) => { const g = n => typeof n === 'number' ? n.toLocaleString('ko-KR') : esc(n); return a === null ? `<b class="up">${g(b)}명</b> <span class="tag up">새로 생김</span>` : b === null ? `${g(a)}명 <span class="tag dn">없어짐</span>` : a === b ? `${g(b)}명` : `<span class="muted">${g(a)} →</span> <b class="${typeof a !== 'number' || typeof b !== 'number' ? 'hl' : b > a ? 'up' : 'dn'}">${g(b)}명</b>`; };
+  const 인원글 = ([a, b], 딱지) => { const g = n => typeof n === 'number' ? n.toLocaleString('ko-KR') : esc(n); return a === null && 딱지 ? `${g(b)}명 <span class="tag eq">${esc(딱지)}</span>` : a === null ? `<b class="up">${g(b)}명</b> <span class="tag up">새로 생김</span>` : b === null ? `${g(a)}명 <span class="tag dn">없어짐</span>` : a === b ? `${g(b)}명` : `<span class="muted">${g(a)} →</span> <b class="${typeof a !== 'number' || typeof b !== 'number' ? 'hl' : b > a ? 'up' : 'dn'}">${g(b)}명</b>`; };
   function 수시표(v, y) {
     const 줄 = v.전형 || [], 앞 = +y - 1;
     if (!줄.length) return '';
     const 몸 = Object.keys(유형이름).map(k => [k, 줄.filter(z => z.유형 === k)]).filter(t => t[1].length).map(([k, zs]) => `<tbody><tr class="ty"><td colspan="3">${유형이름[k]}</td></tr></tbody>` + zs.map(z => {
       const [m, n] = z.방법, [c, d] = z.최저, 인 = z.인원 || [], 새 = 인[0] === null || m === '없음', 끝 = 인[1] === null || n === '없음', 덧 = z.최저덧, 같 = m === n && c === d && !덧;
-      const 이름 = z.묶음 ? (z.묶음.every(g => z.이름.includes(g[0])) ? '' : `<div>${esc(z.이름)}</div>`) + z.묶음.map(g => `<span class="gi"><b>${esc(g[0])}</b> ${인원글(g.slice(1))}</span>`).join('') : `${esc(z.이름)}<span class="nn">${인원글(인)}</span>`;
+      const 이름 = z.묶음 ? (z.묶음.every(g => z.이름.includes(g[0])) ? '' : `<div>${esc(z.이름)}</div>`) + z.묶음.map(g => `<span class="gi"><b>${esc(g[0])}</b> ${인원글(g.slice(1))}</span>`).join('') : `${esc(z.이름)}<span class="nn">${인원글(인, z.딱지)}</span>`;
       const 칸 = (해, a, b, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td class="y">${해}</td><td>${a}</td><td>${b}</td></tr>`;
       return `<tbody><tr class="sec"><td colspan="3">${이름}</td></tr>` +
         (새 ? 칸(y, esc(n), esc(d)) : 끝 ? 칸(앞, esc(m), esc(c), 'o') : 같 ? 칸('두 해 같음', esc(n), esc(d)) : 칸(앞, esc(m), esc(c) + (덧 ? `. ${esc(덧[0])}` : ''), 'o') + 칸(y, 방법글(m, n), 최저글(c, d) + (덧 ? `. <b class="hl">${esc(덧[1])}</b>` : ''))) +

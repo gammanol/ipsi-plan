@@ -18,17 +18,17 @@
   // 대학을 더하면 여기에도 id를 넣는다(없으면 그 지역 맨 뒤). 지역 묶음 차례는 index.html 의 지역묶음과 같게
   대학순서: [
     // 서울
-    'snu', 'yonsei', 'korea', 'sogang', 'skku', 'hanyang', 'cau', 'khu', 'hufs', 'uos', 'konkuk', 'dongguk', 'hongik', 'kookmin', 'ssu', 'sejong', 'seoultech', 'kw', 'mju', 'smu', 'hansung', 'skuniv', 'syu', 'knsu', 'skhu', 'kangseo', 'chugye',
+    'snu', 'yonsei', 'korea', 'sogang', 'skku', 'hanyang', 'ewha', 'cau', 'khu', 'hufs', 'uos', 'konkuk', 'dongguk', 'hongik', 'sookmyung', 'kookmin', 'ssu', 'sejong', 'seoultech', 'sungshin', 'kw', 'mju', 'smu', 'swu', 'dongduk', 'duksung', 'hansung', 'skuniv', 'syu', 'knsu', 'skhu', 'kangseo', 'chugye', 'snue', 'chongshin', 'puts', 'mtu', 'bible', 'hytu', 'scu',
     // 경기·인천
-    'ajou', 'inha', 'hanyang-erica', 'kau', 'dankook', 'gachon', 'catholic', 'inu', 'kyonggi', 'tukorea', 'cha', 'hknu', 'suwon', 'kangnam', 'yongin', 'daejin', 'hanshin', 'shinhan', 'sungkyul', 'anyang', 'hansei', 'ptu', 'uhs', 'hsmu',
+    'ajou', 'inha', 'hanyang-erica', 'kau', 'dankook', 'gachon', 'catholic', 'inu', 'kyonggi', 'tukorea', 'cha', 'hknu', 'suwon', 'kangnam', 'yongin', 'daejin', 'hanshin', 'shinhan', 'sungkyul', 'anyang', 'hansei', 'ptu', 'uhs', 'hsmu', 'ginue', 'stu', 'acts', 'calvin', 'luther', 'sjs', 'iccu', 'suwoncatholic', 'sangha',
     // 광주·전남·전북
-    'gist', 'kentech', 'jnu', 'jbnu', 'chosun', 'wonkwang', 'scnu', 'mokpo', 'woosuk', 'dsu', 'honam', 'gwangju', 'nambu', 'songwon',
+    'gist', 'kentech', 'jnu', 'jbnu', 'chosun', 'wonkwang', 'scnu', 'mokpo', 'kunsan', 'jj', 'mmu', 'woosuk', 'dsu', 'honam', 'gwangju', 'kwu', 'nambu', 'howon', 'songwon', 'cdu', 'sehan', 'jesus', 'mcu', 'yewon', 'gnue', 'jnue', 'hanil', 'htus', 'kwangshin', 'gjcatholic', 'youngsansh',
     // 부산·울산·경남·제주
-    'unist', 'pnu', 'donga', 'gnu', 'inje', 'ulsan', 'jejunu', 'deu', 'ks', 'kosin',
+    'unist', 'pnu', 'pknu', 'donga', 'gnu', 'kmou', 'changwon', 'inje', 'ulsan', 'jejunu', 'deu', 'ks', 'kosin', 'kyungnam', 'dongseo', 'tu', 'bufs', 'cup', 'silla', 'ysu', 'changshin', 'kaya', 'jeju-intl', 'bnue', 'cue', 'bpu',
     // 대구·경북
-    'postech', 'dgist', 'knu', 'yu', 'kmu', 'dcu', 'dongguk-wise', 'dhu',
+    'postech', 'dgist', 'knu', 'yu', 'kmu', 'dcu', 'daegu', 'kumoh', 'handong', 'gknu', 'dongguk-wise', 'dhu', 'kiu', 'ikw', 'dyu', 'uu', 'gimcheon', 'sgju', 'dgau', 'dnue', 'daeshin', 'ytus',
     // 충청·대전·세종·강원
-    'kaist', 'cnu', 'korea-sejong', 'yonsei-mirae', 'cbnu', 'kangwon', 'hallym', 'sch', 'kku', 'konyang', 'dju', 'eulji', 'sangji', 'cku', 'semyung',
+    'kaist', 'cnu', 'korea-sejong', 'yonsei-mirae', 'cbnu', 'kangwon', 'koreatech', 'hallym', 'sch', 'kku', 'kongju', 'hanbat', 'konyang', 'hannam', 'dju', 'eulji', 'hoseo', 'bu', 'sunmoon', 'cju', 'ut', 'nsu', 'wsu', 'mokwon', 'pcu', 'sangji', 'cku', 'semyung', 'hanseo', 'joongbu', 'chungwoon', 'kornu', 'seowon', 'halla', 'kduniv', 'kdu', 'u1', 'jwu', 'ggu', 'kkot', 'knue', 'gjue', 'cje', 'cnue', 'kbtus', 'dtu', 'dcatholic',
   ],
   묶음순서: { '이공계 특성화': ['kaist', 'postech', 'unist', 'gist', 'dgist', 'kentech'] },
   // 지역별 대학 탭의 '정시 모집 인원 변화' 그림이 더하는 줄(모집 인원 항목의 세부 이름). 적지 않은 대학은 '정시' 줄을 쓴다.
