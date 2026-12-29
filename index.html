@@ -683,6 +683,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   }
 
   // 수시 전형(자료/수시전형.js): 전형 = 대학 화면의 전형별 표, 대표·선택과목 = 지역별 표에 한 줄. 학생부·수능 최저·면접 기준 글은 자료/변경점/ 의 줄을 그대로 쓴다
+  // 최저덧 = [2027, 2028]: 등급 합은 같지만 탐구 반영처럼 기준 안의 조건이 바뀐 것. 있으면 '같음'으로 적지 않는다
   // 방법글 = '1단계 서류평가 100(3배수), 2단계 1단계 70 + 면접 30' 꼴에서 새로 들어온 요소는 빨강, 비율이 바뀐 요소는 빨강·파랑, 배수가 바뀌면 노란 바탕
   const 단계들 = s => String(s).split(/, (?=\d단계 )/).map(t => { const m = t.match(/^(\d단계) (?!\d+(?:\.\d+)?(?: |$|\())(.+)$/), 단 = m ? m[1] : '', 남 = m ? m[2] : t, b = 남.match(/^(.*?)(\([^()]*\))$/); return { 단, 배: b ? b[2] : '', 소: (b ? b[1] : 남).split(' + ').map(e => (e.match(/^(.+?) (\d+(?:\.\d+)?)$/) || [0, e, '']).slice(1)) }; });
   function 방법글(a, b) {
@@ -698,11 +699,11 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     const 줄 = v.전형 || [], 앞 = +y - 1;
     if (!줄.length) return '';
     const 몸 = Object.keys(유형이름).map(k => [k, 줄.filter(z => z.유형 === k)]).filter(t => t[1].length).map(([k, zs]) => `<tbody><tr class="ty"><td colspan="3">${유형이름[k]}</td></tr></tbody>` + zs.map(z => {
-      const [m, n] = z.방법, [c, d] = z.최저, 인 = z.인원 || [], 새 = 인[0] === null || m === '없음', 끝 = 인[1] === null || n === '없음', 같 = m === n && c === d;
+      const [m, n] = z.방법, [c, d] = z.최저, 인 = z.인원 || [], 새 = 인[0] === null || m === '없음', 끝 = 인[1] === null || n === '없음', 덧 = z.최저덧, 같 = m === n && c === d && !덧;
       const 이름 = z.묶음 ? (z.묶음.every(g => z.이름.includes(g[0])) ? '' : `<div>${esc(z.이름)}</div>`) + z.묶음.map(g => `<span class="gi"><b>${esc(g[0])}</b> ${인원글(g.slice(1))}</span>`).join('') : `${esc(z.이름)}<span class="nn">${인원글(인)}</span>`;
       const 칸 = (해, a, b, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td class="y">${해}</td><td>${a}</td><td>${b}</td></tr>`;
       return `<tbody><tr class="sec"><td colspan="3">${이름}</td></tr>` +
-        (새 ? 칸(y, esc(n), esc(d)) : 끝 ? 칸(앞, esc(m), esc(c), 'o') : 같 ? 칸('두 해 같음', esc(n), esc(d)) : 칸(앞, esc(m), esc(c), 'o') + 칸(y, 방법글(m, n), 최저글(c, d))) +
+        (새 ? 칸(y, esc(n), esc(d)) : 끝 ? 칸(앞, esc(m), esc(c), 'o') : 같 ? 칸('두 해 같음', esc(n), esc(d)) : 칸(앞, esc(m), esc(c) + (덧 ? `. ${esc(덧[0])}` : ''), 'o') + 칸(y, 방법글(m, n), 최저글(c, d) + (덧 ? `. <b class="hl">${esc(덧[1])}</b>` : ''))) +
         (z.메모 ? `<tr class="m"><td colspan="3">※ ${꾸민글(z.메모)}</td></tr>` : '') + '</tbody>';
     }).join(''));
     return 카드('수시 전형별 모집 인원과 전형 방법', `<p class="src">숫자는 전형요소 반영 비율(%)</p>` + 두쪽(몸, h => `<div class="tw"><table class="rt st"><colgroup><col class="c1"><col class="c2"><col></colgroup><thead><tr><th>학년도</th><th>전형 방법</th><th>수능최저학력기준</th></tr></thead>${h}</table></div>`) + 범례);
@@ -727,11 +728,11 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
       const z = 표전형(v, k); if (!z) return '<span class="none">-</span>';
       const [m, n] = z.방법, [c, d] = z.최저, 새 = m === '없음', 끝 = n === '없음';
       return `<span class="muted">${esc(짧은(z))}:</span> ${새 ? `<b class="up">${esc(n)}</b> <span class="tag up">새로 생김</span>` : 끝 ? `${esc(m)} <span class="tag dn">없어짐</span>` : m === n ? `${esc(n)} <span class="muted">같음</span>` : `<span class="muted">${esc(m)} →</span> ${방법글(m, n)}`}` +
-        `<span class="nm">수능 최저 ${새 ? esc(d) : 끝 ? esc(c) : c === d ? `${esc(d)}${d === '미적용' ? '' : ' 같음'}` : `${esc(c)} → ${최저글(c, d)}`}</span>`;
+        `<span class="nm">수능 최저 ${새 ? esc(d) : 끝 ? esc(c) : c === d ? `${esc(d)}${z.최저덧 ? `. ${esc(z.최저덧[0])} → <b class="hl">${esc(z.최저덧[1])}</b>` : d === '미적용' ? '' : ' 같음'}` : `${esc(c)} → ${최저글(c, d)}`}</span>`;
     };
     const 견줄 = (s, 뒤) => /배수 안내 없음|일정 배수/.test(뒤) ? s.replace(/\([^()]*배수[^()]*\)/g, '') : s; // 2028 시행계획에 배수가 아직 없는 것은 바뀐 것으로 세지 않는다
-    const 셈 = f => 모.filter(([, v]) => f(v)).length, 바뀜 = (k, 키) => v => { const z = 표전형(v, k); return z && z.방법[0] !== '없음' && z.방법[1] !== '없음' && 견줄(z[키][0], z[키][1]) !== 견줄(z[키][1], z[키][1]); };
-    const 말 = [[셈(바뀜('교과', '방법')), '학생부교과 전형 방법이 바뀜'], [셈(바뀜('교과', '최저')), '학생부교과 수능 최저가 바뀜'], [셈(바뀜('종합', '방법')), '학생부종합 전형 방법이 바뀜'], [셈(v => !/융합/.test(v.선택과목[0]) && /융합/.test(v.선택과목[1]) && !/미반영|반영 안 함|반영하지 않음/.test(v.선택과목[1])), '융합선택과목을 새로 반영']].filter(t => t[0]).map(([n, s]) => `${s} <b>${n}곳</b>`);
+    const 셈 = f => 모.filter(([, v]) => f(v)).length, 바뀜 = (k, 키) => v => { const z = 표전형(v, k); return z && z.방법[0] !== '없음' && z.방법[1] !== '없음' && (견줄(z[키][0], z[키][1]) !== 견줄(z[키][1], z[키][1]) || (키 === '최저' && !!z.최저덧)); };
+    const 말 = [[셈(바뀜('교과', '방법')), '학생부교과 전형 방법이 바뀜'], [셈(바뀜('교과', '최저')), '학생부교과 수능 최저가 바뀜'], [셈(바뀜('종합', '방법')), '학생부종합 전형 방법이 바뀜']].filter(t => t[0]).map(([n, s]) => `${s} <b>${n}곳</b>`);
     // 이 묶음의 어느 대학도 뽑지 않는 전형은 칸을 만들지 않는다(이공계 특성화는 학생부종합 칸만)
     const 열들 = [['교과', { t: '학생부교과', w: '27%', a: 'ty' }], ['종합', { t: '학생부종합', w: '27%', a: 'ty' }], ['논술', { t: '논술', w: '17%', a: 'ty' }], ['선택', { t: '진로·융합선택과목', a: 'ty' }]].filter(([k]) => 모.some(([, v]) => k === '선택' ? !/^교과전형 없음$/.test(v.선택과목[1]) : 표전형(v, k)));
     if (열들.length < 3) 열들.forEach(([, h]) => delete h.w);
@@ -758,7 +759,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     if (!모.length) return '';
     const 셈 = f => 모.filter(([, v]) => f(v)).length;
     const 새 = 셈(v => 학생부.test(v.방법[1]) && !학생부.test(v.방법[0])), 하나 = 셈(v => /^2과목/.test(v.탐구[0]) && /^1과목/.test(v.탐구[1])), 없 = 셈(v => !/^(안내 )?없음$/.test(v.가산[0]) && /^(안내 )?없음$/.test(v.가산[1]));
-    const 말 = [[셈(v => v.방법[1] === '뽑지 않음'), '정시모집을 없앰'], [새, '학생부·서류를 새로 반영'], [하나, '탐구를 2과목에서 1과목으로'], [없, '수학·탐구 가산점이 사라짐']].filter(t => t[0]).map(([n, s]) => `${s} <b>${n}곳</b>`);
+    const 말 = [[셈(v => v.방법[1] === '뽑지 않음'), '정시모집을 없앰'], [새, '수능만 보다가 학생부·서류를 새로 반영'], [하나, '탐구를 2과목에서 1과목으로'], [없, '수학·탐구 가산점이 사라짐']].filter(t => t[0]).map(([n, s]) => `${s} <b>${n}곳</b>`);
     return 카드(`정시 전형 변화 – ${모음이름()}`, `<p class="src">수능위주 일반전형, ${+y - 1}학년도 → ${y}학년도${말.length ? `. ${모.length}곳 가운데 ${말.join(', ')}` : ''}</p>` +
       표([{ t: '대학', w: '13%' }, { t: '전형 방법', w: '37%', a: 'ty' }, { t: '탐구 반영', w: '22%', a: 'ty' }, { t: '수학·탐구 가산점', a: 'ty' }],
         모.map(([u, v]) => ({ id: u.id, c: [이름칸(u), 앞뒤글(v.방법) + (v.영어 ? `<span class="nm">영어 ${앞뒤글(v.영어)}</span>` : ''), 앞뒤글(v.탐구), 앞뒤글(v.가산)] })), '', 'top') +
@@ -855,8 +856,8 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   }
   function 의약학비율(us, y) {
     const 열 = 영역들.filter(([k]) => k !== '한'), 앞 = +y - 1;
-    const 몸 = 의약값(us, y).flatMap(([u, v]) => v.비율.map(([모집, 이름]) => {
-      const 정 = 주제값('정시', y, u.id), z = 정.비율.find(q => q.모집 === 모집), 단 = [].concat(z.단위 || 정.단위 || '%'), 같 = JSON.stringify(z.이전) === JSON.stringify(z.이후);
+    const 몸 = 의약값(us, y).flatMap(([u, v]) => v.비율.map(([모집, 이름, 과탐 = []]) => { // 과탐 = [2027, 2028]에 1이면 같은 계열 가운데 의약학만 과학탐구를 반영함
+      const 정 = 주제값('정시', y, u.id), z0 = 정.비율.find(q => q.모집 === 모집), 과로 = (줄, 참) => 참 ? 줄.map(({ 탐, ...r }) => 탐 == null ? r : { ...r, 과: 탐 }) : 줄, z = { ...z0, 이전: 과로(z0.이전, 과탐[0]), 이후: 과로(z0.이후, 과탐[1]) }, 단 = [].concat(z.단위 || 정.단위 || '%'), 같 = JSON.stringify(z.이전) === JSON.stringify(z.이후);
       const 옛 = r => z.이전.find(q => q.유형 && q.유형 === r.유형) || (z.이전.length === 1 || !r.유형 ? z.이전[0] : null), 해 = (r, h) => h + (r.유형 ? `<span class="yt">${esc(r.유형)}</span>` : '');
       const 줄 = 같 ? z.이후.map(r => ['', 비율줄(r, 해(r, '두 해 같음'), 열)]) : z.이전.map(r => ['o', 비율줄(r, 해(r, 앞), 열)]).concat(z.이후.map(r => ['', 비율줄(r, 해(r, y), 열, 옛(r) || { 글: '없음' })]));
       return '<tbody>' + 줄.map(([c, h], i) => `<tr data-id="${u.id}"${c ? ` class="${c}"` : ''}>${i ? '' : `<td class="k" rowspan="${줄.length}">${이름칸(u)}<span class="nm">${esc(이름)}${단[0] === '%' ? '' : ` (${esc(단.join(' → '))})`}</span></td>`}${h}</tr>`).join('') + '</tbody>';
@@ -874,7 +875,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
         모.map(([u, v]) => ({ id: u.id, c: [이름칸(u),
           (v.최저.탐구 || []).map(([이름, 앞, 뒤]) => `<span class="gl">${이름 ? `<span class="muted">${esc(이름)}:</span> ` : ''}${앞뒤글([앞, 뒤])}</span>`).join('') || '<span class="none">-</span>',
           v.최저.기준.map((s, i, 온) => `<span class="gl">${꾸민글(s)}${기바(v) || i < 온.length - 1 ? '' : ` <span class="muted">${온.length > 1 ? '모두 ' : ''}같음</span>`}</span>`).join('')] })), '', 'top') +
-      `<p class="cap">‘3개 합 5’는 3개 영역 등급 합이 5 이내라는 뜻입니다. 정원 내 전형만 줄여 적었고, 원문 표현과 정원 외 전형은 대학 화면에 있습니다. <b class="up">빨강</b> 높아지거나 새로 생김 <b class="dn">파랑</b> 낮아지거나 없어짐 <b class="hl">노란 바탕</b> 바뀐 곳</p>`);
+      `<p class="cap">‘3개 합 5’는 3개 영역 등급 합이 5 이내라는 뜻입니다. 정원 내 전형만 줄여 적었습니다. 한국사 등급 조건과 두 해 모두 있는 ‘수학 포함’ 조건은 적지 않은 곳이 있고, 원문 표현과 정원 외 전형은 대학 화면에 있습니다. <b class="up">빨강</b> 높아지거나 새로 생김 <b class="dn">파랑</b> 낮아지거나 없어짐 <b class="hl">노란 바탕</b> 바뀐 곳</p>`);
   }
   function 의약학방법(us, y) {
     const 모 = 의약값(us, y).filter(t => t[1].방법.length);
