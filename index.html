@@ -26,6 +26,8 @@ a{color:var(--accent)}
 /* 왼쪽 칸: 제목 + 대학 고르기(좁은 화면에서는 맨 위) */
 .side{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 20px 14px}
 .ttl h1{font-size:17px;margin:0;letter-spacing:-.3px}
+.ttl h1 button{border:none;background:none;padding:0;color:inherit;font-weight:inherit;letter-spacing:inherit} /* 누르면 소개 화면 */
+.ttl h1 button:hover{color:var(--accent)}
 .ttl p{margin:2px 0 0;font-size:12px;color:var(--sub)}
 .pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
 .pick input[type=search]{flex:1 1 200px;min-width:0}
@@ -194,6 +196,20 @@ table.st .gi{font-weight:400;margin-right:12px;display:inline-block}
 .pr .seg button{border-color:transparent;color:var(--ink);padding:4px 11px}
 .pr .seg button:hover{background:var(--soft)}
 .pr .seg button.on{background:var(--accent);color:#fff;font-weight:700}
+/* 소개 화면(처음 열면 나옴, 선생님 2026-12-30): 탭마다 [탭 이름 | 들어 있는 정보] 한 줄. 줄을 누르면 그 탭으로 */
+.lead{font-size:15px}
+.nw{white-space:nowrap}
+.gd{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gr{display:grid;grid-template-columns:168px minmax(0,1fr);cursor:pointer}
+.gr+.gr{border-top:1px solid var(--line)}
+.gt{display:flex;align-items:center;justify-content:space-between;gap:8px;border:none;background:var(--accent-soft);color:var(--accent);font-size:15px;font-weight:700;text-align:left;padding:10px 14px}
+.gt i{font-style:normal;font-weight:400}
+.gr:hover .gt{background:var(--accent);color:#fff}
+.gb{padding:10px 14px}
+.gb p{font-weight:500}
+.gd+.cap{margin-top:8px}
+.gb .key{margin-top:6px}
+.gb .key li{padding:4px 0;border-bottom:none}
 /* 비교 표의 칸 너비 */
 .c1{width:17%}.c2{width:35%}.c4{width:13%}
 table.same .c1{width:26%}
@@ -253,6 +269,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
 @media print{
   body{background:#fff}
   .side,nav,footer,.hback,.modes{display:none!important}
+  .gd{border-radius:0}
   main{padding:0}
   .card{border:none;border-radius:0;padding:0;margin:0 0 10px}
   .tw{overflow:visible}
@@ -351,6 +368,10 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   table.rt.md td,table.rt.md th{padding-left:2px;padding-right:2px}
   table.rt.md td:not(.k):not(.w){font-size:12px}
   table.unit.md col:first-child{width:31%!important}
+  .gr{grid-template-columns:1fr}
+  .gt{padding:7px 12px}
+  .gb{padding:8px 12px 10px}
+  .gb .key li{grid-template-columns:84px minmax(0,1fr);gap:8px}
   .pr{grid-template-columns:50px minmax(0,1fr)}
   .pr .seg{padding:5px 6px;gap:2px}
   .pr .seg button{padding:4px 8px}
@@ -381,7 +402,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
 <body>
 <div class="side">
   <div class="ttl">
-    <h1>대입 정리</h1>
+    <h1><button data-part="소개">대입 정리</button></h1>
     <p class="by">만든이. 권지윤</p>
     <p>2028·2029학년도 · 대교협 공식 자료와 대학 원문 기준 · 상담용</p>
   </div>
@@ -402,6 +423,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
 <script>
 (function () {
   // 기본 정보(안쪽 이름 '변경점') = 대입 전체 인원과 공통 제도 변화만. 대학별 정보(안쪽 이름 '지역별') = 지역이나 묶음으로 모은 핵심 변화와 대학 화면. 지역별 대학·주요 대학 두 탭을 2026-12-30 하나로 합침(선생님 "시안대로 바꿔줘")
+  // 소개 = 주소 뒤에 아무것도 없이 열었을 때 나오는 첫 화면(선생님 2026-12-30 "첫화면은 이 앱의 소개를 넣고 시작했으면"). 탭은 따로 두지 않고 왼쪽 위 제목 '대입 정리'를 누르면 다시 나온다
   const 파트들 = ['변경점', '지역별', '수시', '정시'];
   const 파트이름 = { 변경점: '기본 정보', 지역별: '대학별 정보', 수시: '수시 모집요강', 정시: '정시 모집요강' };
   const 짧은탭 = { 수시: '수시 <i>모집</i>요강', 정시: '정시 <i>모집</i>요강' }; // <i> 안의 글은 휴대폰에서 감춘다(탭이 한 줄에 들어가게)
@@ -417,7 +439,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   const 지역밖 = ['이공계 특성화', '사관학교·경찰대']; // 묶음 줄에만 있고 지역 단추에서는 빼는 학교(선생님 2026-12-30 "과기대와 사관학교는 … 따로 만들어서 모아줘", "경찰대도 …")
   // 정보를 읽는 페이지라 누를 것을 되도록 두지 않는다(선생님 2026-12-24 "조작할게 최소화"). 누르는 것은 탭, 학년도, 지역·묶음, 대학, 비교할 대학뿐이다
   // 상대 = 대학 화면에서 고른 비교할 대학(두 대학 비교), 돌아갈 = 지역별 표에서 대학 화면으로 갔을 때 보던 높이
-  const 상태 = { 파트: '변경점', 연도: '2028', 대학: null, 상대: null, 돌아갈: null, 모음: 모음들[0][0], 목록폄: false };
+  const 상태 = { 파트: '소개', 연도: '2028', 대학: null, 상대: null, 돌아갈: null, 모음: 모음들[0][0], 목록폄: false };
   const $ = s => document.querySelector(s);
 
   try { const r = JSON.parse(localStorage.getItem('daeip-region')); if (모음들.some(g => g[0] === r)) 상태.모음 = r; } catch (e) {}
@@ -457,7 +479,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
 
   // 위쪽 머리줄(제목 – 대상, 옆에 작은 설명, 대학 화면이면 오른쪽에 돌아가는 단추)
   function 머리(제목, 설명, 뒤로, 고르개) {
-    const 단추 = 상태.상대 ? `<button class="hback" data-id="${상태.대학}">← ${esc(대학(상태.대학).이름)}</button>` : `<button class="hback" data-home="1">← ${대학탭(상태.파트) ? 파트이름[상태.파트] : '첫 화면'}</button>`;
+    const 단추 = 상태.상대 ? `<button class="hback" data-id="${상태.대학}">← ${esc(대학(상태.대학).이름)}</button>` : `<button class="hback" data-home="1">← ${파트이름[상태.파트]}</button>`;
     return `<div class="hhead"><h2>${제목}</h2><span class="muted">${설명}</span>${고르개 || ''}${뒤로 ? 단추 : ''}</div>`;
   }
 
@@ -482,7 +504,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     if (id === '비교') [id, 상대] = (상대 === '나란히' && 값들 || '').split(','); // 예전 비교 보기 주소는 앞의 두 대학만, 조건 찾기 주소는 지역별 화면으로
     if (p === '주요') p = '지역별'; // 예전 주요 대학 탭 주소(#주요/2028/메디컬)도 열린다
     if (id === '이공계 특성화') id = '과기원';
-    if (파트들.includes(p)) 상태.파트 = p;
+    상태.파트 = 파트들.includes(p) ? p : '소개';
     if (연도들.includes(y)) 상태.연도 = y;
     상태.대학 = 대학(id) ? id : null;
     if (모음들.some(g => g[0] === id)) 상태.모음 = id;
@@ -490,18 +512,19 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     상태.상대 = 대학탭(상태.파트) && 상태.대학 && 대학(상대) && 상대 !== id ? 상대 : null;
     상태.돌아갈 = null; 상태.목록폄 = false;
   }
-  const 주소글 = () => `#${상태.파트}/${상태.연도}` + (상태.대학 ? `/${상태.대학}` : 대학탭(상태.파트) ? `/${상태.모음}` : '') + (상태.상대 ? `/${상태.상대}` : '');
+  const 주소글 = () => 상태.파트 === '소개' ? '' : `#${상태.파트}/${상태.연도}` + (상태.대학 ? `/${상태.대학}` : 대학탭(상태.파트) ? `/${상태.모음}` : '') + (상태.상대 ? `/${상태.상대}` : '');
   function 주소쓰기() {
     const h = 주소글();
     if (decodeURIComponent(location.hash) === h) return;
-    try { history.replaceState(null, '', h); } catch (e) { location.hash = h; }
+    // 소개 화면에서 들어갈 때만 자취를 남긴다(휴대폰의 뒤로 가기를 누르면 소개 화면으로)
+    try { history[h && !location.hash ? 'pushState' : 'replaceState'](null, '', h || location.pathname + location.search); } catch (e) { location.hash = h; }
   }
 
   // ---------- 위쪽 탭 ----------
   function 탭그리기() {
     $('#nav').innerHTML = '<div class="tg">' + 파트들.map(p => `<button data-part="${p}" class="${p === 상태.파트 ? 'on' : ''}">${짧은탭[p] || 파트이름[p]}</button>`).join('') + '</div>' +
-      '<div class="seg yrs"><span class="sl">학년도</span>' +
-      연도들.map(y => `<button data-year="${y}" class="${y === 상태.연도 ? 'on' : ''}">${y}<small>${학년이름(y)}</small></button>`).join('') + '</div>';
+      (상태.파트 === '소개' ? '' : '<div class="seg yrs"><span class="sl">학년도</span>' + // 소개 화면은 두 학년도를 함께 안내한다
+      연도들.map(y => `<button data-year="${y}" class="${y === 상태.연도 ? 'on' : ''}">${y}<small>${학년이름(y)}</small></button>`).join('') + '</div>');
     탭높이();
   }
   function 탭높이() {
@@ -833,6 +856,18 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   }
 
   // 기본 정보 탭: 대입 전체 인원 | 수도권과 비수도권 → 공통 제도 변화 → 전년도와 같은 공통 제도 → 전형 일정. 대학별 내용은 넣지 않는다(선생님 2026-12-24)
+  // 소개 화면: 이 자료가 무엇인지 → 탭마다 어떤 정보가 있는지 → 학년도마다 지금 들어 있는 것, 표 읽는 법. 글은 자료/대문.js 의 소개
+  function 소개화면() {
+    const d = DB.대문.소개 || {}, 이름들 = 묶 => 모음들.filter(g => !!g[2] === 묶).map(g => g[0]).join(', ');
+    const 글 = s => esc(s).replace('{곳}', DB.목록.length).replace('{지역}', esc(이름들(false))).replace('{묶음}', esc(이름들(true)));
+    const 탭줄 = (d.탭 || []).map(([p, 설명, 줄]) => `<div class="gr" data-part="${p}"><button class="gt" data-part="${p}">${esc(파트이름[p])}<i>›</i></button><div class="gb"><p>${글(설명)}</p>` +
+      (줄 ? '<ul class="key">' + 줄.map(([k, v]) => `<li><b class="t">${esc(k)}</b><span>${글(v)}</span></li>`).join('') + '</ul>' : '') + '</div></div>').join('');
+    const 꼴 = [{ t: '표시', w: '34%', a: 'k' }, { t: '뜻' }];
+    return [머리('대입 정리 소개', `2028·2029학년도 · 대학 ${DB.목록.length}곳`), `<section class="card"><p class="lead">${(d.글 || []).map(t => `<span class="bl">${글(t)}</span>`).join('')}</p></section>` +
+      카드('어디에 어떤 정보가 있나', `<div class="gd">${탭줄}</div><p class="cap">누르면 그 탭으로 갑니다. 이 소개는 왼쪽 위 제목 ‘대입 정리’를 누르면 다시 나옵니다.</p>`) + '<div class="two">' +
+      카드('학년도마다 지금 들어 있는 정보', 표([{ t: '학년도', w: '34%', a: 'k' }, { t: '들어 있는 정보' }], 연도들.map(y => [`${y}학년도 <span class="muted nw">${학년이름(y)}</span>`, 글((d.학년도 || {})[y])]), '-')) +
+      카드('표 읽는 법', 표(꼴, [['<span class="muted">회색 글자</span>', '전년도(왼쪽 칸)'], ['검은 글자', '올해(오른쪽 칸)'], ['<b class="up">빨강 ▲</b>', '늘어남·새로 생김'], ['<b class="dn">파랑 ▼</b>', '줄어듦·없어짐'], ['<b class="hl">노란 바탕</b>', '바뀐 곳']], '-')) + '</div>'];
+  }
   function 변경점대문(y) {
     const d = (DB.대문.변경점 || {})[y] || {}, 앞 = `${+y - 1}학년도`, 뒤 = `${y}학년도`;
     let b = 알림(d.알림);
@@ -1078,14 +1113,14 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     목록그리기();
     const u = 상태.대학 ? 대학(상태.대학) : null, 상대 = 상태.상대 ? 대학(상태.상대) : null;
     const p = 상태.파트, y = 상태.연도, 지금 = 주소글();
-    const 필요 = u ? [u.id].concat(상대 ? 상대.id : []) : p === '변경점' ? [] : (대학탭(p) ? 모음대학() : DB.목록).map(v => v.id), 칸들 = (p === '정시' || p === '수시') && u ? [p, '변경점'] : [자료칸(p)], 준비 = 칸들.every(k => 필요.every(id => 받음.has(`${k}/${id}`)));
+    const 필요 = u ? [u.id].concat(상대 ? 상대.id : []) : p === '변경점' || p === '소개' ? [] : (대학탭(p) ? 모음대학() : DB.목록).map(v => v.id), 칸들 = (p === '정시' || p === '수시') && u ? [p, '변경점'] : [자료칸(p)], 준비 = 칸들.every(k => 필요.every(id => 받음.has(`${k}/${id}`)));
     if (!준비) Promise.all(칸들.map(k => 모두받기(k, 필요))).then(() => { if (주소글() === 지금) 그리기(); });
     const [머, b] = 상대 ? 두대학화면([u, 상대], 준비)
       : u && !준비 ? [머리(`${파트이름[p]} – ${esc(u.정식이름)}`, `${y}학년도 · ${학년이름(y)} · ${대학정보(u)}`, true), '<p class="none">자료를 불러오는 중…</p>']
-      : p === '변경점' ? 변경점대문(y) : 대학탭(p) ? (u ? 변경점대학(u, y) : 지역대문(y, 준비)) : (u ? 전형대학(p, u, y) : 전형대문(p, y, 준비));
+      : p === '소개' ? 소개화면() : p === '변경점' ? 변경점대문(y) : 대학탭(p) ? (u ? 변경점대학(u, y) : 지역대문(y, 준비)) : (u ? 전형대학(p, u, y) : 전형대문(p, y, 준비));
     $('#phead').innerHTML = 머;
     $('#main').innerHTML = b;
-    document.title = `${u ? u.이름 + (상대 ? '·' + 상대.이름 + ' 비교' : '') + ' · ' : ''}${y} ${파트이름[p]} — 대입 정리`;
+    document.title = p === '소개' ? '대입 정리' : `${u ? u.이름 + (상대 ? '·' + 상대.이름 + ' 비교' : '') + ' · ' : ''}${y} ${파트이름[p]} — 대입 정리`;
     탭높이();
     주소쓰기();
     if (올리기) window.scrollTo({ top: 좁은화면() ? $('#nav').offsetTop : 0 });
@@ -1093,10 +1128,10 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
 
   document.addEventListener('click', e => {
     if (e.target.closest('a')) return;
-    const t = e.target.closest('button') || e.target.closest('tbody tr[data-id]');
+    const t = e.target.closest('button') || e.target.closest('tbody tr[data-id], .gr');
     if (!t) return;
     if (t.dataset.part) { // 다른 탭이면 고른 대학 그대로. 기본 정보 탭과, 이미 보고 있는 탭을 다시 누를 때는 그 탭의 첫 화면으로
-      const 처음 = t.dataset.part === 상태.파트 || t.dataset.part === '변경점';
+      const 처음 = [상태.파트, '변경점', '소개'].includes(t.dataset.part) || 상태.파트 === '소개';
       상태.파트 = t.dataset.part; 상태.상대 = 상태.돌아갈 = null; if (처음) 상태.대학 = null;
       그리기(처음);
     }
@@ -1106,7 +1141,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     else if (t.dataset.id) {
       if (!상태.대학 && 대학탭(상태.파트) && t.closest('#main')) 상태.돌아갈 = window.scrollY; // 지역별 표에서 들어가면 보던 자리로 돌아온다
       else if (!상태.상대) 상태.돌아갈 = null;
-      if (상태.파트 === '변경점') 상태.파트 = '지역별';
+      if (['변경점', '소개'].includes(상태.파트)) 상태.파트 = '지역별';
       상태.대학 = t.dataset.id; 상태.상대 = null; 상태.목록폄 = false; 그리기(true);
     }
     else if (t.dataset.home) { const 높이 = 상태.돌아갈; 상태.대학 = 상태.상대 = 상태.돌아갈 = null; 그리기(높이 == null); if (높이 != null) window.scrollTo({ top: 높이 }); }
