@@ -30,7 +30,7 @@
     // 충청·대전·세종·강원
     'kaist', 'police', 'afa', 'kafna', 'cnu', 'korea-sejong', 'yonsei-mirae', 'cbnu', 'kangwon', 'koreatech', 'hallym', 'sch', 'kku', 'kongju', 'hanbat', 'konyang', 'hannam', 'dju', 'eulji', 'hoseo', 'bu', 'sunmoon', 'cju', 'ut', 'nsu', 'wsu', 'mokwon', 'pcu', 'sangji', 'cku', 'semyung', 'hanseo', 'joongbu', 'chungwoon', 'kornu', 'seowon', 'halla', 'kduniv', 'kdu', 'u1', 'jwu', 'ggu', 'kkot', 'knue', 'gjue', 'cje', 'cnue', 'kbtus', 'dtu', 'dcatholic',
   ],
-  묶음순서: { '이공계 특성화': ['kaist', 'postech', 'unist', 'gist', 'dgist', 'kentech'] },
+  묶음순서: { '이공계 특성화': ['kaist', 'postech', 'unist', 'gist', 'dgist', 'kentech'], '사관학교': ['kma', 'navy', 'afa', 'kafna'] },
   // 지역별 대학 탭의 '정시 모집 인원 변화' 그림이 더하는 줄(모집 인원 항목의 세부 이름). 적지 않은 대학은 '정시' 줄을 쓴다.
   // '가군 206 · 나군 47'처럼 글로 적힌 줄은 화면이 군별 수를 더한다. 정시덧 = 그림 아래에 붙이는 설명.
   정시줄: {
