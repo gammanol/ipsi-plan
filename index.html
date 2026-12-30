@@ -781,7 +781,8 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     const 줄 = 이어((yd.달라진점 || {}).줄).filter(z => 수시줄(z) && !겹.includes(`${z.항목}|${z.세부 || ''}`) && !제목줄(z)), 차례 = [...new Set(줄.map(z => z.항목))];
     if (!줄.length && !(v.전형 || []).length) return '';
     // 항목마다 달라진 줄 → 올해 안내가 없는 줄 → 두 해가 같은 줄
-    return 환산대학(u, y) + 수시표(v, y) + (줄.length ? 카드('수시 학생부 반영, 수능 최저, 면접·서류 기준', 비교표(항목차례(차례.flatMap(h => { const g = 줄.filter(z => z.항목 === h), 뒤 = z => 올해안내없음(z) ? 1 : 같은줄(z) ? 2 : 0; return [0, 1, 2].flatMap(k => g.filter(z => 뒤(z) === k)); })), `${+y - 1}학년도`, `${y}학년도`) + 범례) : '');
+    // '내신 성적 환산'은 수시 기준 카드 바로 다음(선생님 2026-12-30)
+    return 수시표(v, y) + (줄.length ? 카드('수시 학생부 반영, 수능 최저, 면접·서류 기준', 비교표(항목차례(차례.flatMap(h => { const g = 줄.filter(z => z.항목 === h), 뒤 = z => 올해안내없음(z) ? 1 : 같은줄(z) ? 2 : 0; return [0, 1, 2].flatMap(k => g.filter(z => 뒤(z) === k)); })), `${+y - 1}학년도`, `${y}학년도`) + 범례) : '') + 환산대학(u, y);
   }
   function 수시지역(us, y) {
     const 모 = us.map(u => [u, 주제값('수시', y, u.id)]).filter(t => t[1]);
