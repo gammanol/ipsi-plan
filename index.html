@@ -115,6 +115,8 @@ table.cmp tr.memo td{font-size:12px;color:var(--sub);padding:0 8px 7px 22px}
 .tag.up{background:#fdecec}
 .tag.dn{background:#e8effd}
 .tag.ch{background:#fdf1df;color:#8a5a00}
+.tag.s5{background:var(--accent);color:#fff}
+.tag.s9{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .tag.eq{background:var(--soft);color:var(--sub);font-weight:500}
 .legend{margin:8px 0 0;font-size:12px;color:var(--sub)}
 .legend b{margin-left:10px}
@@ -210,6 +212,20 @@ table.st .gi{font-weight:400;margin-right:12px;display:inline-block}
 .gd+.cap{margin-top:8px}
 .gb .key{margin-top:6px}
 .gb .key li{padding:4px 0;border-bottom:none}
+/* 내신 성적 환산 카드: [누구 | 환산 방법과 표]. 가로 표(.wd)가 넘치면 세로로 돌린 표(.tl)를 보인다. 등급·점수 숫자는 가운데 */
+.gd.hs .gr{grid-template-columns:132px minmax(0,1fr);cursor:default}
+.gd.hs .gt{justify-content:flex-start;font-size:14px;padding:9px 12px}
+.gd.hs .gr:hover .gt{background:var(--accent-soft);color:var(--accent)}
+.gd.hs .gb p{font-weight:400}
+.src+.gd{margin-top:8px}
+.gd.hs .gb>:first-child{margin-top:0!important}
+.hn{margin:8px 0 3px!important;font-size:12.5px;font-weight:700!important;color:var(--sub)}
+table.hv{width:auto;max-width:100%;table-layout:auto;border:1px solid var(--line);margin:6px 0 2px}
+table.hv th,table.hv td{text-align:center;vertical-align:middle;white-space:normal;padding:5px 9px;border-right:1px solid var(--line)}
+table.hv th:last-child,table.hv td:last-child{border-right:none}
+table.hv tr:last-child td,table.hv tr:last-child th{border-bottom:none}
+table.hv tr>:first-child{background:var(--soft);color:var(--sub);font-weight:500;white-space:nowrap}
+.tl{display:none}
 /* 비교 표의 칸 너비 */
 .c1{width:17%}.c2{width:35%}.c4{width:13%}
 table.same .c1{width:26%}
@@ -368,7 +384,12 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   table.rt.md td,table.rt.md th{padding-left:2px;padding-right:2px}
   table.rt.md td:not(.k):not(.w){font-size:12px}
   table.unit.md col:first-child{width:31%!important}
-  .gr{grid-template-columns:1fr}
+  .gr,.gd.hs .gr{grid-template-columns:minmax(0,1fr)}
+  .gd.hs .gt{padding:6px 12px}
+  table.hv th,table.hv td{padding:4px 7px;font-size:12.5px}
+  table.hv tr>:first-child,table.hv th{white-space:normal;word-break:normal}
+  table.hv tr>:first-child{min-width:62px}
+  table.hv th{min-width:34px}
   .gt{padding:7px 12px}
   .gb{padding:8px 12px 10px}
   .gb .key li{grid-template-columns:84px minmax(0,1fr);gap:8px}
@@ -396,6 +417,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
 <script src="자료/지역의사.js"></script>
 <script src="자료/전공자율.js"></script>
 <script src="자료/수시전형.js"></script>
+<script src="자료/등급환산.js"></script>
 <script src="자료/정시전형.js"></script>
 <script src="자료/의약학.js"></script>
 </head>
@@ -759,7 +781,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     const 줄 = 이어((yd.달라진점 || {}).줄).filter(z => 수시줄(z) && !겹.includes(`${z.항목}|${z.세부 || ''}`) && !제목줄(z)), 차례 = [...new Set(줄.map(z => z.항목))];
     if (!줄.length && !(v.전형 || []).length) return '';
     // 항목마다 달라진 줄 → 올해 안내가 없는 줄 → 두 해가 같은 줄
-    return 수시표(v, y) + (줄.length ? 카드('수시 학생부 반영, 수능 최저, 면접·서류 기준', 비교표(항목차례(차례.flatMap(h => { const g = 줄.filter(z => z.항목 === h), 뒤 = z => 올해안내없음(z) ? 1 : 같은줄(z) ? 2 : 0; return [0, 1, 2].flatMap(k => g.filter(z => 뒤(z) === k)); })), `${+y - 1}학년도`, `${y}학년도`) + 범례) : '');
+    return 환산대학(u, y) + 수시표(v, y) + (줄.length ? 카드('수시 학생부 반영, 수능 최저, 면접·서류 기준', 비교표(항목차례(차례.flatMap(h => { const g = 줄.filter(z => z.항목 === h), 뒤 = z => 올해안내없음(z) ? 1 : 같은줄(z) ? 2 : 0; return [0, 1, 2].flatMap(k => g.filter(z => 뒤(z) === k)); })), `${+y - 1}학년도`, `${y}학년도`) + 범례) : '');
   }
   function 수시지역(us, y) {
     const 모 = us.map(u => [u, 주제값('수시', y, u.id)]).filter(t => t[1]);
@@ -778,10 +800,66 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     // 이 묶음의 어느 대학도 뽑지 않는 전형은 칸을 만들지 않는다(이공계 특성화는 학생부종합 칸만)
     const 열들 = [['교과', { t: '학생부교과', w: '27%', a: 'ty' }], ['종합', { t: '학생부종합', w: '27%', a: 'ty' }], ['논술', { t: '논술', w: '17%', a: 'ty' }], ['선택', { t: '진로·융합선택과목', a: 'ty' }]].filter(([k]) => 모.some(([, v]) => k === '선택' ? !/^교과전형 없음$/.test(v.선택과목[1]) : 표전형(v, k)));
     if (열들.length < 3) 열들.forEach(([, h]) => delete h.w);
-    return 카드(`수시 전형 변화 – ${모음이름()}`, `<p class="src">유형마다 가장 많이 뽑는 전형, ${+y - 1}학년도 → ${y}학년도${말.length ? `. ${모.length}곳 가운데 ${말.join(', ')}` : ''}</p>` +
+    return 환산지역(us, y) + 카드(`수시 전형 변화 – ${모음이름()}`, `<p class="src">유형마다 가장 많이 뽑는 전형, ${+y - 1}학년도 → ${y}학년도${말.length ? `. ${모.length}곳 가운데 ${말.join(', ')}` : ''}</p>` +
       표([{ t: '대학', w: '11%' }].concat(열들.map(([, h]) => h)),
         모.map(([u, v]) => ({ id: u.id, c: [이름칸(u)].concat(열들.map(([k]) => k !== '선택' ? 칸(v, k) : /^교과전형 없음$/.test(v.선택과목[1]) ? '<span class="none">-</span>' : v.선택과목[1] === '안내 없음' ? `<span class="muted">${esc(v.선택과목[0])} →</span> 안내 없음` : 앞뒤글(v.선택과목))) })), '', 'top') +
       `<p class="cap">숫자는 반영 비율(%)입니다. ${열들.length < 3 ? '학생부교과전형과 논술전형은 뽑지 않습니다' : '‘-’는 뽑지 않는 전형입니다'}. 모든 전형과 과목·등급별 점수는 대학 화면에 있습니다.</p>`);
+  }
+
+  // ---------- 내신 성적 환산(자료/등급환산.js): 5등급제 학생 등급점수, 성취도, 9등급제 졸업생, 검정고시, 국외고 ----------
+  // 표를 가로(.wd)와 세로로 돌린 것(.tl) 두 벌 만들고, 표돌림()이 화면 너비에 맞는 쪽을 보인다
+  function 환산표(t) {
+    const 칸 = c => esc(c).replace(/~/g, '~<wbr>'), 표짓기 = (z, cls) => `<div class="tw ${cls}"><table class="hv"><thead><tr>${z[0].map(c => `<th>${칸(c)}</th>`).join('')}</tr></thead><tbody>${z.slice(1).map(r => `<tr>${r.map(c => `<td>${칸(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    return (t.이름 ? `<p class="hn">${esc(t.이름)}</p>` : '') + `<div class="hw" data-n="${t.줄[0].length}">${표짓기(t.줄, 'wd')}${표짓기(t.줄[0].map((_, i) => t.줄.map(r => r[i])), 'tl')}</div>`;
+  }
+  // 가로 표가 칸에 들어가면 가로로, 넘치면 세로로. 둘 다 넘치면 덜 넘치는 쪽(밀어서 봄). 휴대폰에서 칸이 많은 표는 세로가 먼저
+  function 표돌림() {
+    document.querySelectorAll('.hw').forEach(e => {
+      const 가 = e.children[0], 세 = e.children[1], 재 = x => { 가.style.display = x === 가 ? 'block' : 'none'; 세.style.display = x === 세 ? 'block' : 'none'; return x.scrollWidth - x.clientWidth; };
+      const 차례 = innerWidth < 760 && +e.dataset.n > 6 ? [세, 가] : [가, 세], 앞 = 재(차례[0]);
+      if (앞 > 1 && 재(차례[1]) >= 앞) 재(차례[0]);
+    });
+  }
+  // 9등급제 졸업생의 성적을 어느 체계로 반영하는지가 가장 먼저 보이게 한다(선생님 2026-12-30 "졸업생들 9등급을 어떻게 처리하는지 반영하는게 핵심이야 … 5등체계에서? 9등급체계에서? 뭔지 모르겠어"). 방식 → [반영하는 체계, 바꾸는 방법, 딱지 모양]
+  const 졸업생처리 = {
+    'Z점수로 5등급 산출': ['5등급 체계로 바꿔 반영', '원점수·평균·표준편차로 Z점수를 구해 5등급을 다시 매김', 's5'], '9등급을 5등급으로 바꿈': ['5등급 체계로 바꿔 반영', '9등급의 각 등급을 정해진 5등급 값으로 바꿈', 's5'],
+    '5등급으로 바꿈(방법 안내 없음)': ['5등급 체계로 바꿔 반영', '바꾸는 방법은 시행계획에 없음', 's5'],
+    '9등급 점수표 따로': ['9등급 체계 그대로 반영', '9등급용 점수표를 따로 씀', 's9'], '5등급을 9등급으로 바꿈': ['9등급 체계 그대로 반영', '5등급제 학생의 등급을 9등급으로 바꿔 같은 점수표를 씀', 's9'],
+    'Z점수를 씀(체계 안내 없음)': ['Z점수로 환산', '5등급 체계인지 9등급 체계인지는 시행계획에 없음', 'eq'], 비교내신: ['비교내신으로 반영', '학생부 등급을 쓰지 않음', 'eq'], '지원 대상 아님': ['교과전형은 졸업예정자만 지원', '', 'eq'],
+    '모집요강에서 안내': ['모집요강에서 안내 예정', '', 'eq'], '안내 없음': ['시행계획에 안내 없음', '', 'eq'], '등급 점수를 쓰지 않음': ['등급 점수를 쓰지 않음', '', 'eq'], '그 밖에': ['그 밖의 방법', '', 'eq'],
+  };
+  // 바꾸는 방법 한 줄. 요약이 있으면 요약, 없으면 방식마다 정해진 말. 9등급용 점수표가 1~9등급 표이면 점수까지
+  const 졸업생방법 = (v, 점수) => {
+    const z = v.졸업생, t = (z.표 || [])[0], 구 = 졸업생처리[z.방식], 말 = z.요약 || (z.방식 !== '9등급 점수표 따로' ? 구[1] : !t ? '등급별 점수는 시행계획에 없음' : 등급표인가(t) ? '9등급용 점수표를 따로 씀' : '9등급 평균 구간별 점수표를 따로 씀');
+    return esc(말) + (점수 && 구[2] === 's9' && t && 등급표인가(t) && t.줄[0].length === 10 ? `. 1~9등급 ${점수줄(t)}` : '');
+  };
+  const 체계딱지 = v => { const [a, , c] = 졸업생처리[v.졸업생.방식]; return `<span class="tag ${c}">${a}</span>`; };
+  const 등급들 = r => r.length > 5 && r.slice(1).every((c, i) => new RegExp('^' + (i + 1) + '(등급)?( ?\\(.*\\))?$').test(c)); // 1, 2, 3 … 등급이 차례로 적힌 줄
+  const 등급표인가 = t => 등급들(t.줄[0]);
+  // 1, 2, 3 … 등급 표에서 등급마다의 점수 줄(백분율·누적비율 줄은 건너뜀)
+  const 점수줄 = t => (t.줄.slice(1).find(r => r.slice(1).every(c => /^-?[\d,.]+점?$/.test(c)) && !/등급|백분|비율|누적/.test(r[0].replace(/등급별|등급점수|등급 반영/g, ''))) || t.줄[t.줄.length - 1]).slice(1).map(c => esc(c.replace(/점$/, ''))).join(' · ');
+  // 졸업생 표의 '등급' 줄에는 5등급제인지 9등급제인지를 붙인다
+  const 체계붙임 = t => Object.assign({}, t, { 줄: t.줄.map(r => 등급들(r) && !/[59]등급/.test(r[0]) ? [`${r[0]}(${r.length - 1}등급제)`].concat(r.slice(1)) : r) });
+  const 졸업생핵심 = (u, y) => { const v = 주제값('등급환산', y, u.id); return v && /^s/.test(졸업생처리[v.졸업생.방식][2]) ? `<li><b class="t">졸업생 내신</b><span>9등급 성적을 <b class="hl">${졸업생처리[v.졸업생.방식][0]}</b>. ${졸업생방법(v, 1)}</span></li>` : ''; };
+  function 환산대학(u, y) {
+    const v = 주제값('등급환산', y, u.id);
+    if (!v) return '';
+    const 칸 = o => (o.글 ? `<p>${esc(o.글)}</p>` : '') + (o.표 || []).map(환산표).join(''), 빈칸 = o => !o.글 && !(o.표 || []).length;
+    const 방법 = 졸업생방법(v), 줄 = [['9등급제 졸업생', `<p>${체계딱지(v)}${방법 ? ` <b>${방법}</b>` : ''}</p>` + 칸(Object.assign({}, v.졸업생, { 표: (v.졸업생.표 || []).map(체계붙임) }))], ['5등급제 학생', (v.등급점수 || []).map(환산표).join('')], ['진로·융합선택과목 성취도', 칸(v.성취도)], ['검정고시', 칸(v.검정고시)], ['국외고', 칸(v.국외고)], ['그 밖에', v.그밖 ? `<p>${esc(v.그밖)}</p>` : '']].filter(t => t[1]);
+    const 없 = [['검정고시', v.검정고시], ['국외고', v.국외고]].filter(t => 빈칸(t[1])).map(t => t[0]);
+    return 카드('내신 성적 환산', (v.적용 ? `<p class="src">점수를 쓰는 전형: ${esc(v.적용)}</p>` : '') + `<div class="gd hs">${줄.map(([k, g]) => `<div class="gr"><div class="gt">${k}</div><div class="gb">${g}</div></div>`).join('')}</div>` +
+      (없.length ? `<p class="cap">${없.join(', ')} 성적 환산은 시행계획에 안내가 없습니다.</p>` : ''));
+  }
+  function 환산지역(us, y) {
+    const 모 = us.map(u => [u, 주제값('등급환산', y, u.id)]).filter(t => t[1]);
+    if (!모.length) return '';
+    const 세 = {}; 모.forEach(([, v]) => { const k = 졸업생처리[v.졸업생.방식][0]; 세[k] = (세[k] || 0) + 1; });
+    const 없 = s => `<span class="muted">${s}</span>`;
+    const 현 = v => { const ts = v.등급점수 || [], t = ts.find(등급표인가); return !ts.length ? 없('-') : (v.등급요약 ? esc(v.등급요약) : t ? 점수줄(t) : '대학 화면에 있음') + (ts.length > 1 ? ` ${없('전형·과목에 따라 표가 더 있음')}` : ''); };
+    const 졸 = v => { const 방 = 졸업생방법(v, 1); return 체계딱지(v) + (방 ? `<span class="nm">${방}</span>` : ''); };
+    return 카드(`내신 성적 환산 – ${모음이름()}`, `<p class="src">9등급제 졸업생(2027년 이전 졸업)의 내신: ${Object.entries(세).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${esc(k)} <b>${n}곳</b>`).join(', ')}</p>` +
+      표([{ t: '대학', w: '14%' }, { t: '9등급제 졸업생', w: '54%', a: 'ty' }, { t: '5등급제 학생 1~5등급 점수', a: 'ty' }], 모.map(([u, v]) => ({ id: u.id, c: [이름칸(u), 졸(v), 현(v)] })), '', 'top') +
+      '<p class="cap">환산표 전체와 진로·융합선택과목 성취도, 검정고시, 국외고 환산은 대학 화면에 있습니다. 대학마다 만점과 반영 방법이 달라 점수를 그대로 견줄 수는 없습니다.</p>');
   }
 
   // 정시 전형(자료/정시전형.js): 요약 = 지역별 표에 한 줄, 비율 = 대학 화면의 영역별 반영비율 표. 전형 방법·점수 글은 자료/변경점/ 의 '정시' 줄을 그대로 쓴다
@@ -971,7 +1049,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
           }), '대학 없음', 'uni') +
         '<p class="cap">줄을 누르면 그 대학 화면으로 갑니다. ' + `수시·정시 인원은 정원내 기준(전형기간 자율 제외)이고 출처는 대교협 「2028학년도 대학입학전형시행계획 주요사항 자료집」입니다${밖.length ? `(${esc(밖.join(', '))}: 자료집에 없어 대학 시행계획)` : ''}.${묶 ? '' : ' 자료집에 0명으로 적힌 정시 전형은 수시에서 채우지 못한 인원을 넘겨 뽑으므로, 지역 대학의 정시 인원은 실제보다 작게 보입니다.'}${따로.length ? ` ${esc(따로.join(', '))}: 수시·정시로 나누지 않고 뽑아 인원 칸이 비어 있습니다.` : ''}</p>`;
     }
-    if (모[0] === '메디컬' && 준비 && !해들.every(공개전)) return [머, 의약학인원(us, y) + 지역의사지역(us, y) + 의약학비율(us, y) +
+    if (모[0] === '메디컬' && 준비 && !해들.every(공개전)) return [머, 의약학인원(us, y) + 환산지역(us, y) + 지역의사지역(us, y) + 의약학비율(us, y) +
       의약학최저(us, y) + 의약학방법(us, y)];
     let b = 카드(`${곳} 핵심 변화`, 한눈);
     if (준비 && us.every(u => u.별도)) return [머, b + 별도지역(us, y)];
@@ -986,7 +1064,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     if (공개전(yd) && u.별도) return [머, b + `<section class="card"><p class="none">${y}학년도 전형이 발표되면 ${+y - 1}학년도와 같은 양식으로 채웁니다.</p></section>`];
     if (공개전(yd)) return [머, b + `<section class="card"><p class="none">시행계획이 나오면 ${+y - 1}학년도와 같은 양식(핵심 변화, 모집인원, 달라진 점)으로 채웁니다.</p></section>`];
 
-    b += 카드(u.별도 && !편줄(u.id).length ? '핵심 내용' : '핵심 변화', !핵심들(yd).length ? '<p class="none">원문 읽기 전</p>' : '<ul class="key">' + 핵심들(yd).map(([k, g]) => `<li><b class="t">${esc(k)}</b><span>${꾸민글(g)}</span></li>`).join('') + '</ul>');
+    b += 카드(u.별도 && !편줄(u.id).length ? '핵심 내용' : '핵심 변화', !핵심들(yd).length ? '<p class="none">원문 읽기 전</p>' : '<ul class="key">' + 핵심들(yd).map(([k, g]) => `<li><b class="t">${esc(k)}</b><span>${꾸민글(g)}</span></li>`).join('') + 졸업생핵심(u, y) + '</ul>');
 
     if (u.별도) return [머, b + 별도대학(u, y, yd)];
 
@@ -1062,6 +1140,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     const 줄 = (이름, 칸들) => `<tr><td class="k">${esc(이름)}</td>${칸들.map(c => `<td>${c}</td>`).join('')}</tr>`;
     const 바뀐 = us.map(u => 편줄(u.id).filter(z => !제목줄(z) && !같은줄(z) && !안내없음(z)));
     const 몸 = 줄('정원내 인원', 해.map(yd => { const a = 인원합(yd, '수시'), c = 인원합(yd, '정시'); return yd.전년전형 ? '<span class="none">수시·정시로 나누지 않음</span>' : a == null ? '<span class="none">자료 넣기 전</span>' : `수시 ${수(a)} · 정시 ${수(c)}`; })) +
+      (us.some(u => 주제값('등급환산', y, u.id)) ? 줄('9등급제 졸업생 내신', us.map(u => { const v = 주제값('등급환산', y, u.id); if (!v) return '<span class="none">안내 없음</span>'; const 방 = 졸업생방법(v, 1); return 체계딱지(v) + (방 ? `<div class="ln">${방}</div>` : ''); })) : '') +
       (DB.비교.주제 || []).map(([t]) => {
         const 칸들 = 바뀐.map(zs => zs.filter(z => 줄주제(z) === t).map(z => 나란줄(z, t)).join(''));
         return 칸들.some(Boolean) ? 줄(t, 칸들.map((c, i) => c || `<span class="none">${us[i].별도 ? '발표 전' : '달라진 것 없음'}</span>`)) : '';
@@ -1120,6 +1199,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
       : p === '소개' ? 소개화면() : p === '변경점' ? 변경점대문(y) : 대학탭(p) ? (u ? 변경점대학(u, y) : 지역대문(y, 준비)) : (u ? 전형대학(p, u, y) : 전형대문(p, y, 준비));
     $('#phead').innerHTML = 머;
     $('#main').innerHTML = b;
+    표돌림();
     document.title = p === '소개' ? '대입 정리' : `${u ? u.이름 + (상대 ? '·' + 상대.이름 + ' 비교' : '') + ' · ' : ''}${y} ${파트이름[p]} — 대입 정리`;
     탭높이();
     주소쓰기();
@@ -1154,7 +1234,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   });
   $('#q').addEventListener('input', 목록그리기);
   window.addEventListener('hashchange', () => { 주소읽기(); 그리기(); });
-  window.addEventListener('resize', 탭높이);
+  window.addEventListener('resize', () => { 탭높이(); 표돌림(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(탭높이);
 
   주소읽기();
