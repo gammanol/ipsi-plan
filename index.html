@@ -186,8 +186,9 @@ table.rt.md tr:last-child td{padding-bottom:4px}
 table.st .c1{width:78px}table.st .c2{width:47%}
 table.st th:not(:first-child),table.st td{text-align:left}
 table.st tr.ty td{font-weight:700;color:var(--accent);padding:5px 8px}
-table.qa .c2{width:36%}
-.qo{margin-top:12px}
+table.st tr.q td{padding-top:5px}
+.ej{display:inline-block;margin-right:12px}
+.card p.jm{margin:4px 0 10px;font-size:13px}
 table.st .nn{font-weight:400;margin-left:8px;white-space:nowrap}
 table.st .gi{font-weight:400;margin-right:12px;display:inline-block}
 
@@ -380,7 +381,6 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   table.rt .yt{word-break:normal}
   table.rt tr.sec td{padding:7px 2px 3px}
   table.st .c1{width:15%}table.st .c2{width:45%}
-  table.qa .c1{width:21%}table.qa .c2{width:23%}
   table.st td{padding:4px 3px;overflow-wrap:anywhere}
   table.st tr.ty td{padding:5px 3px}
   table.unit col:first-child{width:40%!important}
@@ -584,8 +584,8 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   //  · 항목 없이 세부만 있는 줄은 바로 위 항목에 딸린 줄(들여 씀). 이전·이후가 둘 다 없으면 묶음 제목 줄. 메모는 그 줄 바로 아래에 ※로
   //  · 이전·이후가 둘 다 숫자면 변화 칸을 스스로 셈(늘면 빨강 ▲, 줄면 파랑 ▼, 같으면 회색). 단위 기본 '명', '%'의 차이는 '%p'
   //  · 글 안 표시: **바뀐 곳**(노란 바탕 굵게), {+늘거나 새로 생긴 것+}(빨강 굵게), {-줄거나 없어진 것-}(파랑 굵게)
-  //  · 변화 낱말: 늘어남·새로 생김·더해짐·높아짐(빨강), 줄어듦·없어짐·좁아짐(파랑), 바뀜(노랑), 같음·문구 정리(회색). 다른 낱말(이름 바뀜, 옮김 등)은 노랑
-  const 변화모양 = { 늘어남: ['up', '▲ 늘어남'], 줄어듦: ['dn', '▼ 줄어듦'], '새로 생김': ['up', '새로 생김'], 더해짐: ['up', '더해짐'], 높아짐: ['up', '▲ 높아짐'], 없어짐: ['dn', '없어짐'], 좁아짐: ['dn', '좁아짐'], 바뀜: ['ch', '바뀜'], 같음: ['eq', '같음'], '문구 정리': ['eq', '문구 정리'] };
+  //  · 변화 낱말: 늘어남·새로 생김·더해짐·높아짐·넓어짐(빨강), 줄어듦·없어짐·좁아짐(파랑), 바뀜(노랑), 같음·문구 정리·햇수 같음(회색). 다른 낱말(이름 바뀜, 옮김 등)은 노랑
+  const 변화모양 = { 늘어남: ['up', '▲ 늘어남'], 줄어듦: ['dn', '▼ 줄어듦'], '새로 생김': ['up', '새로 생김'], 더해짐: ['up', '더해짐'], 높아짐: ['up', '▲ 높아짐'], 없어짐: ['dn', '없어짐'], 좁아짐: ['dn', '좁아짐'], 넓어짐: ['up', '넓어짐'], '햇수 같음': ['eq', '햇수 같음'], 바뀜: ['ch', '바뀜'], 같음: ['eq', '같음'], '문구 정리': ['eq', '문구 정리'] };
   const 꾸민글 = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>').replace(/\{\+(.+?)\+\}/g, '<b class="up">$1</b>').replace(/\{-(.+?)-\}/g, '<b class="dn">$1</b>');
   const 수글 = (v, 단) => Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + 단;
   // 올해 시행계획에 말이 없는 줄: 바뀐 것인지 알 수 없으므로 변화 칸에 회색으로 '안내 없음'이라고만 적는다
@@ -764,7 +764,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   const 최저글 = (a, b) => a == null || a === b || a === '없음' || b === '없음' ? esc(b) : `<b class="${a === '미적용' ? 'up' : b === '미적용' ? 'dn' : 'hl'}">${esc(b)}</b>`;
   const 유형이름 = { 교과: '학생부교과', 종합: '학생부종합', 논술: '논술', 실기: '실기/실적' };
   const 인원글 = ([a, b], 딱지) => { const g = n => typeof n === 'number' ? n.toLocaleString('ko-KR') : esc(n); return a === null && 딱지 ? `${g(b)}명 <span class="tag eq">${esc(딱지)}</span>` : a === null ? `<b class="up">${g(b)}명</b> <span class="tag up">새로 생김</span>` : b === null ? `${g(a)}명 <span class="tag dn">없어짐</span>` : a === b ? `${g(b)}명` : `<span class="muted">${g(a)} →</span> <b class="${typeof a !== 'number' || typeof b !== 'number' ? 'hl' : b > a ? 'up' : 'dn'}">${g(b)}명</b>`; };
-  function 수시표(v, y) {
+  function 수시표(v, y, u) {
     const 줄 = v.전형 || [], 앞 = +y - 1;
     if (!줄.length) return '';
     const 몸 = Object.keys(유형이름).map(k => [k, 줄.filter(z => z.유형 === k)]).filter(t => t[1].length).map(([k, zs]) => `<tbody><tr class="ty"><td colspan="3">${유형이름[k]}</td></tr></tbody>` + zs.map(z => {
@@ -773,9 +773,10 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
       const 칸 = (해, a, b, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td class="y">${해}</td><td>${a}</td><td>${b}</td></tr>`;
       return `<tbody><tr class="sec"><td colspan="3">${이름}</td></tr>` +
         (새 ? 칸(y, esc(n), esc(d)) : 끝 ? 칸(앞, esc(m), esc(c), 'o') : 같 ? 칸('두 해 같음', esc(n), esc(d)) : 칸(앞, esc(m), esc(c) + (덧 ? `. ${esc(덧[0])}` : ''), 'o') + 칸(y, 방법글(m, n), 최저글(c, d) + (덧 ? `. <b class="hl">${esc(덧[1])}</b>` : ''))) +
+        (자 => 자 ? `<tr class="q"><td class="y">지원 자격</td><td colspan="2">${자}</td></tr>` : '')(자격줄(u, y, z)) +
         (z.메모 ? `<tr class="m"><td colspan="3">※ ${꾸민글(z.메모)}</td></tr>` : '') + '</tbody>';
     }).join(''));
-    return 카드('수시 전형별 모집 인원과 전형 방법', `<p class="src">숫자는 전형요소 반영 비율(%)</p>` + 두쪽(몸, h => `<div class="tw"><table class="rt st"><colgroup><col class="c1"><col class="c2"><col></colgroup><thead><tr><th>학년도</th><th>전형 방법</th><th>수능최저학력기준</th></tr></thead>${h}</table></div>`) + 범례);
+    return 카드('수시 전형별 모집 인원과 전형 방법', `<p class="src">숫자는 전형요소 반영 비율(%)</p>${(머 => 머 ? `<p class="jm">${머}</p>` : '')(자격머리(u, y))}` + 두쪽(몸, h => `<div class="tw"><table class="rt st"><colgroup><col class="c1"><col class="c2"><col></colgroup><thead><tr><th>학년도</th><th>전형 방법</th><th>수능최저학력기준</th></tr></thead>${h}</table></div>`) + 범례);
   }
   // 수시 줄: 내신·수능 최저·면접·서류·논술·실기 줄과, 그 밖에 가운데 수시 지원자격·추천 인원 이야기. 정시만 다룬 줄은 정시 카드로
   const 수시항목 = /^(내신 반영|수능 최저|면접·서류|면접 비율|전형 방법|실기|논술)/;
@@ -784,10 +785,12 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   function 수시대학(u, y) {
     const v = 주제값('수시', y, u.id) || {}, 겹 = v.겹 || [], yd = (DB.파트.변경점[u.id] || {})[y] || {};
     const 줄 = 이어((yd.달라진점 || {}).줄).filter(z => 수시줄(z) && !겹.includes(줄이름(z)) && !자격옮김(u, y).includes(줄이름(z)) && !제목줄(z)), 차례 = [...new Set(줄.map(z => z.항목))];
-    if (!줄.length && !(v.전형 || []).length) return '';
+    // 지원 자격을 다룬 원문 줄은 한 묶음으로 모아 맨 앞에
+    const 자격원문 = 이어((yd.달라진점 || {}).줄).filter(z => 자격옮김(u, y).includes(줄이름(z))).map(z => Object.assign({}, z, { 항목: '지원 자격' }));
+    if (!줄.length && !자격원문.length && !(v.전형 || []).length) return '';
     // 항목마다 달라진 줄 → 올해 안내가 없는 줄 → 두 해가 같은 줄
     // '내신 성적 환산'은 수시 기준 카드 바로 다음(선생님 2026-12-30)
-    return 수시표(v, y) + (줄.length ? 카드('수시 학생부 반영, 수능 최저, 면접·서류 기준', 비교표(항목차례(차례.flatMap(h => { const g = 줄.filter(z => z.항목 === h), 뒤 = z => 올해안내없음(z) ? 1 : 같은줄(z) ? 2 : 0; return [0, 1, 2].flatMap(k => g.filter(z => 뒤(z) === k)); })), `${+y - 1}학년도`, `${y}학년도`) + 범례) : '') + 환산대학(u, y);
+    return 수시표(v, y, u) + (줄.length || 자격원문.length ? 카드('수시 학생부 반영, 수능 최저, 면접·서류 기준', 비교표(항목차례(자격원문.concat(차례.flatMap(h => { const g = 줄.filter(z => z.항목 === h), 뒤 = z => 올해안내없음(z) ? 1 : 같은줄(z) ? 2 : 0; return [0, 1, 2].flatMap(k => g.filter(z => 뒤(z) === k)); }))), `${+y - 1}학년도`, `${y}학년도`) + 범례) : '') + 환산대학(u, y);
   }
   function 수시지역(us, y) {
     const 모 = us.map(u => [u, 주제값('수시', y, u.id)]).filter(t => t[1]);
@@ -813,29 +816,47 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   }
 
   // ---------- 지원 자격(자료/지원자격.js): 재학생(그해 2월 졸업예정자)과 졸업생이 전형마다 지원할 수 있는지, 전년도 → 올해 ----------
-  // 모집인원 바로 앞(선생님 2026-12-30 "지원자격 여부는 모집인원 앞에 재학생과 졸업생 지원자격을 따로 다루는게 맞지 않을까?")
+  // 대학 화면에서는 따로 칸을 두지 않고 수시 전형 표의 전형마다, 정시 카드의 줄에 넣는다(선생님 2026-12-31 "수시 전형 설명에 … 모두 반영해줘. 그렇다면 사진과 같은 섹션은 필요 없을거 같아"). 지역·묶음 화면에는 모아 보는 표(자격지역)를 둔다
   // 폭 = 지원 불가 0, 졸업 시기 제한은 그 학년도에서 거슬러 올라가는 햇수, 제한 없음 999. 해마다 한 해씩 밀리기만 한 제한은 바뀐 것으로 칠하지 않는다
   const 자격폭 = (s, y) => { const m = String(s).match(/(?:19|20)\d\d/); return s === '지원 불가' ? 0 : s === '지원 가능' ? 999 : m ? y - m[0] - (/입학자/.test(s) ? 3 : 0) : null; };
   const 자격변화 = ([a, b], y) => { const p = 자격폭(a, y - 1), q = 자격폭(b, +y); return a === b || /없음$/.test(a) || /없음$/.test(b) ? '' : p == null || q == null ? 'hl' : q > p ? 'up' : q < p ? 'dn' : ''; };
-  const 자격말 = s => esc(/(졸업자|입학자)$/.test(s) ? s + '만' : s); // '2026년 2월 이후 졸업자' → 그 칸만 읽어도 뜻이 통하게 '…졸업자만'
+  const 자격민 = s => /(졸업자|입학자)$/.test(s) ? s + '만' : s, 자격말 = s => esc(자격민(s)); // '2026년 2월 이후 졸업자' → 그 칸만 읽어도 뜻이 통하게 '…졸업자만'
   const 자격글 = (둘, y) => { const k = 자격변화(둘, y); return k ? `<b class="${k}">${자격말(둘[1])}</b>` : 자격말(둘[1]); };
-  const 자격옮김 = (u, y) => (주제값('지원자격', y, u.id) || {}).옮김 || []; // 이 카드로 옮겨 보여 주는 변경점 줄('항목|세부')
+  const 자격옮김 = (u, y) => (주제값('지원자격', y, u.id) || {}).옮김 || []; // 수시 기준 카드의 '지원 자격' 묶음으로 모으는 변경점 줄('항목|세부')
   const 줄이름 = z => `${z.항목}|${z.세부 || ''}`;
   const 자격이름 = z => { const n = z.전형.join(', '); return esc(z.유형 === '정시' && !/수능|정시/.test(n) ? '정시 ' + n : n); }; // 수시와 이름이 같은 정시 전형을 구별
-  function 자격대학(u, y) {
-    const v = 주제값('지원자격', y, u.id);
-    if (!v) return '';
-    const 앞 = +y - 1, 칸 = (해, a, b, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td class="y">${해}</td><td>${a}</td><td>${b}</td></tr>`;
-    const 몸 = v.줄.map(z => {
-      const [a, b] = z.재학생, [c, d] = z.졸업생, 새 = a === '전형 없음', 끝 = b === '전형 없음';
-      return `<tbody><tr class="sec"><td colspan="3">${자격이름(z)}${새 ? ' <span class="tag up">새로 생김</span>' : 끝 ? ' <span class="tag dn">없어짐</span>' : ''}</td></tr>` +
-        (새 ? 칸(y, 자격말(b), 자격말(d)) : 끝 ? 칸(앞, 자격말(a), 자격말(c), 'o') : a === b && c === d ? 칸('두 해 같음', 자격말(b), 자격말(d)) : 칸(앞, 자격말(a), 자격말(c), 'o') + 칸(y, 자격글(z.재학생, y), 자격글(z.졸업생, y))) +
-        (z.메모 ? `<tr class="m"><td colspan="3">※ ${esc(z.메모)}</td></tr>` : '') + '</tbody>';
+  // 전형 하나의 지원 자격: 재학생과 졸업생을 나눠 [전년도 → 올해]. 두 해가 같으면 값 하나만
+  function 자격둘(z, y) {
+    const [a, b] = z.재학생, [c, d] = z.졸업생, 새 = a === '전형 없음', 끝 = b === '전형 없음', 열 = '지원 가능';
+    const 하나 = (p, q) => p === 열 && q === 열 ? '재학생, 졸업생 모두 지원 가능' : [['재학생', p], ['졸업생', q]].map(([n, v]) => `<span class="ej">${n} ${v === 열 ? v : `<b>${자격말(v)}</b>`}</span>`).join('');
+    if (새 || 끝) return 하나(새 ? b : a, 새 ? d : c);
+    if (a === b && c === d) return 하나(b, d) + (b === 열 && d === 열 ? '' : ' <span class="muted ej">두 해 같음</span>');
+    return [['재학생', z.재학생], ['졸업생', z.졸업생]].map(([n, 둘]) => `<span class="ej">${n} ${둘[0] === 둘[1] ? 자격말(둘[1]) : `<span class="muted">${자격말(둘[0])} →</span> ${자격글(둘, y)}`}</span>`).join('');
+  }
+  // 수시 전형 표의 전형 하나에 붙는 줄. 묶어 적은 전형 가운데 일부에만 걸리면 그 이름을 앞에 적는다
+  function 자격줄(u, y, t) {
+    const 모 = [];
+    ((주제값('지원자격', y, u.id) || {}).줄 || []).forEach(z => (z.자리 || []).filter(r => r[0] === t.이름).forEach(([, 안, 덧]) => {
+      const k = JSON.stringify([z.재학생, z.졸업생, 덧]), g = 모.find(g => g.k === k);
+      if (g) g.안.push(안); else 모.push({ k, z, 덧, 안: [안] });
+    }));
+    return 모.map(g => { const 안 = g.안.filter(Boolean); return `<span class="bl">${!안.length || 안.length === (t.묶음 || []).length ? '' : `<span class="ej">${esc(안.join(', '))}:</span>`}${자격둘(g.z, y)}${g.덧 ? `<span class="nm">${esc(g.덧)}</span>` : ''}</span>`; }).join('');
+  }
+  // 카드 위에 한 번만 적는 말: 지원 자격 줄이 없는 전형은 누가 지원할 수 있는지
+  function 자격머리(u, y, 정시) {
+    const 줄 = (주제값('지원자격', y, u.id) || {}).줄 || [], z = 줄.find(z => z.유형 === '모두' || z.유형 === '나머지');
+    if (!z) return '';
+    const 따로 = 정시 ? 줄.some(z => z.유형 === '정시') : 줄.some(z => z.유형 !== '정시' && z.유형 !== '나머지' && z.유형 !== '모두');
+    return `<b>지원 자격</b> ${따로 ? `따로 적지 않은 ${정시 ? '정시 ' : ''}전형은` : `모든 ${정시 ? '정시' : '수시'} 전형에`} 재학생(${y}년 2월 졸업예정자)과 졸업생 모두 지원 가능${z.메모 && !정시 ? `. ${esc(z.메모)}` : ''}`;
+  }
+  // 정시 카드에 넣는 줄: 재학생이나 졸업생의 지원을 막거나 졸업 시기를 제한하는 정시 전형
+  function 자격정시(u, y) {
+    const 글 = (a, b) => a === '전형 없음' ? '뽑지 않음' : a === '지원 가능' && b === '지원 가능' ? '재학생, 졸업생 모두 지원 가능' : a === '안내 없음' && b === '안내 없음' ? '안내 없음' : `재학생 ${자격민(a)}, 졸업생 ${자격민(b)}`;
+    return ((주제값('지원자격', y, u.id) || {}).줄 || []).filter(z => z.유형 === '정시').map(z => {
+      const [a, b] = z.재학생, [c, d] = z.졸업생, k = 자격변화(z.졸업생, y), 새 = a === '전형 없음', 같 = a === b && c === d;
+      const 뒤 = 같 ? '같음' : 새 ? `{+${글(b, d)}+}` : k === 'dn' ? `재학생 ${자격민(b)}, 졸업생 {-${자격민(d)}-}` : k === 'up' ? (d === '지원 가능' ? `{+${글(b, d)}+}` : `재학생 ${자격민(b)}, 졸업생 {+${자격민(d)}+}`) : 글(b, d);
+      return { 항목: '지원 자격', 세부: z.전형.join(', '), 이전: 글(a, c), 이후: 뒤, 변화: 같 ? '같음' : 새 ? '새로 생김' : k === 'dn' ? '좁아짐' : k === 'up' ? '넓어짐' : /없음$/.test(d) ? '' : '햇수 같음', 메모: z.메모 };
     });
-    const 옮 = 이어((((DB.파트.변경점[u.id] || {})[y] || {}).달라진점 || {}).줄).filter(z => 자격옮김(u, y).includes(줄이름(z))).map(z => Object.assign({}, z, { 항목: '원문 지원 자격' }));
-    return 카드('지원 자격(재학생, 졸업생)', `<p class="src">재학생은 그해 2월 졸업예정자, 졸업생은 그전에 고등학교를 졸업한 사람</p>` +
-      두쪽(몸, h => `<div class="tw"><table class="rt st qa"><colgroup><col class="c1"><col class="c2"><col></colgroup><thead><tr><th>학년도</th><th>재학생</th><th>졸업생</th></tr></thead>${h}</table></div>`) +
-      (v.비고 ? `<p class="cap">${esc(v.비고)}</p>` : '') + (옮.length ? `<div class="qo">${비교표(항목차례(옮), `${앞}학년도`, `${y}학년도`)}</div>` : ''));
   }
   function 자격지역(us, y) {
     const 모 = us.map(u => [u, 주제값('지원자격', y, u.id)]).filter(t => t[1]);
@@ -976,8 +997,9 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   function 정시대학(u, y) {
     const v = 주제값('정시', y, u.id) || {}, 겹 = v.겹 || [], yd = (DB.파트.변경점[u.id] || {})[y] || {};
     const 줄 = 이어((yd.달라진점 || {}).줄).filter(z => 정시줄(z) && !(z.세부 && 겹.includes(z.세부)));
-    if (!줄.length && !(v.비율 || []).length) return '';
-    return (줄.length ? 카드('정시 전형 방법과 점수 반영', 비교표(줄.map(z => Object.assign({}, z, 빈(z.세부) ? {} : { 항목: z.세부, 세부: '' })), `${+y - 1}학년도`, `${y}학년도`) + 범례) : '') + 정시비율(v, y);
+    const 원문줄 = z => /지원\s*자격/.test(z.세부 || ''), 자 = 자격정시(u, y).concat(줄.filter(원문줄).map(z => Object.assign({}, z, { 항목: '지원 자격' }))), 머 = 인원합(yd, '정시') ? 자격머리(u, y, true) : '';
+    if (!줄.length && !자.length && !(v.비율 || []).length) return '';
+    return (줄.length || 자.length ? 카드('정시 전형 방법과 점수 반영', (머 ? `<p class="jm">${머}</p>` : '') + 비교표(항목차례(자).concat(줄.filter(z => !원문줄(z)).map(z => Object.assign({}, z, 빈(z.세부) ? {} : { 항목: z.세부, 세부: '' }))), `${+y - 1}학년도`, `${y}학년도`) + 범례) : '') + 정시비율(v, y);
   }
 
   // 기본 정보 탭: 대입 전체 인원 | 수도권과 비수도권 → 공통 제도 변화 → 전년도와 같은 공통 제도 → 전형 일정. 대학별 내용은 넣지 않는다(선생님 2026-12-24)
@@ -1124,7 +1146,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     const 모집줄 = 내.slice().sort((p, q) => 둘(q) - 둘(p)).map(z => [esc(z.전형유형), 둘(z) ? 막대(z) : '', 수(z.수시), 수(z.정시)]);
     if (내.length) 모집줄.push({ cls: 'tot', c: ['정원내 합계', `수시 ${esc(비율(a, bb))} · 정시 ${esc(비율(bb, a))}`, 수(a), 수(bb)] });
     외.forEach(z => 모집줄.push([esc(z.전형유형), '', 수(z.수시), 수(z.정시)]));
-    b += 자격대학(u, y) + 카드('모집인원', 표([{ t: '전형 유형', w: '30%' }, { t: '정원내 비중' }, { t: '수시', w: '15%', a: 'r' }, { t: '정시', w: '15%', a: 'r' }],
+    b += 카드('모집인원', 표([{ t: '전형 유형', w: '30%' }, { t: '정원내 비중' }, { t: '수시', w: '15%', a: 'r' }, { t: '정시', w: '15%', a: 'r' }],
       모집줄, '대교협 자료 넣기 전') + (인.비고 ? `<p class="cap">${esc(인.비고)}</p>` : ''), 인.출처);
 
     const 겹 = (주제값('지역의사', y, u.id) || {}).겹침 || []; // 지역의사선발전형 카드에 옮겨 적은 줄은 여기서 뺀다(두 대학 비교에는 그대로)
@@ -1215,7 +1237,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     const 줄 = yd[줄키[p]] || [];
     const 머 = 머리(`${파트이름[p]} – ${esc(u.정식이름)}`, `${y}학년도 · ${학년이름(y)} · ${대학정보(u)}`, true);
     if (u.별도 && !줄.length) return [머, `<p class="note">${esc(u.정식이름)}의 모집요강은 수시와 정시로 나뉘지 않습니다. 전형 내용은 대학별 정보 탭에 있습니다.</p>`];
-    const 정 = !줄.length && (p === '정시' ? 정시대학(u, y) : 자격대학(u, y) + 수시대학(u, y));
+    const 정 = !줄.length && (p === '정시' ? 정시대학(u, y) : 수시대학(u, y));
     if (정) return [머, 알림(d.미리알림) + 정];
     if (!줄.length) {
       return [머, `<p class="note">${esc(u.정식이름)}의 ${y}학년도 ${파트이름[p]} 자료는 추가 예정입니다.</p>` +
