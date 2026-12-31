@@ -589,7 +589,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   const 꾸민글 = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>').replace(/\{\+(.+?)\+\}/g, '<b class="up">$1</b>').replace(/\{-(.+?)-\}/g, '<b class="dn">$1</b>');
   const 수글 = (v, 단) => Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + 단;
   // 올해 시행계획에 말이 없는 줄: 바뀐 것인지 알 수 없으므로 변화 칸에 회색으로 '안내 없음'이라고만 적는다
-  const 올해안내없음 = z => z.변화 !== '같음' && /^(원문에 )?안내 없음\.?$/.test(민글(z.이후).trim());
+  const 올해안내없음 = z => z.변화 !== '같음' && /^(원문에 )?안내 없음(\.|\(|$)|^20\d\d학년도 (수시|정시) 모집요강을 통해 안내 예정$/.test(민글(z.이후).trim());
   function 비교칸(z) {
     const 단 = z.단위 == null ? '명' : z.단위, 덧 = z.덧 || [];
     const 붙 = t => t ? ` <span class="muted">${꾸민글(t)}</span>` : '';
@@ -934,11 +934,13 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   // 앞뒤 = [2027 글, 2028 글]. 같으면 한 번만 적는다. '수능 80 + 교과 20' 꼴이면 새로 들어온 요소는 빨강, 비율이 바뀐 요소는 빨강·파랑으로
   const 요소 = s => String(s).split(' + ').map(t => (t.match(/^(.*?)\s*([\d.,]+)\s*점?$/) || [0, t, '']).slice(1));
   function 앞뒤글([a, b]) {
+    if (a === '안내 없음' && b === '안내 없음') return '안내 없음'; // 두 해 모두 말이 없으면 '같음'이라고 하지 않는다
     if (a === b) return `${esc(b)} <span class="muted">같음</span>`;
+    if (b === '안내 없음') return `<span class="muted">${esc(a)} →</span> 안내 없음`; // 말이 없는 것은 줄어든 것이 아니므로 색을 쓰지 않는다
     const 옛 = /[\/:,]/.test(a) || /[\/:,]/.test(b) ? [] : 요소(a), 끝 = /점$/.test(b) ? '점' : '';
     const 글 = 옛.length && 옛.every(t => t[1]) && 요소(b).every(t => t[1])
       ? 요소(b).map(([n, v]) => { const o = 옛.find(t => t[0] === n), k = !o ? 'up' : +v.replace(/,/g, '') > +o[1].replace(/,/g, '') ? 'up' : +v.replace(/,/g, '') < +o[1].replace(/,/g, '') ? 'dn' : ''; return k ? `<b class="${k}">${esc(n)} ${v}${끝}</b>` : `${esc(n)} ${v}${끝}`; }).join(' + ')
-      : `<b class="${/^(없음|안내 없음|뽑지 않음)$/.test(b) ? 'dn' : /^(없음|안내 없음|뽑지 않음)$/.test(a) ? 'up' : 'hl'}">${esc(b)}</b>`;
+      : `<b class="${/^(없음|뽑지 않음)$/.test(b) ? 'dn' : /^(없음|뽑지 않음)$/.test(a) ? 'up' : 'hl'}">${esc(b)}</b>`;
     return `<span class="muted">${esc(a)} →</span> ${글}`;
   }
   const 학생부 = /교과|출결|학생부|서류|학업|평가/;
