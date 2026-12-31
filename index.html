@@ -213,6 +213,19 @@ table.st .gi{font-weight:400;margin-right:12px;display:inline-block}
 .gb{padding:10px 14px}
 .gb p{font-weight:500}
 .gd+.cap{margin-top:8px}
+/* 첫 화면의 펼치는 단추(9등급제 졸업생 내신, 선생님 2026-12-31 "단추 누르면 쭉 펼쳐질수 있도록") */
+.fold{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:1px solid #cfdcee;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:15px;font-weight:700;text-align:left;padding:12px 14px}
+.fold small{display:block;margin-top:1px;font-size:12.5px;font-weight:400;color:var(--sub)}
+.fold i{font-style:normal;font-size:13px;font-weight:500;white-space:nowrap}
+.fold i::after{content:'펼치기 ▾'}
+.fold[aria-expanded="true"] i::after{content:'접기 ▴'}
+.fold:hover,.fold:hover small{background:var(--accent);color:#fff}
+.fold+div{margin-top:12px}
+.fold+div>p:first-child{margin:0 0 10px}
+.fold+div>.cap{margin-top:10px}
+table.jr .c1{width:36%}
+table.jr tr:not(.sec) td{line-height:1.7}
+table.jr td .nm{line-height:1.45}
 .gb .key{margin-top:6px}
 .gb .key li{padding:4px 0;border-bottom:none}
 /* 내신 성적 환산 카드: [누구 | 환산 방법과 표]. 가로 표(.wd)가 넘치면 세로로 돌린 표(.tl)를 보인다. 등급·점수 숫자는 가운데 */
@@ -384,6 +397,8 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   table.st td{padding:4px 3px;overflow-wrap:anywhere}
   table.st tr.ty td{padding:5px 3px}
   table.unit col:first-child{width:40%!important}
+  .fold{padding:10px 12px}
+  table.jr tr:not(.sec) td:last-child{line-height:2}
   table.rt.md .c1{width:27%}table.rt.md .c2{width:60px}table.rt.md .c4{width:26%}
   table.rt.md td,table.rt.md th{padding-left:2px;padding-right:2px}
   table.rt.md td:not(.k):not(.w){font-size:12px}
@@ -466,7 +481,8 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   const 지역밖 = ['이공계 특성화', '사관학교·경찰대']; // 묶음 줄에만 있고 지역 단추에서는 빼는 학교(선생님 2026-12-30 "과기대와 사관학교는 … 따로 만들어서 모아줘", "경찰대도 …")
   // 정보를 읽는 페이지라 누를 것을 되도록 두지 않는다(선생님 2026-12-24 "조작할게 최소화"). 누르는 것은 탭, 학년도, 지역·묶음, 대학, 비교할 대학뿐이다
   // 상대 = 대학 화면에서 고른 비교할 대학(두 대학 비교), 돌아갈 = 지역별 표에서 대학 화면으로 갔을 때 보던 높이
-  const 상태 = { 파트: '소개', 연도: '2028', 대학: null, 상대: null, 돌아갈: null, 모음: 모음들[0][0], 목록폄: false };
+  // 졸업생폄 = 첫 화면의 졸업생 내신 단추를 펼쳤는지, 온곳 = 첫 화면의 그 표에서 대학 화면으로 갔는지, 소개높이 = 그때 보던 높이, 찾을 = 대학 화면을 다 그린 뒤 찾아갈 카드 제목
+  const 상태 = { 파트: '소개', 연도: '2028', 대학: null, 상대: null, 돌아갈: null, 모음: 모음들[0][0], 목록폄: false, 졸업생폄: false, 온곳: null, 소개높이: null, 찾을: null };
   const $ = s => document.querySelector(s);
 
   try { const r = JSON.parse(localStorage.getItem('daeip-region')); if (모음들.some(g => g[0] === r)) 상태.모음 = r; } catch (e) {}
@@ -506,7 +522,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
 
   // 위쪽 머리줄(제목 – 대상, 옆에 작은 설명, 대학 화면이면 오른쪽에 돌아가는 단추)
   function 머리(제목, 설명, 뒤로, 고르개) {
-    const 단추 = 상태.상대 ? `<button class="hback" data-id="${상태.대학}">← ${esc(대학(상태.대학).이름)}</button>` : `<button class="hback" data-home="1">← ${파트이름[상태.파트]}</button>`;
+    const 단추 = 상태.상대 ? `<button class="hback" data-id="${상태.대학}">← ${esc(대학(상태.대학).이름)}</button>` : `<button class="hback" data-home="1">← ${상태.온곳 ? '첫 화면' : 파트이름[상태.파트]}</button>`;
     return `<div class="hhead"><h2>${제목}</h2><span class="muted">${설명}</span>${고르개 || ''}${뒤로 ? 단추 : ''}</div>`;
   }
 
@@ -537,7 +553,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     if (모음들.some(g => g[0] === id)) 상태.모음 = id;
     if (상태.파트 === '변경점' && id !== undefined) 상태.파트 = '지역별'; // 예전 주소(#변경점/2028/jnu)도 열린다
     상태.상대 = 대학탭(상태.파트) && 상태.대학 && 대학(상대) && 상대 !== id ? 상대 : null;
-    상태.돌아갈 = null; 상태.목록폄 = false;
+    상태.돌아갈 = 상태.온곳 = 상태.찾을 = null; 상태.목록폄 = false;
   }
   const 주소글 = () => 상태.파트 === '소개' ? '' : `#${상태.파트}/${상태.연도}` + (상태.대학 ? `/${상태.대학}` : 대학탭(상태.파트) ? `/${상태.모음}` : '') + (상태.상대 ? `/${상태.상대}` : '');
   function 주소쓰기() {
@@ -930,6 +946,27 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
       '<p class="cap">환산표 전체와 진로·융합선택과목 성취도, 검정고시, 국외고 환산은 대학 화면에 있습니다. 대학마다 만점과 반영 방법이 달라 점수를 그대로 견줄 수는 없습니다.</p>');
   }
 
+  // 첫 화면의 펼치는 단추(선생님 2026-12-31 "첫페이지에 9등급제 졸업생 처리 방법에 대해서만 모아진 단추 … 주요대학 위주로 먼저 … 방법이 같다면 같이 묶어주고"): 같은 방법끼리 묶은 대학 이름.
+  // 대학은 자료/등급환산.js 의 졸업생.방식에서 저절로 모인다. [묶음 제목, [[방법, 덧붙임, 방식들], …]]. 방식은 하나도 빠짐없이 넣는다. 이름 옆 괄호 = 졸업생.모음덧글
+  const 주요묶음 = ['최상위', '서울 주요', '메디컬'];
+  const 졸업생모음 = [
+    ['5등급 체계로 바꿔 반영', [['Z점수로 5등급을 다시 매김', '원점수, 평균, 표준편차로 Z점수를 구함', ['Z점수로 5등급 산출']], ['대학이 정한 표로 9등급을 5등급으로 바꿈', '', ['9등급을 5등급으로 바꿈']], ['바꾸는 방법은 시행계획에 없음', '', ['5등급으로 바꿈(방법 안내 없음)']]]],
+    ['9등급 체계 그대로 반영', [['9등급용 점수표나 계산식을 따로 씀', '', ['9등급 점수표 따로']], ['5등급제 학생의 등급을 9등급으로 바꿔 같은 점수표를 씀', '', ['5등급을 9등급으로 바꿈']]]],
+    ['졸업생 등급을 환산하지 않음', [['교과전형은 졸업예정자만 지원', '졸업생이 지원하는 전형의 성적 처리는 대학 화면에 있음', ['지원 대상 아님']], ['비교내신으로 반영', '학생부 등급 대신 논술, 실기, 수능 성적 등으로 산출', ['비교내신']], ['등급 점수를 쓰지 않음', '서류평가 등으로 평가', ['등급 점수를 쓰지 않음']]]],
+    ['어느 체계인지 시행계획에 없음', [['Z점수로 환산', '', ['Z점수를 씀(체계 안내 없음)']], ['등급을 점수로 바꾸는 표나 식도 없음', '', ['그 밖에']], ['모집요강에서 안내 예정', '', ['모집요강에서 안내']], ['안내 없음', '', ['안내 없음']]]],
+  ];
+  function 졸업생소개() {
+    const 앞 = u => { const i = ['최상위', '서울 주요', '지역거점'].findIndex(g => u.묶음.includes(g)); return i < 0 ? 9 : i; }; // 한 방법 안에서 최상위 → 서울 주요 → 거점 → 나머지, 그 안은 인지도 순
+    const 모 = 순서로(DB.목록.filter(u => (u.묶음 || []).some(g => 주요묶음.includes(g)))).sort((a, b) => 앞(a) - 앞(b)).map(u => [u, 주제값('등급환산', '2028', u.id)]).filter(t => t[1]);
+    const 이름 = ([u, v]) => 이름칸(u) + (v.졸업생.모음덧글 ? ` <span class="muted">(${esc(v.졸업생.모음덧글)})</span>` : ''), 곳 = n => ` <span class="muted nw">${n}곳</span>`;
+    const 줄 = 졸업생모음.map(([제목, 들]) => [제목, 들.map(([방, 덧, 식]) => [방, 덧, 모.filter(t => 식.includes(t[1].졸업생.방식))]).filter(r => r[2].length)]).filter(g => g[1].length).map(([제목, 들]) =>
+      `<tr class="sec"><td colspan="2">${esc(제목)}${곳(들.reduce((s, r) => s + r[2].length, 0))}</td></tr>` + 들.map(([방, 덧, us]) => `<tr><td class="k">${esc(방)}${곳(us.length)}${덧 ? `<span class="nm">${esc(덧)}</span>` : ''}</td><td>${us.map(이름).join(', ')}</td></tr>`).join('')).join('');
+    return `<section class="card"><button class="fold" data-fold="1" aria-expanded="${상태.졸업생폄}"><span>9등급제 졸업생 내신 성적 처리 방법<small>2027년 이전 졸업자 · 주요 대학 ${모.length}곳을 같은 방법끼리 묶음</small></span><i></i></button><div${상태.졸업생폄 ? '' : ' hidden'}>` +
+      '<p>자세한 방법과 환산표는 [대학별 정보]에서 확인하세요. 대학 이름을 누르면 그 대학의 ‘내신 성적 환산’ 칸으로 갑니다.</p>' +
+      `<div class="tw"><table class="unit jr"><colgroup><col class="c1"><col></colgroup><thead><tr><th>처리 방법</th><th>대학</th></tr></thead><tbody>${줄}</tbody></table></div>` +
+      `<p class="cap">2028학년도 시행계획 기준입니다. 전형이나 졸업 연도에 따라 방법이 다른 대학도 있습니다. 주요 대학은 ${주요묶음.join(', ')} 묶음입니다. 다른 대학은 [대학별 정보]에서 지역을 고르면 ‘내신 성적 환산’ 표에 있습니다.</p></div></section>`;
+  }
+
   // 정시 전형(자료/정시전형.js): 요약 = 지역별 표에 한 줄, 비율 = 대학 화면의 영역별 반영비율 표. 전형 방법·점수 글은 자료/변경점/ 의 '정시' 줄을 그대로 쓴다
   // 앞뒤 = [2027 글, 2028 글]. 같으면 한 번만 적는다. '수능 80 + 교과 20' 꼴이면 새로 들어온 요소는 빨강, 비율이 바뀐 요소는 빨강·파랑으로
   const 요소 = s => String(s).split(' + ').map(t => (t.match(/^(.*?)\s*([\d.,]+)\s*점?$/) || [0, t, '']).slice(1));
@@ -1005,14 +1042,14 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
   }
 
   // 기본 정보 탭: 대입 전체 인원 | 수도권과 비수도권 → 공통 제도 변화 → 전년도와 같은 공통 제도 → 전형 일정. 대학별 내용은 넣지 않는다(선생님 2026-12-24)
-  // 소개 화면: 이 자료가 무엇인지 → 탭마다 어떤 정보가 있는지 → 학년도마다 지금 들어 있는 것, 표 읽는 법. 글은 자료/대문.js 의 소개
+  // 소개 화면: 이 자료가 무엇인지 → 9등급제 졸업생 내신(펼치는 단추) → 탭마다 어떤 정보가 있는지 → 학년도마다 지금 들어 있는 것, 표 읽는 법. 글은 자료/대문.js 의 소개
   function 소개화면() {
     const d = DB.대문.소개 || {}, 이름들 = 묶 => 모음들.filter(g => !!g[2] === 묶).map(g => g[0]).join(', ');
     const 글 = s => esc(s).replace('{곳}', DB.목록.length).replace('{지역}', esc(이름들(false))).replace('{묶음}', esc(이름들(true)));
     const 탭줄 = (d.탭 || []).map(([p, 설명, 줄]) => `<div class="gr" data-part="${p}"><button class="gt" data-part="${p}">${esc(파트이름[p])}<i>›</i></button><div class="gb"><p>${글(설명)}</p>` +
       (줄 ? '<ul class="key">' + 줄.map(([k, v]) => `<li><b class="t">${esc(k)}</b><span>${글(v)}</span></li>`).join('') + '</ul>' : '') + '</div></div>').join('');
     const 꼴 = [{ t: '표시', w: '34%', a: 'k' }, { t: '뜻' }];
-    return [머리('대입 정리 소개', `2028·2029학년도 · 대학 ${DB.목록.length}곳`), `<section class="card"><p class="lead">${(d.글 || []).map(t => `<span class="bl">${글(t)}</span>`).join('')}</p></section>` +
+    return [머리('대입 정리 소개', `2028·2029학년도 · 대학 ${DB.목록.length}곳`), `<section class="card"><p class="lead">${(d.글 || []).map(t => `<span class="bl">${글(t)}</span>`).join('')}</p></section>` + 졸업생소개() +
       카드('어디에 어떤 정보가 있나', `<div class="gd">${탭줄}</div><p class="cap">누르면 그 탭으로 갑니다. 이 소개는 왼쪽 위 제목 ‘대입 정리’를 누르면 다시 나옵니다.</p>`) + '<div class="two">' +
       카드('학년도마다 지금 들어 있는 정보', 표([{ t: '학년도', w: '34%', a: 'k' }, { t: '들어 있는 정보' }], 연도들.map(y => [`${y}학년도 <span class="muted nw">${학년이름(y)}</span>`, 글((d.학년도 || {})[y])]), '-')) +
       카드('표 읽는 법', 표(꼴, [['<span class="muted">회색 글자</span>', '전년도(왼쪽 칸)'], ['검은 글자', '올해(오른쪽 칸)'], ['<b class="up">빨강 ▲</b>', '늘어남·새로 생김'], ['<b class="dn">파랑 ▼</b>', '줄어듦·없어짐'], ['<b class="hl">노란 바탕</b>', '바뀐 곳']], '-')) + '</div>'];
@@ -1275,6 +1312,11 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     탭높이();
     주소쓰기();
     if (올리기) window.scrollTo({ top: 좁은화면() ? $('#nav').offsetTop : 0 });
+    if (상태.찾을 && 준비) { // 첫 화면의 졸업생 내신 표에서 왔으면 그 대학의 내신 성적 환산 카드로
+      const h = [...document.querySelectorAll('#main h3')].find(h => h.textContent === 상태.찾을);
+      상태.찾을 = null;
+      if (h) window.scrollTo({ top: h.parentNode.getBoundingClientRect().top + window.scrollY - 8 - (좁은화면() ? 0 : $('#nav').offsetHeight + $('#phead').offsetHeight) });
+    }
   }
 
   document.addEventListener('click', e => {
@@ -1283,18 +1325,22 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     if (!t) return;
     if (t.dataset.part) { // 다른 탭이면 고른 대학 그대로. 기본 정보 탭과, 이미 보고 있는 탭을 다시 누를 때는 그 탭의 첫 화면으로
       const 처음 = [상태.파트, '변경점', '소개'].includes(t.dataset.part) || 상태.파트 === '소개';
-      상태.파트 = t.dataset.part; 상태.상대 = 상태.돌아갈 = null; if (처음) 상태.대학 = null;
+      상태.파트 = t.dataset.part; 상태.상대 = 상태.돌아갈 = 상태.온곳 = null; if (처음) 상태.대학 = null;
       그리기(처음);
     }
     else if (t.dataset.year) { 상태.연도 = t.dataset.year; 그리기(); }
     else if (t.dataset.area) { 상태.모음 = t.dataset.area; 저장('daeip-region', 상태.모음); 그리기(); }
     else if (t.dataset.open) { 상태.목록폄 = !상태.목록폄; 목록그리기(); if (상태.목록폄) window.scrollTo({ top: 0 }); }
+    else if (t.dataset.fold) { t.setAttribute('aria-expanded', 상태.졸업생폄 = !상태.졸업생폄); t.nextElementSibling.hidden = !상태.졸업생폄; }
     else if (t.dataset.id) {
+      if (상태.파트 === '소개' && t.closest('#main')) { 상태.온곳 = '소개'; 상태.소개높이 = window.scrollY; 상태.찾을 = '내신 성적 환산'; 상태.연도 = '2028'; }
+      else if (!상태.상대) 상태.온곳 = null;
       if (!상태.대학 && 대학탭(상태.파트) && t.closest('#main')) 상태.돌아갈 = window.scrollY; // 지역별 표에서 들어가면 보던 자리로 돌아온다
       else if (!상태.상대) 상태.돌아갈 = null;
       if (['변경점', '소개'].includes(상태.파트)) 상태.파트 = '지역별';
       상태.대학 = t.dataset.id; 상태.상대 = null; 상태.목록폄 = false; 그리기(true);
     }
+    else if (t.dataset.home && 상태.온곳) history.back(); // 첫 화면의 표에서 왔으면 첫 화면으로(아래 hashchange 가 보던 자리까지 되돌린다)
     else if (t.dataset.home) { const 높이 = 상태.돌아갈; 상태.대학 = 상태.상대 = 상태.돌아갈 = null; 그리기(높이 == null); if (높이 != null) window.scrollTo({ top: 높이 }); }
   });
   document.addEventListener('change', e => {
@@ -1304,7 +1350,7 @@ table.nr td.k{background:var(--soft);font-weight:700;color:var(--sub);font-size:
     그리기(k === 'cmpNew');
   });
   $('#q').addEventListener('input', 목록그리기);
-  window.addEventListener('hashchange', () => { 주소읽기(); 그리기(); });
+  window.addEventListener('hashchange', () => { 주소읽기(); 그리기(); if (상태.파트 === '소개' && 상태.소개높이 != null) { window.scrollTo({ top: 상태.소개높이 }); 상태.소개높이 = null; } });
   window.addEventListener('resize', () => { 탭높이(); 표돌림(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(탭높이);
 
